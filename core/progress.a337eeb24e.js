@@ -14,7 +14,7 @@ export const isProject = id => String(id)[0] === 'p';
    Trade-off, stated plainly: rewording an item changes its id and drops its tick.
    That is the right way round — a reorder is a routine edit and must be safe, while
    a reword is a deliberate change to what the step asks of you. Fixing a typo costs
-   one tick; see README on adding an alias if that ever matters.
+   one tick.
 
    FNV-1a, 32-bit. Not cryptographic and does not need to be: ids are namespaced by
    entry *and* field, so two ids only ever compete inside one field of one chapter —

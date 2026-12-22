@@ -1,5 +1,5 @@
-const CACHE='descent-7178442efa16';
-const ASSETS=["./index.html", "./core/migrations/v3-to-v4.23f0b13c5d.js", "./core/progress.670d8befe2.js", "./core/state.0ca61fc2c5.js", "./render/fx.ab242197a3.js", "./render/math.a7cdc62552.js", "./render/svg.d4dd07c8fa.js", "./render/theme.7bdd78d097.js", "./core/catalog.0471a0880c.js", "./core/economy.17cf224dae.js", "./core/loss.785d563f97.js", "./render/camera.2c0d83bd10.js", "./render/layout.681938c2f8.js", "./app.5f3ef62b76.js", "./style.3cf8c3f784.css", "./data.json", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"];
+const CACHE='descent-7543ccb76016';
+const ASSETS=["./index.html", "./core/migrations/v3-to-v4.23f0b13c5d.js", "./core/progress.a337eeb24e.js", "./core/state.0ca61fc2c5.js", "./render/fx.ab242197a3.js", "./render/math.a7cdc62552.js", "./render/svg.d4dd07c8fa.js", "./render/theme.7bdd78d097.js", "./core/catalog.af4cc92dca.js", "./core/economy.5760911ce9.js", "./core/loss.bfb52b6c5a.js", "./render/camera.2c0d83bd10.js", "./render/layout.681938c2f8.js", "./app.d824dc8075.js", "./style.3cf8c3f784.css", "./data.json", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"];
 self.addEventListener('install',event=>event.waitUntil((async()=>{const cache=await caches.open(CACHE);await cache.addAll(ASSETS.map(url=>new Request(url,{cache:'reload'})));await self.skipWaiting()})()));
 // This origin (localhost:8934) belongs to this app alone, so every other cache is stale by definition,
 // including the pre-rebuild app's `study-plan-*` caches, which still hold a full copy of the old site.

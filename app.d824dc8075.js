@@ -9,11 +9,11 @@
    never touches the DOM and never imports back up into here. That direction is the
    whole point of the split: core/ is testable with node --test, this file is not. */
 
-import { createCatalog, ROOT } from './core/catalog.0471a0880c.js';
-import { stepKeys, progressOf, stages, resourceSteps, nextStep, noteKey, isProject as isProjectId } from './core/progress.670d8befe2.js';
+import { createCatalog, ROOT } from './core/catalog.af4cc92dca.js';
+import { stepKeys, progressOf, stages, resourceSteps, nextStep, noteKey, isProject as isProjectId } from './core/progress.a337eeb24e.js';
 import { createStore, migrate, validState } from './core/state.0ca61fc2c5.js';
-import { createEconomy, SP_MODULE, SP_PROJECT } from './core/economy.17cf224dae.js';
-import { createLoss, formatLoss } from './core/loss.785d563f97.js';
+import { createEconomy, SP_MODULE, SP_PROJECT } from './core/economy.5760911ce9.js';
+import { createLoss, formatLoss } from './core/loss.bfb52b6c5a.js';
 
 import { el as ael, setA } from './render/svg.d4dd07c8fa.js';
 import { lerp as alerp, clamp, seededRandom } from './render/math.a7cdc62552.js';

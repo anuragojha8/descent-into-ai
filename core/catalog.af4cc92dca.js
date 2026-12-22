@@ -2,7 +2,7 @@
    Pure: takes a parsed data.json and returns lookups. No fetch, no DOM; the caller
    decides where the bytes came from. */
 
-import { stepKeys, isProject, hashOf } from './progress.670d8befe2.js';
+import { stepKeys, isProject, hashOf } from './progress.a337eeb24e.js';
 
 export const ROOT = '100';          // the one course that costs nothing
 

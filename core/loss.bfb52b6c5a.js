@@ -8,7 +8,7 @@
 
    Pure over a catalog and a store. No DOM. */
 
-import { stepKeys, progressOf } from './progress.670d8befe2.js';
+import { stepKeys, progressOf } from './progress.a337eeb24e.js';
 
 export function createLoss(catalog, store) {
   const entryLoss = e => {

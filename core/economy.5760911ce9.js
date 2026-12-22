@@ -11,7 +11,7 @@
    Takes a catalog and a store; touches no DOM. This is the part most worth testing,
    because "can every course actually be reached?" is not obvious by inspection. */
 
-import { progressOf, isComplete } from './progress.670d8befe2.js';
+import { progressOf, isComplete } from './progress.a337eeb24e.js';
 
 export const SP_MODULE = 1, SP_PROJECT = 2;
 
