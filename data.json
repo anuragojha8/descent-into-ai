@@ -1,0 +1,3194 @@
+{
+ "courses": [
+  {
+   "id": "100",
+   "title": "Mathematics for Machine Learning",
+   "short": "Mathematics for ML",
+   "sequence": "core-ai",
+   "tier": 1,
+   "cost": 0,
+   "maps": "MML Parts I–II",
+   "url": "https://mml-book.github.io/",
+   "final": "Fluency",
+   "finalNote": "Matrix calculus and probability no longer stall you in a paper.",
+   "pre": [],
+   "modules": [
+    "m1",
+    "m2",
+    "m3",
+    "m4"
+   ],
+   "projects": []
+  },
+  {
+   "id": "101",
+   "title": "Artificial Intelligence: Principles & Techniques",
+   "short": "AI: Principles & Techniques",
+   "sequence": "core-ai",
+   "tier": 2,
+   "cost": 2,
+   "maps": "CS221",
+   "url": "https://stanford-cs221.github.io/",
+   "final": "Formulation",
+   "finalNote": "State a new problem as search, CSP or MDP and defend the choice.",
+   "pre": [
+    "100"
+   ],
+   "modules": [
+    "m5",
+    "m7",
+    "m10"
+   ],
+   "projects": []
+  },
+  {
+   "id": "102",
+   "title": "Machine Learning",
+   "short": "Machine Learning",
+   "sequence": "core-ai",
+   "tier": 2,
+   "cost": 2,
+   "maps": "CS229",
+   "url": "https://cs229.stanford.edu/",
+   "final": "Measurement",
+   "finalNote": "No number enters your notes without an interval.",
+   "pre": [
+    "100"
+   ],
+   "modules": [
+    "m6",
+    "m8",
+    "m18"
+   ],
+   "projects": []
+  },
+  {
+   "id": "201",
+   "title": "Deep Learning",
+   "short": "Deep Learning",
+   "sequence": "core-ai",
+   "tier": 3,
+   "cost": 3,
+   "maps": "CS230 + CS224N",
+   "url": "https://cs230.stanford.edu/",
+   "final": "Architecture",
+   "finalNote": "Rebuild masked multi-head attention from an empty file.",
+   "pre": [
+    "102"
+   ],
+   "modules": [
+    "m9",
+    "m13",
+    "m14"
+   ],
+   "projects": []
+  },
+  {
+   "id": "202",
+   "title": "Deep Reinforcement Learning",
+   "short": "Deep RL",
+   "sequence": "core-ai",
+   "tier": 4,
+   "cost": 4,
+   "maps": "CS224R + CS234",
+   "url": "https://cs224r.stanford.edu/",
+   "final": "Policy",
+   "finalNote": "Derive the policy gradient and the KL-regularized optimum cold.",
+   "pre": [
+    "101",
+    "201"
+   ],
+   "modules": [
+    "m11",
+    "m12",
+    "m17"
+   ],
+   "projects": [
+    "p8",
+    "p9"
+   ]
+  },
+  {
+   "id": "203",
+   "title": "Deep Generative Models",
+   "short": "Deep Generative Models",
+   "sequence": "core-ai",
+   "tier": 4,
+   "cost": 3,
+   "maps": "CS236",
+   "url": "https://deepgenerativemodels.github.io/",
+   "final": "Distribution",
+   "finalNote": "Place any generative family on the trilemma and justify it.",
+   "pre": [
+    "201"
+   ],
+   "modules": [
+    "m15",
+    "m30"
+   ],
+   "projects": []
+  },
+  {
+   "id": "301",
+   "title": "Language Modeling from Scratch",
+   "short": "LM from Scratch",
+   "sequence": "systems",
+   "tier": 4,
+   "cost": 4,
+   "maps": "CS336 + CS324",
+   "url": "https://stanford-cs336.github.io/spring2025/",
+   "final": "Scale",
+   "finalNote": "Cost a training run before you start it, within an order of magnitude.",
+   "pre": [
+    "201"
+   ],
+   "modules": [
+    "m16"
+   ],
+   "projects": [
+    "p1",
+    "p11"
+   ]
+  },
+  {
+   "id": "302",
+   "title": "Machine Learning Systems Engineering",
+   "short": "ML Systems Engineering",
+   "sequence": "systems",
+   "tier": 5,
+   "cost": 4,
+   "maps": "CS329S",
+   "url": "https://stanford-cs329s.github.io/syllabus.html",
+   "final": "Service",
+   "finalNote": "Size a serving tier from a traffic spec and defend every number.",
+   "pre": [
+    "301"
+   ],
+   "modules": [
+    "m20",
+    "m22"
+   ],
+   "projects": [
+    "p2",
+    "p3",
+    "p4",
+    "p5"
+   ]
+  },
+  {
+   "id": "303",
+   "title": "Distributed Systems Practicum",
+   "short": "Distributed Systems",
+   "sequence": "systems",
+   "tier": 6,
+   "cost": 3,
+   "maps": "CS244B, CS245, MIT 6.5840",
+   "url": "https://pdos.csail.mit.edu/6.824/",
+   "final": "Consensus",
+   "finalNote": "Break your own system and prove it still agrees.",
+   "pre": [
+    "302"
+   ],
+   "modules": [],
+   "projects": [
+    "p6",
+    "p7"
+   ]
+  },
+  {
+   "id": "401",
+   "title": "Designing Agentic Systems",
+   "short": "Designing Agentic Systems",
+   "sequence": "systems",
+   "tier": 6,
+   "cost": 5,
+   "maps": "no direct equivalent",
+   "url": "https://www.anthropic.com/engineering/building-effective-agents",
+   "final": "Design",
+   "finalNote": "Requirements to failure modes in 30 minutes, with numbers.",
+   "pre": [
+    "302"
+   ],
+   "modules": [
+    "m19",
+    "m21",
+    "m23",
+    "m24"
+   ],
+   "projects": [
+    "p10"
+   ]
+  },
+  {
+   "id": "402",
+   "title": "Operating Agentic Systems",
+   "short": "Operating Agentic Systems",
+   "sequence": "systems",
+   "tier": 7,
+   "cost": 5,
+   "maps": "no direct equivalent",
+   "url": "https://sre.google/sre-book/table-of-contents/",
+   "final": "Operation",
+   "finalNote": "Attack, measure and price your own system — then fix what you found.",
+   "pre": [
+    "401"
+   ],
+   "modules": [
+    "m25",
+    "m26",
+    "m27",
+    "m28",
+    "m29"
+   ],
+   "projects": []
+  }
+ ],
+ "modules": [
+  {
+   "id": "m1",
+   "num": 1,
+   "title": "Linear algebra foundations",
+   "group": "100 / Mathematics for ML",
+   "hours": 14,
+   "priority": true,
+   "description": "Vectors, bases and linear maps",
+   "pre": "Solve two simultaneous equations; manipulate summation notation; explain what a function maps from and to. Repair with MML §2.1–2.2.",
+   "topics": [
+    "Vectors, bases and linear maps",
+    "Rank, null space and independence",
+    "Inner products, orthogonality and projection",
+    "Least squares and numerical conditioning"
+   ],
+   "reading": [
+    "MML chapters 2–3: linear algebra and analytic geometry. Work the chapter exercises on bases and projections."
+   ],
+   "coding": [
+    "Implement Gaussian elimination with pivoting. Compare against numpy.linalg.solve on 20 seeded nonsingular systems; relative residual below 1e-9. Include a singular case that fails clearly.",
+    "Fit a line using QR least squares and gradient descent. Plot residuals and compare coefficients with numpy.linalg.lstsq; explain the nearly collinear case."
+   ],
+   "written": [
+    "For A=[[1,2,3],[2,4,6]], find rank, a basis for the null space, and all x solving Ax=(1,2). Check your answer by multiplication.",
+    "Derive the normal equations from the orthogonal projection condition. Explain when the solution is unique and why solving a system is preferable to forming an inverse."
+   ],
+   "gate": "Given a new matrix, identify dimensions, rank constraints and projection geometry in 15 minutes. Derive least squares unaided and explain one ill-conditioned example.",
+   "resources": [
+    {
+     "title": "MML — official book",
+     "url": "https://mml-book.github.io/book/mml-book.pdf",
+     "kind": "Read"
+    },
+    {
+     "title": "MIT 18.06 — lectures and problem sets",
+     "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/",
+     "kind": "Video"
+    },
+    {
+     "title": "3Blue1Brown — linear algebra",
+     "url": "https://www.3blue1brown.com/topics/linear-algebra",
+     "kind": "Video"
+    }
+   ],
+   "weeks": 1,
+   "milestones": [
+    "Explain the concepts and complete the prerequisite check",
+    "Finish written derivations and working implementations",
+    "Pass the mastery check without notes; revisit in 7 days"
+   ],
+   "course": "100",
+   "sequence": "core-ai"
+  },
+  {
+   "id": "m2",
+   "num": 2,
+   "title": "Eigenvectors, SVD & representations",
+   "group": "100 / Mathematics for ML",
+   "hours": 10,
+   "priority": false,
+   "description": "Spectral decompositions and dimensionality reduction",
+   "pre": "Complete module 1; explain orthonormal bases, matrix multiplication and symmetric matrices.",
+   "topics": [
+    "Spectral decompositions and dimensionality reduction",
+    "Positive semidefinite matrices",
+    "SVD, low-rank approximation and PCA",
+    "Covariance geometry"
+   ],
+   "reading": [
+    "MML chapters 4 and 10: matrix decompositions and PCA. Focus on eigenvalues, SVD and the reconstruction objective."
+   ],
+   "coding": [
+    "Implement PCA with centering and SVD on synthetic rotated Gaussian data. Verify explained variance sums to one, and reconstruction error decreases with retained rank. Compare sklearn PCA.",
+    "Compare a rank-k approximation with a random rank-k projection. Plot error versus k and inspect singular values."
+   ],
+   "written": [
+    "Prove XᵀX is positive semidefinite and explain its null space. When is it positive definite?",
+    "Derive the PCA variance-maximization eigenproblem with a unit-norm constraint. Explain why training-set centering must be reused on test data."
+   ],
+   "gate": "Explain SVD dimensions for a rectangular matrix, derive the first principal component, and connect eigenvalues to curvature.",
+   "resources": [
+    {
+     "title": "MML chapters 4 and 10",
+     "url": "https://mml-book.github.io/book/mml-book.pdf",
+     "kind": "Read"
+    },
+    {
+     "title": "MIT linear algebra lectures",
+     "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/",
+     "kind": "Video"
+    }
+   ],
+   "weeks": 1,
+   "milestones": [
+    "Explain the concepts and complete the prerequisite check",
+    "Finish written derivations and working implementations",
+    "Pass the mastery check without notes; revisit in 7 days"
+   ],
+   "course": "100",
+   "sequence": "core-ai"
+  },
+  {
+   "id": "m3",
+   "num": 3,
+   "title": "Calculus & optimization",
+   "group": "100 / Mathematics for ML",
+   "hours": 18,
+   "priority": true,
+   "description": "Gradients, Jacobians and the chain rule",
+   "pre": "Differentiate polynomials, logarithms and exponentials. Use module 1 to track vector and matrix shapes.",
+   "topics": [
+    "Gradients, Jacobians and the chain rule",
+    "Taylor approximations and Hessians",
+    "Gradient descent, SGD and learning rates",
+    "Convexity and constrained optimization"
+   ],
+   "reading": [
+    "MML chapters 5 and 7: vector calculus and optimization.",
+    "Boyd & Vandenberghe chapters 3–5 as optional depth: convexity, problems and duality."
+   ],
+   "coding": [
+    "Implement analytic gradients for ridge regression and logistic loss. Check central finite differences in float64 at five random inputs; relative error below 1e-5 away from degenerate points.",
+    "Optimize a quadratic with condition numbers 1, 10 and 100. Compare fixed-step gradient descent and momentum; plot convergence and demonstrate a divergent step size."
+   ],
+   "written": [
+    "Derive ∇w ||Xw−y||² and its Hessian, annotating every dimension. Determine the stable constant-step interval for a positive definite quadratic.",
+    "For minimize x²+y² subject to x+y=1, derive the Lagrangian, solve it, and verify the minimum geometrically. Explain why a stationary point need not be a global minimum."
+   ],
+   "gate": "Differentiate a composed vector function without notes, explain backpropagation as a chain rule, and diagnose a bad learning rate.",
+   "resources": [
+    {
+     "title": "MML calculus and optimization",
+     "url": "https://mml-book.github.io/book/mml-book.pdf",
+     "kind": "Read"
+    },
+    {
+     "title": "Convex Optimization — official free book",
+     "url": "https://web.stanford.edu/~boyd/cvxbook/",
+     "kind": "Read"
+    },
+    {
+     "title": "3Blue1Brown — calculus",
+     "url": "https://www.3blue1brown.com/topics/calculus",
+     "kind": "Video"
+    }
+   ],
+   "weeks": 2,
+   "milestones": [
+    "Explain the concepts and complete the prerequisite check",
+    "Finish written derivations and working implementations",
+    "Pass the mastery check without notes; revisit in 7 days"
+   ],
+   "course": "100",
+   "sequence": "core-ai"
+  },
+  {
+   "id": "m4",
+   "num": 4,
+   "title": "Probability & statistical reasoning",
+   "group": "100 / Mathematics for ML",
+   "hours": 18,
+   "priority": true,
+   "description": "Conditional probability and Bayes rule",
+   "pre": "Use sums, integrals and logarithms; distinguish a set, a random variable and an observed value.",
+   "topics": [
+    "Conditional probability and Bayes rule",
+    "Expectation, variance and covariance",
+    "Common distributions and sampling",
+    "MLE, MAP, confidence intervals and the law of large numbers"
+   ],
+   "reading": [
+    "MML chapter 6: probability and distributions; chapter 8 for the modeling workflow.",
+    "AIMA: Quantifying Uncertainty; focus on joint, conditional and marginal probabilities. Chapter numbering depends on edition."
+   ],
+   "coding": [
+    "Simulate a diagnostic test with prevalence 0.01, sensitivity 0.95 and false-positive rate 0.05. Compare empirical P(disease|positive) to the exact Bayes calculation.",
+    "Estimate the mean of a Bernoulli(0.3) variable repeatedly at n=10,100,1000. Plot estimator variance and interval coverage; explain small-sample failures."
+   ],
+   "written": [
+    "Derive the laws of total expectation and total variance. Give a numerical two-group example where the between-group term matters.",
+    "Derive Bernoulli MLE and Beta-prior MAP, including boundary cases. Explain how likelihood differs from probability of the parameter."
+   ],
+   "gate": "Compute a posterior and an expectation from a fresh joint table; explain independence versus conditional independence and identify estimator bias.",
+   "resources": [
+    {
+     "title": "MML probability",
+     "url": "https://mml-book.github.io/book/mml-book.pdf",
+     "kind": "Read"
+    },
+    {
+     "title": "AIMA official companion",
+     "url": "https://aima.cs.berkeley.edu/",
+     "kind": "Read"
+    },
+    {
+     "title": "Harvard Stat 110 — lectures",
+     "url": "https://stat110.hsites.harvard.edu/",
+     "kind": "Video"
+    }
+   ],
+   "weeks": 2,
+   "milestones": [
+    "Explain the concepts and complete the prerequisite check",
+    "Finish written derivations and working implementations",
+    "Pass the mastery check without notes; revisit in 7 days"
+   ],
+   "course": "100",
+   "sequence": "core-ai"
+  },
+  {
+   "id": "m5",
+   "num": 5,
+   "title": "Search, games & constraints",
+   "group": "101 / AI: Principles & Techniques",
+   "hours": 14,
+   "priority": false,
+   "description": "Uniform-cost search and A*",
+   "pre": "Know graphs, priority queues, asymptotic complexity and induction; calculate expected values using module 4.",
+   "topics": [
+    "Uniform-cost search and A*",
+    "Admissible versus consistent heuristics",
+    "Minimax, alpha-beta and expectimax",
+    "Constraint satisfaction and backtracking"
+   ],
+   "reading": [
+    "AIMA: Solving Problems by Searching, Adversarial Search and Games, Constraint Satisfaction Problems.",
+    "CS221 search, games and CSP modules; read notes before watching the lecture."
+   ],
+   "coding": [
+    "Build a grid maze solver with UCS and A*. Verify equal optimal path costs on 30 seeded maps, report expanded nodes and test an unreachable goal.",
+    "Implement minimax and alpha-beta for tic-tac-toe. Verify equal values on all reachable legal states; add CSP backtracking with forward checking for a small Sudoku."
+   ],
+   "written": [
+    "Prove A* tree search is optimal with an admissible heuristic under the usual nonnegative-cost assumptions. Explain why graph search needs consistency or reopening.",
+    "Draw a game tree with chance nodes and solve it by hand. Construct a CSP where forward checking misses a contradiction that arc consistency catches."
+   ],
+   "gate": "Choose an algorithm for a fresh search problem and defend its correctness and complexity. Explain why a plausible heuristic can break optimality.",
+   "resources": [
+    {
+     "title": "CS221 modules, lectures and notes",
+     "url": "https://stanford-cs221.github.io/spring2024/",
+     "kind": "Video"
+    },
+    {
+     "title": "AIMA algorithms and exercises",
+     "url": "https://aima.cs.berkeley.edu/",
+     "kind": "Read"
+    },
+    {
+     "title": "AIMA Python reference implementations",
+     "url": "https://github.com/aimacode/aima-python",
+     "kind": "Code"
+    }
+   ],
+   "weeks": 1,
+   "milestones": [
+    "Explain the concepts and complete the prerequisite check",
+    "Finish written derivations and working implementations",
+    "Pass the mastery check without notes; revisit in 7 days"
+   ],
+   "course": "101",
+   "sequence": "core-ai"
+  },
+  {
+   "id": "m6",
+   "num": 6,
+   "title": "Learning from data",
+   "group": "102 / Machine Learning",
+   "hours": 18,
+   "priority": true,
+   "description": "Linear and logistic regression",
+   "pre": "Modules 1, 3 and 4: least squares, gradients, probability and expectation.",
+   "topics": [
+    "Linear and logistic regression",
+    "Regularization and bias–variance",
+    "Train, validation and test splits",
+    "Loss functions, generalization and calibration"
+   ],
+   "reading": [
+    "MML chapters 8–9: model fitting and linear regression; chapter 12 SVM as optional extension.",
+    "AIMA: Learning from Examples. Study decision trees, linear models and model selection."
+   ],
+   "coding": [
+    "Implement ridge and logistic regression in NumPy. Compare predictions to a library baseline on fixed data; report held-out loss and accuracy across five seeds. Fit normalization only on training data.",
+    "Build a tiny decision tree using entropy-based splits. Compare with a depth-limited library tree; run a regularization or depth sweep on validation data before one final test evaluation."
+   ],
+   "written": [
+    "Derive the logistic negative log-likelihood gradient and explain its relation to cross-entropy. Interpret L2 regularization as a Gaussian prior.",
+    "Give three examples of data leakage, including temporal leakage. Derive the squared-error bias–variance decomposition and list its assumptions."
+   ],
+   "gate": "Build and evaluate a supervised baseline without leaking labels; explain every term of the loss and distinguish optimization failure from overfitting.",
+   "resources": [
+    {
+     "title": "MML learning chapters",
+     "url": "https://mml-book.github.io/book/mml-book.pdf",
+     "kind": "Read"
+    },
+    {
+     "title": "CS221 machine learning lectures",
+     "url": "https://stanford-cs221.github.io/spring2024/",
+     "kind": "Video"
+    },
+    {
+     "title": "Scikit-learn model evaluation",
+     "url": "https://scikit-learn.org/stable/modules/model_evaluation.html",
+     "kind": "Docs"
+    }
+   ],
+   "weeks": 2,
+   "milestones": [
+    "Explain the concepts and complete the prerequisite check",
+    "Finish written derivations and working implementations",
+    "Pass the mastery check without notes; revisit in 7 days"
+   ],
+   "course": "102",
+   "sequence": "core-ai"
+  },
+  {
+   "id": "m7",
+   "num": 7,
+   "title": "Logic & probabilistic inference",
+   "group": "101 / AI: Principles & Techniques",
+   "hours": 14,
+   "priority": false,
+   "description": "Propositional and first-order logic",
+   "pre": "Truth tables and sets; module 4 conditional probability; graph traversal and multiplication of factors.",
+   "topics": [
+    "Propositional and first-order logic",
+    "Entailment, resolution and unification",
+    "Bayesian networks and conditional independence",
+    "Variable elimination, sampling and temporal inference"
+   ],
+   "reading": [
+    "AIMA: Logical Agents, First-Order Logic, Inference in First-Order Logic; Probabilistic Reasoning and Probabilistic Reasoning over Time.",
+    "MML chapter 11: mixture models and EM as an optional bridge."
+   ],
+   "coding": [
+    "Implement truth-table entailment and test resolution on a small propositional knowledge base; check agreement on all assignments.",
+    "Implement enumeration and variable elimination on a five-node binary Bayesian network. Compare posterior probabilities within 1e-10; implement HMM filtering on a two-state weather model."
+   ],
+   "written": [
+    "Translate three everyday claims into predicate logic, including nested quantifiers. Show with a countermodel why swapping ∀ and ∃ changes meaning.",
+    "Construct a collider network and explain explaining-away numerically. Derive one variable elimination step and describe how order changes cost."
+   ],
+   "gate": "Explain entailment versus probability, solve a small posterior by hand, and reason about an unfamiliar graphical model.",
+   "resources": [
+    {
+     "title": "AIMA companion and exercises",
+     "url": "https://aima.cs.berkeley.edu/",
+     "kind": "Read"
+    },
+    {
+     "title": "CS221 logic and Bayesian networks lectures",
+     "url": "https://stanford-cs221.github.io/spring2024/",
+     "kind": "Video"
+    },
+    {
+     "title": "AIMA Python",
+     "url": "https://github.com/aimacode/aima-python",
+     "kind": "Code"
+    }
+   ],
+   "weeks": 1,
+   "milestones": [
+    "Explain the concepts and complete the prerequisite check",
+    "Finish written derivations and working implementations",
+    "Pass the mastery check without notes; revisit in 7 days"
+   ],
+   "course": "101",
+   "sequence": "core-ai"
+  },
+  {
+   "id": "m8",
+   "num": 8,
+   "title": "Information theory & estimation",
+   "group": "102 / Machine Learning",
+   "hours": 12,
+   "priority": true,
+   "description": "Entropy, cross-entropy and KL divergence",
+   "pre": "Module 4 expectations and conditional distributions; module 3 gradients, logarithms and constrained optimization.",
+   "topics": [
+    "Entropy, cross-entropy and KL divergence",
+    "Jensen inequality and likelihood ratios",
+    "Importance sampling and effective sample size",
+    "Monte Carlo estimates and uncertainty"
+   ],
+   "reading": [
+    "MML chapter 6: revisit transformations, expectations and distributions.",
+    "Deep Learning chapter 3: information theory. Sutton & Barto chapter 5: off-policy prediction and importance sampling."
+   ],
+   "coding": [
+    "Estimate E[X²] for X~N(0,1) using proposals N(0,1), N(2,1), N(0,4). Compare plain and self-normalized importance sampling over repeated runs; plot bias, variance and effective sample size.",
+    "Implement numerically stable log-sum-exp, softmax and categorical KL. Test KL≥0 within tolerance and KL(p||p)=0; handle zero mass explicitly."
+   ],
+   "written": [
+    "Use Jensen inequality to prove KL(p||q)≥0, including the support condition. Derive cross-entropy = entropy + KL.",
+    "Prove the importance-sampling identity and state the support requirement. Explain why self-normalization trades bias for variance control and can still fail."
+   ],
+   "gate": "Derive a likelihood-ratio estimator and predict where its variance explodes. Explain why forward and reverse KL encourage different approximations.",
+   "resources": [
+    {
+     "title": "Deep Learning — probability and information theory",
+     "url": "https://www.deeplearningbook.org/",
+     "kind": "Read"
+    },
+    {
+     "title": "Sutton & Barto — official book",
+     "url": "http://incompleteideas.net/book/the-book-2nd.html",
+     "kind": "Read"
+    },
+    {
+     "title": "David Silver RL lectures",
+     "url": "https://www.youtube.com/playlist?list=PLqYmG7hTraZDM-OYHWgPebj2MfCFzFObQ",
+     "kind": "Video"
+    }
+   ],
+   "weeks": 1,
+   "milestones": [
+    "Explain the concepts and complete the prerequisite check",
+    "Finish written derivations and working implementations",
+    "Pass the mastery check without notes; revisit in 7 days"
+   ],
+   "course": "102",
+   "sequence": "core-ai"
+  },
+  {
+   "id": "m9",
+   "num": 9,
+   "title": "Neural networks & PyTorch",
+   "group": "201 / Deep Learning",
+   "hours": 22,
+   "priority": true,
+   "description": "Backpropagation and computation graphs",
+   "pre": "Modules 1, 3, 4 and 6; chain rule, batch shapes, cross-entropy and held-out evaluation.",
+   "topics": [
+    "Backpropagation and computation graphs",
+    "Initialization, activations and optimization",
+    "PyTorch tensors, autograd and training loops",
+    "CNNs, attention and sequence-model fundamentals"
+   ],
+   "reading": [
+    "AIMA: Deep Learning. Deep Learning chapters 6–8 for feedforward networks, regularization and optimization.",
+    "Read the PyTorch beginner tutorial; trace tensor shapes through a convolution and attention block."
+   ],
+   "coding": [
+    "Write a two-layer MLP forward and backward pass in NumPy. Compare parameter gradients with PyTorch in float64; relative error below 1e-5. Overfit 32 examples before training on a full split.",
+    "Build a PyTorch classifier with seeded splits, checkpoint/resume and validation. Compare against a linear baseline. Implement scaled dot-product attention and verify that a causal mask blocks future-token influence."
+   ],
+   "written": [
+    "Derive gradients for a two-layer ReLU network with softmax cross-entropy; annotate batch and parameter dimensions.",
+    "Explain vanishing gradients, dropout train/eval behavior and why optimizer state matters on resume. Trace CNN and attention dimensions on a concrete input."
+   ],
+   "gate": "Write a training loop from a blank file, verify gradients, overfit a tiny batch, and debug a shape or train/eval bug in 30 minutes.",
+   "resources": [
+    {
+     "title": "PyTorch beginner tutorials",
+     "url": "https://pytorch.org/tutorials/beginner/basics/intro.html",
+     "kind": "Code"
+    },
+    {
+     "title": "Karpathy — neural networks from scratch",
+     "url": "https://karpathy.ai/zero-to-hero.html",
+     "kind": "Video"
+    },
+    {
+     "title": "Deep Learning book",
+     "url": "https://www.deeplearningbook.org/",
+     "kind": "Read"
+    }
+   ],
+   "weeks": 2,
+   "milestones": [
+    "Explain the concepts and complete the prerequisite check",
+    "Finish written derivations and working implementations",
+    "Pass the mastery check without notes; revisit in 7 days"
+   ],
+   "course": "201",
+   "sequence": "core-ai"
+  },
+  {
+   "id": "m10",
+   "num": 10,
+   "title": "MDPs & dynamic programming",
+   "group": "101 / AI: Principles & Techniques",
+   "hours": 16,
+   "priority": true,
+   "description": "Markov states, rewards and discounted returns",
+   "pre": "Modules 1 and 4: matrix systems, conditional expectation and geometric series. Know the max norm and contraction idea.",
+   "topics": [
+    "Markov states, rewards and discounted returns",
+    "Bellman expectation and optimality equations",
+    "Policy evaluation, policy iteration and value iteration",
+    "Finite-horizon and continuing tasks"
+   ],
+   "reading": [
+    "AIMA: Making Complex Decisions.",
+    "Sutton & Barto chapters 3–4. CS221 MDP lecture and exercises."
+   ],
+   "coding": [
+    "Implement a stochastic 4×4 gridworld with terminal states. Solve a fixed policy both by linear equations and iteration; max value difference below 1e-8 at gamma=0.9.",
+    "Implement value and policy iteration; verify agreement on optimal values and greedy action sets, allowing ties. Plot Bellman residual and experiment with gamma=0.5,0.9,0.99."
+   ],
+   "written": [
+    "Derive vπ=(I−γPπ)⁻¹rπ and explain the assumptions. Prove the Bellman optimality operator is a gamma-contraction in the sup norm.",
+    "Compute two value-iteration sweeps on a three-state MDP you specify. Explain how reward timing and terminal-state conventions affect the answer."
+   ],
+   "gate": "Derive Bellman equations without notes, prove contraction for gamma<1, and solve a small new MDP by hand and code.",
+   "resources": [
+    {
+     "title": "Sutton & Barto chapters 3–4",
+     "url": "http://incompleteideas.net/book/the-book-2nd.html",
+     "kind": "Read"
+    },
+    {
+     "title": "CS221 MDP lectures",
+     "url": "https://stanford-cs221.github.io/spring2024/",
+     "kind": "Video"
+    },
+    {
+     "title": "David Silver — dynamic programming",
+     "url": "https://www.youtube.com/playlist?list=PLqYmG7hTraZDM-OYHWgPebj2MfCFzFObQ",
+     "kind": "Video"
+    }
+   ],
+   "weeks": 1,
+   "milestones": [
+    "Explain the concepts and complete the prerequisite check",
+    "Finish written derivations and working implementations",
+    "Pass the mastery check without notes; revisit in 7 days"
+   ],
+   "course": "101",
+   "sequence": "core-ai"
+  },
+  {
+   "id": "m11",
+   "num": 11,
+   "title": "Learning values from experience",
+   "group": "202 / Deep RL",
+   "hours": 18,
+   "priority": true,
+   "description": "Monte Carlo versus temporal difference",
+   "pre": "Modules 4, 8 and 10; sample averages, importance weights and Bellman targets. Module 9 for the DQN extension.",
+   "topics": [
+    "Monte Carlo versus temporal difference",
+    "SARSA, Q-learning and exploration",
+    "Bootstrapping and off-policy instability",
+    "Replay buffers and target networks"
+   ],
+   "reading": [
+    "Sutton & Barto chapters 2, 5–6; chapter 11 for the deadly triad.",
+    "AIMA: Reinforcement Learning. DQN paper as optional depth."
+   ],
+   "coding": [
+    "Implement first-visit Monte Carlo, TD(0), SARSA and Q-learning on a small known MDP. Compare value errors to the exact solution and plot learning curves over ten seeds.",
+    "Build a small DQN on CartPole with replay and target networks. Report evaluation returns, training budget and seed variability; ablate target networks. Treat a failure as a debugging report, not a hidden run."
+   ],
+   "written": [
+    "Derive the TD error and compare bias/variance of one-step TD and Monte Carlo targets. Explain what makes SARSA on-policy.",
+    "Construct an MDP where the greedy Q-learning target differs from the behavior-policy target. Explain why function approximation plus bootstrapping plus off-policy data can diverge."
+   ],
+   "gate": "Write TD and Q-learning updates from memory, identify terminal versus time-limit truncation, and explain a learning curve using exact values as evidence.",
+   "resources": [
+    {
+     "title": "Sutton & Barto",
+     "url": "http://incompleteideas.net/book/the-book-2nd.html",
+     "kind": "Read"
+    },
+    {
+     "title": "Gymnasium — environment API",
+     "url": "https://gymnasium.farama.org/introduction/basic_usage/",
+     "kind": "Docs"
+    },
+    {
+     "title": "DQN paper",
+     "url": "https://arxiv.org/abs/1312.5602",
+     "kind": "Paper"
+    },
+    {
+     "title": "Silver — model-free RL",
+     "url": "https://www.youtube.com/playlist?list=PLqYmG7hTraZDM-OYHWgPebj2MfCFzFObQ",
+     "kind": "Video"
+    }
+   ],
+   "weeks": 2,
+   "milestones": [
+    "Explain the concepts and complete the prerequisite check",
+    "Finish written derivations and working implementations",
+    "Pass the mastery check without notes; revisit in 7 days"
+   ],
+   "course": "202",
+   "sequence": "core-ai"
+  },
+  {
+   "id": "m12",
+   "num": 12,
+   "title": "Policy gradients & CS224R readiness",
+   "group": "202 / Deep RL",
+   "hours": 22,
+   "priority": true,
+   "description": "REINFORCE and variance-reducing baselines",
+   "pre": "Modules 3, 8–11: score-function gradients, neural nets, MDPs and stochastic estimation.",
+   "topics": [
+    "REINFORCE and variance-reducing baselines",
+    "Actor–critic, advantage and GAE",
+    "Imitation learning and distribution shift",
+    "PPO intuition, offline RL and model-based RL"
+   ],
+   "reading": [
+    "Sutton & Barto chapter 13. Spinning Up: policy optimization and policy gradients.",
+    "Read CS224R prerequisites and introductory material. PPO and DAgger are bridge papers, not prerequisites for starting."
+   ],
+   "coding": [
+    "Implement REINFORCE with and without a learned baseline on CartPole. Use five seeds and a fixed interaction budget; compare held-out returns and gradient variance. Check score-function gradients on a tiny enumerable bandit first.",
+    "Train behavior cloning on an expert gridworld dataset, then test on shifted initial states. Quantify compounding errors; add dataset aggregation as a stretch."
+   ],
+   "written": [
+    "Derive ∇θ E[R] using the log-derivative trick. Prove a state-only baseline has zero expected contribution under the policy; explain what changes for an action-dependent baseline.",
+    "Explain PPO clipping using positive and negative advantage examples. Compare on-policy, off-policy and offline RL, naming one distribution-shift failure for each relevant method."
+   ],
+   "gate": "Closed-book readiness exam: derive least-squares, logistic and policy gradients (30 min); solve a Bellman system (20 min); debug a PyTorch loop (30 min); explain five-seed experimental results (10 min). Require ≥80% overall with no missing Bellman or chain-rule derivation. Rework weak parts after 48 hours.",
+   "resources": [
+    {
+     "title": "Spinning Up — policy gradients",
+     "url": "https://spinningup.openai.com/en/latest/spinningup/rl_intro3.html",
+     "kind": "Read"
+    },
+    {
+     "title": "CS224R official course and lecture links",
+     "url": "https://cs224r.stanford.edu/",
+     "kind": "Video"
+    },
+    {
+     "title": "PPO",
+     "url": "https://arxiv.org/abs/1707.06347",
+     "kind": "Paper"
+    },
+    {
+     "title": "DAgger",
+     "url": "https://arxiv.org/abs/1011.0686",
+     "kind": "Paper"
+    }
+   ],
+   "weeks": 2,
+   "milestones": [
+    "Explain the concepts and complete the prerequisite check",
+    "Finish written derivations and working implementations",
+    "Pass the mastery check without notes; revisit in 7 days"
+   ],
+   "course": "202",
+   "sequence": "core-ai"
+  },
+  {
+   "id": "m13",
+   "num": 13,
+   "title": "Attention & transformer architectures",
+   "description": "Attention as a soft lookup, and the arithmetic of decoding.",
+   "group": "201 / Deep Learning",
+   "course": "201",
+   "sequence": "core-ai",
+   "hours": 18,
+   "weeks": 2,
+   "priority": true,
+   "pre": "Modules 1, 2, 9. Matrix products as linear maps, the softmax and its Jacobian, backprop through a computational graph, PyTorch autograd on a toy model.",
+   "topics": [
+    "Scaled dot-product attention as a differentiable soft lookup",
+    "Multi-head attention and the subspace argument",
+    "Causal masking and the autoregressive factorization of the joint",
+    "Positional information: learned, sinusoidal, rotary",
+    "Residual stream, pre-norm vs post-norm, LayerNorm vs RMSNorm",
+    "MLP block, activation choice, parameter and FLOP accounting",
+    "KV cache and the memory arithmetic of generation"
+   ],
+   "reading": [
+    "Attention Is All You Need. The Illustrated Transformer. RoPE. Layer Normalization. CS336 lectures 1–3."
+   ],
+   "coding": [
+    "Implement scaled dot-product attention with a causal mask in plain PyTorch. Oracle: max absolute difference below 1e-5 in fp32 against F.scaled_dot_product_attention, and perturbing token t+1 leaves position t's output bitwise identical under a fixed seed.",
+    "Implement multi-head attention by reshape rather than by loop. Oracle: concatenating per-head single-head outputs equals the batched implementation within 1e-6.",
+    "Write a parameter and FLOP counter for one decoder block. Oracle: analytic parameter count matches the summed tensor numel exactly; FLOPs within 5% of a profiler.",
+    "Add a KV cache to incremental decoding. Oracle: logits from cached stepwise decoding match a full forward pass over the same prefix within your declared fp32 tolerance; report measured ms/token with and without the cache."
+   ],
+   "written": [
+    "Derive the softmax Jacobian and the attention gradient with respect to Q, K and V. Explain the sqrt(d_k) divisor from the variance of a dot product of independent unit-variance vectors.",
+    "Write p(x_1..x_T) explicitly and explain why causal masking makes next-token prediction a valid factorization of the joint.",
+    "Compare absolute, sinusoidal and rotary position encodings on length extrapolation. State precisely what RoPE makes invariant.",
+    "Derive KV cache bytes as a function of layers, heads, head dim, batch, context and dtype. Evaluate it for a 7B-class model at 8k context."
+   ],
+   "milestones": [
+    "Explain the concepts and complete the prerequisite check",
+    "Finish written derivations and working implementations",
+    "Pass the mastery check without notes; revisit in 7 days"
+   ],
+   "gate": "Reimplement masked multi-head attention from an empty file in under 45 minutes, matching the reference to your stated tolerance, then explain every tensor shape and reproduce the KV-cache memory formula from memory.",
+   "resources": [
+    {
+     "title": "Attention Is All You Need",
+     "url": "https://arxiv.org/abs/1706.03762",
+     "kind": "Paper"
+    },
+    {
+     "title": "The Illustrated Transformer",
+     "url": "https://jalammar.github.io/illustrated-transformer/",
+     "kind": "Read"
+    },
+    {
+     "title": "RoPE",
+     "url": "https://arxiv.org/abs/2104.09864",
+     "kind": "Paper"
+    },
+    {
+     "title": "Layer Normalization",
+     "url": "https://arxiv.org/abs/1607.06450",
+     "kind": "Paper"
+    },
+    {
+     "title": "CS336 lectures",
+     "url": "https://stanford-cs336.github.io/spring2025/",
+     "kind": "Video"
+    },
+    {
+     "title": "Karpathy — build GPT",
+     "url": "https://www.youtube.com/watch?v=kCc8FmEb1nY",
+     "kind": "Video"
+    }
+   ]
+  },
+  {
+   "id": "m14",
+   "num": 14,
+   "title": "Representation learning & embeddings",
+   "description": "What a vector means, and what makes two of them close.",
+   "group": "201 / Deep Learning",
+   "course": "201",
+   "sequence": "core-ai",
+   "hours": 14,
+   "weeks": 1,
+   "priority": false,
+   "pre": "Modules 1, 2, 4, 8. Inner products and norms, SVD, expectation, KL divergence and mutual information.",
+   "topics": [
+    "Embeddings as geometry: cosine vs dot vs Euclidean, and what normalization changes",
+    "Contrastive objectives, InfoNCE, temperature, in-batch and hard negatives",
+    "Dual-encoder vs cross-encoder, and the cost argument that decides between them",
+    "Dimensionality, anisotropy, whitening",
+    "Evaluating a representation: recall@k, nDCG, alignment and uniformity"
+   ],
+   "reading": [
+    "Representation Learning with Contrastive Predictive Coding. SimCLR. Sentence-BERT. Dense Passage Retrieval. Understanding Contrastive Representation Learning through Alignment and Uniformity."
+   ],
+   "coding": [
+    "Train a small dual encoder on a toy corpus with in-batch negatives. Oracle: recall@10 on a held-out set strictly beats both a random-embedding baseline and TF-IDF, reported as a mean over 3 seeds with the spread.",
+    "Sweep temperature over {0.01, 0.05, 0.2, 1.0} and two batch sizes. Oracle: your InfoNCE loss equals cross-entropy over the similarity logits to 1e-6; plot recall@10 and state the direction of each effect.",
+    "Show L2 normalization makes dot-product and cosine ranking identical. Oracle: identical argsort across 1000 queries, and Euclidean ranking a monotone transform of the same order."
+   ],
+   "written": [
+    "Derive InfoNCE as a lower bound on mutual information and say where the bound is loose.",
+    "Explain the one situation where a cross-encoder must beat a dual encoder, using the retrieve-then-rerank cost argument.",
+    "For 10M documents at 768-d fp32: derive index memory and per-query cost of exact search, then say at what QPS exact search stops being viable."
+   ],
+   "milestones": [
+    "Explain the concepts and complete the prerequisite check",
+    "Finish written derivations and working implementations",
+    "Pass the mastery check without notes; revisit in 7 days"
+   ],
+   "gate": "From memory, explain why in-batch negatives work, derive InfoNCE, and predict the direction of recall under a temperature change before running the sweep.",
+   "resources": [
+    {
+     "title": "CPC / InfoNCE",
+     "url": "https://arxiv.org/abs/1807.03748",
+     "kind": "Paper"
+    },
+    {
+     "title": "SimCLR",
+     "url": "https://arxiv.org/abs/2002.05709",
+     "kind": "Paper"
+    },
+    {
+     "title": "Sentence-BERT",
+     "url": "https://arxiv.org/abs/1908.10084",
+     "kind": "Paper"
+    },
+    {
+     "title": "DPR",
+     "url": "https://arxiv.org/abs/2004.04906",
+     "kind": "Paper"
+    },
+    {
+     "title": "Alignment & Uniformity",
+     "url": "https://arxiv.org/abs/2005.10242",
+     "kind": "Paper"
+    }
+   ]
+  },
+  {
+   "id": "m15",
+   "num": 15,
+   "title": "Generative modeling, likelihood & decoding",
+   "description": "What likelihood measures, and what it quietly doesn't.",
+   "group": "203 / Deep Generative Models",
+   "course": "203",
+   "sequence": "core-ai",
+   "hours": 16,
+   "weeks": 1,
+   "priority": false,
+   "pre": "Modules 4, 8, 9. Densities, log-likelihood, KL, cross-entropy, softmax.",
+   "topics": [
+    "Maximum likelihood and cross-entropy as one objective",
+    "Perplexity, bits-per-token, bits-per-byte, and tokenizer invariance",
+    "Teacher forcing and exposure bias",
+    "Decoding: greedy, beam, temperature, top-k, nucleus — and output entropy",
+    "Latent-variable models and the ELBO; denoising diffusion, contrasted with autoregressive likelihood",
+    "What a likelihood number cannot tell you about sample quality"
+   ],
+   "reading": [
+    "The Curious Case of Neural Text Degeneration. Auto-Encoding Variational Bayes. Denoising Diffusion Probabilistic Models. The GPT-2 report."
+   ],
+   "coding": [
+    "Implement cross-entropy, perplexity and bits-per-byte from logits. Oracle: matches F.cross_entropy to 1e-6; perplexity equals exp(mean NLL) exactly; bits-per-byte agrees within 1e-3 across two different tokenizers on the same text while perplexity does not.",
+    "Implement greedy, temperature, top-k and nucleus sampling. Oracle: p=1.0 reduces to pure sampling and temperature→0 reduces to greedy, producing identical outputs under a fixed seed; plot output entropy against temperature.",
+    "Fit a tiny VAE on 8×8 synthetic data. Oracle: the ELBO is below an importance-sampled log-likelihood estimate (1000 samples) on at least 95% of held-out points."
+   ],
+   "written": [
+    "Show that minimizing forward KL to the data distribution is maximum likelihood, and derive the mode-covering consequence for samples.",
+    "Explain why perplexity is not comparable across tokenizers, and what is.",
+    "Derive the ELBO from Jensen's inequality and name the gap exactly.",
+    "Argue the case where beam search actively hurts open-ended generation."
+   ],
+   "milestones": [
+    "Explain the concepts and complete the prerequisite check",
+    "Finish written derivations and working implementations",
+    "Pass the mastery check without notes; revisit in 7 days"
+   ],
+   "gate": "Derive the ELBO and the MLE↔KL equivalence with no notes. Given an unseen decoding configuration, predict its effect on diversity and on factual error rate, then test your prediction.",
+   "resources": [
+    {
+     "title": "Nucleus sampling",
+     "url": "https://arxiv.org/abs/1904.09751",
+     "kind": "Paper"
+    },
+    {
+     "title": "VAE",
+     "url": "https://arxiv.org/abs/1312.6114",
+     "kind": "Paper"
+    },
+    {
+     "title": "DDPM",
+     "url": "https://arxiv.org/abs/2006.11239",
+     "kind": "Paper"
+    },
+    {
+     "title": "GPT-2 report",
+     "url": "https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf",
+     "kind": "Paper"
+    }
+   ]
+  },
+  {
+   "id": "m16",
+   "num": 16,
+   "title": "Scaling, compute budgets & training economics",
+   "description": "What a training run costs before you start it.",
+   "group": "301 / LM from Scratch",
+   "course": "301",
+   "sequence": "systems",
+   "hours": 12,
+   "weeks": 1,
+   "priority": false,
+   "pre": "Modules 3, 9, 13. Optimization basics and parameter/FLOP accounting.",
+   "topics": [
+    "FLOPs ≈ 6ND, and the parameter-versus-data tradeoff",
+    "Kaplan versus Chinchilla; compute-optimal versus inference-optimal",
+    "Learning-rate schedules, batch-size scaling, critical batch size",
+    "Mixed precision and where numerics bite",
+    "Memory accounting: parameters, gradients, optimizer state, activations",
+    "What scaling laws do not predict"
+   ],
+   "reading": [
+    "Scaling Laws for Neural Language Models. Training Compute-Optimal Large Language Models. An Empirical Model of Large-Batch Training. Mixed Precision Training."
+   ],
+   "coding": [
+    "Write a memory and FLOP calculator for a decoder model. Oracle: exact parameter count and peak memory within 15% of a real PyTorch run, across 3 configurations.",
+    "Train a tiny LM at 4 compute budgets and fit a power law. Oracle: the fit predicts a 5th held-out budget's loss within its own stated error bars.",
+    "Oracle: measure directly that AdamW optimizer state is 2× parameter memory in fp32."
+   ],
+   "written": [
+    "Derive 6ND and state exactly which operations it counts and which it ignores.",
+    "For a fixed training budget, compute the Chinchilla-optimal N and D. Then redo it assuming 10^12 tokens of inference, and explain why the answer moves.",
+    "Name a capability a scaling law cannot tell you about, and why."
+   ],
+   "milestones": [
+    "Explain the concepts and complete the prerequisite check",
+    "Finish written derivations and working implementations",
+    "Pass the mastery check without notes; revisit in 7 days"
+   ],
+   "gate": "From memory, estimate training cost and GPU-memory feasibility for a given (model, data, hardware) triple, stating assumptions — within an order of magnitude of a careful calculation, and say where your estimate is weakest.",
+   "resources": [
+    {
+     "title": "Kaplan scaling laws",
+     "url": "https://arxiv.org/abs/2001.08361",
+     "kind": "Paper"
+    },
+    {
+     "title": "Chinchilla",
+     "url": "https://arxiv.org/abs/2203.15556",
+     "kind": "Paper"
+    },
+    {
+     "title": "Large-batch training",
+     "url": "https://arxiv.org/abs/1706.02677",
+     "kind": "Paper"
+    },
+    {
+     "title": "Mixed precision",
+     "url": "https://arxiv.org/abs/1710.03740",
+     "kind": "Paper"
+    }
+   ]
+  },
+  {
+   "id": "m17",
+   "num": 17,
+   "title": "Preference learning & post-training",
+   "description": "Turning a pretrained model into one that does what you asked.",
+   "group": "202 / Deep RL",
+   "course": "202",
+   "sequence": "core-ai",
+   "hours": 18,
+   "weeks": 2,
+   "priority": true,
+   "pre": "Modules 4, 8, 11, 12. KL divergence, policy gradients, importance sampling, advantage estimation.",
+   "topics": [
+    "SFT as behaviour cloning on demonstrations",
+    "Reward modeling from pairwise preferences; Bradley–Terry",
+    "RLHF with PPO, and the KL penalty as a constraint",
+    "DPO as a closed-form reparameterization of the KL-regularized optimum",
+    "Reward hacking, over-optimization, and spending a KL budget",
+    "AI feedback and constitutional methods",
+    "Evaluating a post-trained model without fooling yourself"
+   ],
+   "reading": [
+    "Training language models to follow instructions (InstructGPT). Direct Preference Optimization. Constitutional AI. Scaling Laws for Reward Model Overoptimization. PPO."
+   ],
+   "coding": [
+    "Fit a Bradley–Terry reward model on synthetic preferences with known ground-truth reward. Oracle: Spearman correlation above 0.9 with ground truth, and an explicit demonstration that the reward is identifiable only up to an additive constant.",
+    "Implement DPO on a toy sequence task. Oracle: the implemented gradient matches the analytic form to 1e-6, and raising beta provably moves the policy toward the reference as measured by KL.",
+    "Reproduce over-optimization. Oracle: optimizing hard against a learned proxy makes true reward rise then fall, and the turning point moves predictably as the KL budget changes."
+   ],
+   "written": [
+    "Derive the DPO objective from the KL-regularized RL optimum, listing every assumption that makes the closed form valid.",
+    "Explain why the KL penalty is a constraint rather than a convenience, and connect the KL budget to Goodhart's law.",
+    "Compare RLHF-PPO and DPO on data requirements, compute and failure modes. Say when you would pick each."
+   ],
+   "milestones": [
+    "Explain the concepts and complete the prerequisite check",
+    "Finish written derivations and working implementations",
+    "Pass the mastery check without notes; revisit in 7 days"
+   ],
+   "gate": "Derive the KL-regularized optimal policy and DPO's closed form from scratch, then explain reward over-optimization using your own plot.",
+   "resources": [
+    {
+     "title": "InstructGPT",
+     "url": "https://arxiv.org/abs/2203.02155",
+     "kind": "Paper"
+    },
+    {
+     "title": "DPO",
+     "url": "https://arxiv.org/abs/2305.18290",
+     "kind": "Paper"
+    },
+    {
+     "title": "Constitutional AI",
+     "url": "https://arxiv.org/abs/2212.08073",
+     "kind": "Paper"
+    },
+    {
+     "title": "Reward model over-optimization",
+     "url": "https://arxiv.org/abs/2210.10760",
+     "kind": "Paper"
+    },
+    {
+     "title": "PPO",
+     "url": "https://arxiv.org/abs/1707.06347",
+     "kind": "Paper"
+    }
+   ]
+  },
+  {
+   "id": "m18",
+   "num": 18,
+   "title": "Evaluation, calibration & uncertainty",
+   "description": "Knowing whether a number means anything.",
+   "group": "102 / Machine Learning",
+   "course": "102",
+   "sequence": "core-ai",
+   "hours": 14,
+   "weeks": 1,
+   "priority": true,
+   "pre": "Modules 4, 6, 8. Estimators, bias and variance, cross-validation, entropy.",
+   "topics": [
+    "The measurement contract: population, metric, decision",
+    "Split discipline and leakage",
+    "Confidence intervals and the bootstrap",
+    "Proper scoring rules — log loss, Brier — and why accuracy is not one",
+    "Calibration, reliability diagrams, ECE, temperature scaling",
+    "Distribution shift: covariate, label, concept",
+    "Conformal prediction and distribution-free coverage",
+    "Multiple comparisons, and the cost of evaluating twelve variants once"
+   ],
+   "reading": [
+    "On Calibration of Modern Neural Networks. A Gentle Introduction to Conformal Prediction. Deep Ensembles. Hidden Technical Debt in Machine Learning Systems."
+   ],
+   "coding": [
+    "Implement bootstrap CIs for accuracy and AUC. Oracle: simulated coverage of nominal 95% intervals lands in 93–97% across 1000 synthetic replications.",
+    "Produce a reliability diagram and ECE for a deliberately overconfident classifier, then temperature-scale on validation. Oracle: ECE drops while accuracy is unchanged on the sample exactly.",
+    "Implement split conformal prediction. Oracle: empirical coverage within ±2% of 1−alpha on held-out data for alpha in {0.1, 0.05}."
+   ],
+   "written": [
+    "Show log loss and Brier are proper and accuracy is not. Give a concrete case where optimizing accuracy produces miscalibrated probabilities.",
+    "Twelve variants, one test set: compute the probability the apparent winner won by chance, and prescribe a protocol that fixes it.",
+    "State exactly what conformal prediction guarantees, and the difference between marginal and conditional coverage."
+   ],
+   "milestones": [
+    "Explain the concepts and complete the prerequisite check",
+    "Finish written derivations and working implementations",
+    "Pass the mastery check without notes; revisit in 7 days"
+   ],
+   "gate": "Design an evaluation protocol for a task you have never seen — metric, splits, interval, calibration check, stopping rule — and defend each choice. Then critique a published evaluation for leakage and multiplicity.",
+   "resources": [
+    {
+     "title": "On Calibration",
+     "url": "https://arxiv.org/abs/1706.04599",
+     "kind": "Paper"
+    },
+    {
+     "title": "Conformal prediction tutorial",
+     "url": "https://arxiv.org/abs/2107.07511",
+     "kind": "Paper"
+    },
+    {
+     "title": "Deep ensembles",
+     "url": "https://arxiv.org/abs/1612.01474",
+     "kind": "Paper"
+    },
+    {
+     "title": "Hidden technical debt in ML systems",
+     "url": "https://papers.nips.cc/paper_files/paper/2015/hash/86df7dcfd896fcaf2674f757a2463eba-Abstract.html",
+     "kind": "Paper"
+    }
+   ]
+  },
+  {
+   "id": "m19",
+   "num": 19,
+   "title": "Reasoning about systems with a model in the loop",
+   "description": "The design loop, and the five things a model changes about it.",
+   "group": "401 / Designing Agentic Systems",
+   "course": "401",
+   "sequence": "systems",
+   "hours": 12,
+   "weeks": 1,
+   "priority": true,
+   "pre": "Back-of-envelope arithmetic, HTTP and basic storage concepts. m4 helps for reading latency as a distribution.",
+   "topics": [
+    "The loop: requirements → constraints → estimates → components → bottlenecks → failure analysis",
+    "SLI, SLO, error budget, and why most \"quality\" metrics are not SLIs",
+    "Latency as a distribution; p50/p95/p99; tail amplification under fan-out",
+    "What a model changes: non-determinism, token-level streaming latency, cost per request as a first-class SLO, the gap between capability and reliability",
+    "The determinism boundary — which parts of the system are not allowed to be probabilistic"
+   ],
+   "reading": [
+    "Designing Data-Intensive Applications ch. 1–2. SRE book ch. 3–4. The Tail at Scale. Building effective agents."
+   ],
+   "coding": [
+    "Instrument a toy agent endpoint and produce a latency histogram. Oracle: report p50/p95/p99 alongside the mean for the same run, and show what the mean hides.",
+    "Simulate fan-out: one request into k parallel subcalls drawn from your measured distribution. Oracle: measured combined p99 matches the analytic 1−(1−p)^k prediction within sampling error for k in {1, 3, 10}.",
+    "Write a cost model for one agent run (tokens in/out per step × price × steps). Oracle: predicted cost within 5% of the provider's logged usage."
+   ],
+   "written": [
+    "Write SLOs for an agentic support assistant: SLI, target, measurement window, error-budget policy. Explain why \"resolution rate\" as usually stated is not an SLI.",
+    "Draw the determinism boundary for that system and list which components must be replayable.",
+    "Explain why \"the model got better\" is not a capacity plan."
+   ],
+   "milestones": [
+    "Explain the concepts and complete the prerequisite check",
+    "Finish written derivations and working implementations",
+    "Pass the mastery check without notes; revisit in 7 days"
+   ],
+   "gate": "Given a one-line agentic product idea, produce requirements, estimates, a component diagram and the top three failure modes in 30 minutes — with numbers.",
+   "resources": [
+    {
+     "title": "DDIA",
+     "url": "https://dataintensive.net/",
+     "kind": "Read"
+    },
+    {
+     "title": "Google SRE book",
+     "url": "https://sre.google/sre-book/table-of-contents/",
+     "kind": "Read"
+    },
+    {
+     "title": "The Tail at Scale",
+     "url": "https://research.google/pubs/the-tail-at-scale/",
+     "kind": "Paper"
+    },
+    {
+     "title": "Building effective agents",
+     "url": "https://www.anthropic.com/engineering/building-effective-agents",
+     "kind": "Read"
+    }
+   ]
+  },
+  {
+   "id": "m20",
+   "num": 20,
+   "title": "Inference serving & the economics of tokens",
+   "description": "Why decode is slow, why batching helps throughput and hurts your p99.",
+   "group": "302 / ML Systems Engineering",
+   "course": "302",
+   "sequence": "systems",
+   "hours": 18,
+   "weeks": 2,
+   "priority": true,
+   "pre": "m19, and m13 for the KV cache. Little's law.",
+   "topics": [
+    "Prefill vs decode; TTFT vs inter-token latency; why decode is memory-bandwidth-bound",
+    "KV cache size, fragmentation, paged attention",
+    "Static vs continuous batching, and the throughput/latency frontier",
+    "Little's law, admission control, queue discipline, backpressure",
+    "Speculative decoding; quantization and distillation as latency tools",
+    "Prompt caching, and prompt layout as a cache-hit decision",
+    "Accelerator autoscaling, cold starts, multi-tenancy, noisy neighbours",
+    "The honest build-vs-buy line: when to just call an API"
+   ],
+   "reading": [
+    "Efficient Memory Management for LLM Serving with PagedAttention. Orca: continuous batching (OSDI '22). FlashAttention. Fast Inference from Transformers via Speculative Decoding. Timeouts, retries and backoff with jitter."
+   ],
+   "coding": [
+    "Build a queueing simulator for a batched inference server. Oracle: Little's law (L = λW) holds within 2% over a long run; plot the throughput versus p99-latency frontier across batch sizes.",
+    "Measure TTFT and per-token latency against a real served model at 3 prompt lengths. Oracle: prefill cost is linear in prompt tokens with a reported R², and per-token decode latency is roughly flat.",
+    "Implement prompt-prefix caching in front of a model call. Oracle: the hit path measurably cuts TTFT, and you can name and demonstrate the exact prompt-layout change that destroyed the hit rate."
+   ],
+   "written": [
+    "Derive KV cache bytes for a given model and context, then compute maximum concurrent sessions on one 80GB accelerator. Specify the admission control you would add.",
+    "Explain why batching raises throughput while raising p99, and name the knob you would expose to callers.",
+    "Write the build-vs-buy break-even for self-serving, in requests per month."
+   ],
+   "milestones": [
+    "Explain the concepts and complete the prerequisite check",
+    "Finish written derivations and working implementations",
+    "Pass the mastery check without notes; revisit in 7 days"
+   ],
+   "gate": "Size a serving tier from a traffic spec — instances, batch size, expected p99, monthly cost — defend every number, and say which one is most likely wrong.",
+   "resources": [
+    {
+     "title": "PagedAttention / vLLM",
+     "url": "https://arxiv.org/abs/2309.06180",
+     "kind": "Paper"
+    },
+    {
+     "title": "Orca continuous batching",
+     "url": "https://www.usenix.org/conference/osdi22/presentation/yu",
+     "kind": "Paper"
+    },
+    {
+     "title": "FlashAttention",
+     "url": "https://arxiv.org/abs/2205.14135",
+     "kind": "Paper"
+    },
+    {
+     "title": "Speculative decoding",
+     "url": "https://arxiv.org/abs/2211.17192",
+     "kind": "Paper"
+    },
+    {
+     "title": "Timeouts, retries & backoff",
+     "url": "https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/",
+     "kind": "Read"
+    }
+   ]
+  },
+  {
+   "id": "m21",
+   "num": 21,
+   "title": "Context engineering & memory architecture",
+   "description": "The context window as a scarce resource with a budget and a decay curve.",
+   "group": "401 / Designing Agentic Systems",
+   "course": "401",
+   "sequence": "systems",
+   "hours": 16,
+   "weeks": 1,
+   "priority": true,
+   "pre": "m19, m20, and m13 and m15.",
+   "topics": [
+    "Context as scarce, costly and degrading — not as a container",
+    "Position effects over long contexts; the shape of \"lost in the middle\"",
+    "Retrieval vs long context vs fine-tuning as three answers to one question",
+    "Compaction: summarize-and-carry, note files, structured external state",
+    "Short-term vs long-term, episodic vs semantic memory",
+    "What belongs in the system prompt, in a tool result, in a store, in the weights",
+    "Cache-aware layout: stable prefixes first, and why that's architecture not formatting",
+    "The failure signature of an over-stuffed window"
+   ],
+   "reading": [
+    "Effective context engineering for AI agents. Lost in the Middle. MemGPT. Building effective agents."
+   ],
+   "coding": [
+    "Build a needle-in-a-haystack harness. Oracle: accuracy as a function of needle depth and context length, at least 100 trials per cell, with confidence intervals, identifying where it degrades.",
+    "Implement a summarize-and-carry compaction loop for a long multi-turn task. Oracle: the task completes past the raw context limit, and recall of 20 planted facts before versus after compaction quantifies what was lost.",
+    "Instrument per-turn token accounting split into system / tools / history / retrieved. Oracle: a stacked plot over a 30-step run showing where the window actually went."
+   ],
+   "written": [
+    "For a given assistant, decide what lives in the system prompt, in tool results, in a memory store, and in fine-tuned weights — justified on cost, latency and freshness.",
+    "Explain why a stable prompt prefix is an architectural decision.",
+    "Describe your compaction policy and the evidence you would need before trusting it."
+   ],
+   "milestones": [
+    "Explain the concepts and complete the prerequisite check",
+    "Finish written derivations and working implementations",
+    "Pass the mastery check without notes; revisit in 7 days"
+   ],
+   "gate": "Diagnose a context-starved agent from its traces alone and prescribe the fix; predict a new agent's per-step token budget within 25% before running it.",
+   "resources": [
+    {
+     "title": "Effective context engineering",
+     "url": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents",
+     "kind": "Read"
+    },
+    {
+     "title": "Lost in the Middle",
+     "url": "https://arxiv.org/abs/2307.03172",
+     "kind": "Paper"
+    },
+    {
+     "title": "MemGPT",
+     "url": "https://arxiv.org/abs/2310.08560",
+     "kind": "Paper"
+    },
+    {
+     "title": "Building effective agents",
+     "url": "https://www.anthropic.com/engineering/building-effective-agents",
+     "kind": "Read"
+    }
+   ]
+  },
+  {
+   "id": "m22",
+   "num": 22,
+   "title": "Retrieval & knowledge systems",
+   "description": "Getting the right 4 kilobytes in front of the model, repeatedly and freshly.",
+   "group": "302 / ML Systems Engineering",
+   "course": "302",
+   "sequence": "systems",
+   "hours": 18,
+   "weeks": 2,
+   "priority": false,
+   "pre": "m21, and m14 and m2.",
+   "topics": [
+    "Chunking and the granularity/precision tradeoff",
+    "Dense vs sparse vs hybrid; BM25 as a baseline that keeps winning",
+    "ANN indexes — HNSW, IVF-PQ — and the recall/latency/memory triangle",
+    "Rerankers and the retrieve-then-rerank pattern",
+    "Freshness, incremental indexing, deletes and tombstones",
+    "Point-in-time correctness and training/serving skew",
+    "Multi-tenant filtering: pre-filter vs post-filter, and the silent-truncation bug",
+    "Retrieval evaluation: recall@k and nDCG, then end-to-end answer quality"
+   ],
+   "reading": [
+    "Retrieval-Augmented Generation (Lewis et al.). DPR. ColBERT. HNSW. Contextual retrieval. Hidden Technical Debt in Machine Learning Systems."
+   ],
+   "coding": [
+    "Build a retrieval eval set of at least 100 query/gold-doc pairs and measure recall@{1,5,20} for BM25, dense and hybrid. Oracle: hybrid beats both single methods at recall@20, or you explain precisely why it doesn't on your data.",
+    "Compare exact search against HNSW. Oracle: recall@10 relative to exact as ef_search varies, plotted against latency, identifying the config that reaches ≥0.95 recall and its cost.",
+    "Implement tenant-scoped pre-filtering and post-filtering. Oracle: demonstrate a query where post-filtering silently returns fewer than k results, then fix it."
+   ],
+   "written": [
+    "Derive index memory and query cost for 50M chunks at 768-d under flat, HNSW and IVF-PQ. Recommend one and state the recall you are buying.",
+    "Explain point-in-time correctness with a concrete leakage example that inflates offline metrics.",
+    "Specify a freshness SLO for an hourly-changing knowledge base and the pipeline that meets it."
+   ],
+   "milestones": [
+    "Explain the concepts and complete the prerequisite check",
+    "Finish written derivations and working implementations",
+    "Pass the mastery check without notes; revisit in 7 days"
+   ],
+   "gate": "From a corpus description plus a latency and cost budget, choose chunking, index, filter strategy and eval protocol — and justify the recall you chose to accept.",
+   "resources": [
+    {
+     "title": "RAG",
+     "url": "https://arxiv.org/abs/2005.11401",
+     "kind": "Paper"
+    },
+    {
+     "title": "DPR",
+     "url": "https://arxiv.org/abs/2004.04906",
+     "kind": "Paper"
+    },
+    {
+     "title": "ColBERT",
+     "url": "https://arxiv.org/abs/2004.12832",
+     "kind": "Paper"
+    },
+    {
+     "title": "HNSW",
+     "url": "https://arxiv.org/abs/1603.09320",
+     "kind": "Paper"
+    },
+    {
+     "title": "Contextual retrieval",
+     "url": "https://www.anthropic.com/news/contextual-retrieval",
+     "kind": "Read"
+    },
+    {
+     "title": "Hidden technical debt",
+     "url": "https://papers.nips.cc/paper_files/paper/2015/hash/86df7dcfd896fcaf2674f757a2463eba-Abstract.html",
+     "kind": "Paper"
+    }
+   ]
+  },
+  {
+   "id": "m23",
+   "num": 23,
+   "title": "Tools, actions & effects",
+   "description": "The moment the system stops reading and starts doing.",
+   "group": "401 / Designing Agentic Systems",
+   "course": "401",
+   "sequence": "systems",
+   "hours": 16,
+   "weeks": 1,
+   "priority": true,
+   "pre": "m19, m21. Basic API and authorization concepts.",
+   "topics": [
+    "The tool interface as a contract: naming, schemas, and errors as information",
+    "Designing tools a model can actually use — one job, legible failure",
+    "Read vs write vs irreversible, and why the taxonomy drives everything else",
+    "Idempotency keys and exactly-once-in-effect",
+    "Authorization: least privilege, scoped short-lived credentials, the confused deputy",
+    "Sandboxing and resource limits",
+    "Human-in-the-loop approval, and what must never be auto-approved",
+    "Compensating actions and sagas; what cannot be compensated",
+    "Tool discovery at scale; MCP-style interfaces"
+   ],
+   "reading": [
+    "Model Context Protocol specification. Building effective agents. Gorilla. Toolformer. DDIA ch. 9 on sagas and compensating transactions."
+   ],
+   "coding": [
+    "Write 3 tools with JSON schemas and deliberately unhelpful error messages, measure agent task success over at least 20 runs, then rewrite the errors to be actionable. Oracle: the success-rate delta with a confidence interval.",
+    "Implement idempotency keys on a write tool. Oracle: replaying an identical call 5× leaves exactly one effect, and a retry after timeout does not double-charge.",
+    "Build a permission layer: a manifest classifying each tool read/write/irreversible, with irreversible calls requiring an explicit approval token. Oracle: a test proving an unapproved irreversible call is refused and logged."
+   ],
+   "written": [
+    "Classify a real tool set into read / write / irreversible and define the approval policy. Defend it to someone who wants fewer prompts.",
+    "Explain the confused-deputy problem with a concrete agent example, plus two mitigations and their cost.",
+    "Design a compensating action for a booking tool. State what cannot be compensated and what that forces in the UX."
+   ],
+   "milestones": [
+    "Explain the concepts and complete the prerequisite check",
+    "Finish written derivations and working implementations",
+    "Pass the mastery check without notes; revisit in 7 days"
+   ],
+   "gate": "Take a real tool API, rewrite it for an agent — schema, errors, idempotency, permission class — and defend the changes with measured task success.",
+   "resources": [
+    {
+     "title": "MCP specification",
+     "url": "https://modelcontextprotocol.io/docs/getting-started/intro",
+     "kind": "Read"
+    },
+    {
+     "title": "Building effective agents",
+     "url": "https://www.anthropic.com/engineering/building-effective-agents",
+     "kind": "Read"
+    },
+    {
+     "title": "Gorilla",
+     "url": "https://arxiv.org/abs/2305.15334",
+     "kind": "Paper"
+    },
+    {
+     "title": "Toolformer",
+     "url": "https://arxiv.org/abs/2302.04761",
+     "kind": "Paper"
+    }
+   ]
+  },
+  {
+   "id": "m24",
+   "num": 24,
+   "title": "Orchestration, control flow & durability",
+   "description": "When a loop beats a pipeline, and how to survive being killed mid-run.",
+   "group": "401 / Designing Agentic Systems",
+   "course": "401",
+   "sequence": "systems",
+   "hours": 18,
+   "weeks": 2,
+   "priority": true,
+   "pre": "m19, m23. State machines and basic concurrency.",
+   "topics": [
+    "Workflow vs agent: when fixed control flow is strictly better",
+    "The agent loop — plan, act, observe — and its termination conditions",
+    "Patterns: prompt chaining, routing, parallelization, orchestrator-worker, evaluator-optimizer",
+    "Durable execution: checkpointing, resume, replay, exactly-once steps",
+    "Retries, timeouts, backoff with jitter, budget caps, loop breakers",
+    "Subagents as context isolation",
+    "Multi-agent coordination, shared state, and why one good agent often wins",
+    "Handing off to a human without losing the thread"
+   ],
+   "reading": [
+    "Building effective agents. ReAct. Reflexion. How we built our multi-agent research system. Don't build multi-agents (Cognition). Temporal durable execution docs. 12-factor agents."
+   ],
+   "coding": [
+    "Implement one task twice — fixed workflow and free agent loop. Oracle: success rate, cost and p95 latency over at least 20 runs each, plus the stated condition under which the winner flips.",
+    "Add durable checkpointing, then SIGKILL mid-run and resume. Oracle: the effect log has exactly one entry per step, and the final result matches an uninterrupted run.",
+    "Implement step, token and wall-clock budgets with a loop breaker. Oracle: on a deliberately unsolvable task the agent terminates with a legible failure in 10 of 10 trials instead of looping."
+   ],
+   "written": [
+    "State your decision rule for workflow vs agent, apply it to three real tasks, and give the cost of being wrong in each direction.",
+    "Explain what durable execution guarantees and what it does not; identify the steps in your design that cannot be safely replayed.",
+    "Argue for or against multi-agent for research-style tasks using the context-isolation and coordination-cost arguments."
+   ],
+   "milestones": [
+    "Explain the concepts and complete the prerequisite check",
+    "Finish written derivations and working implementations",
+    "Pass the mastery check without notes; revisit in 7 days"
+   ],
+   "gate": "Design the control flow for a nontrivial agentic task — termination, budgets, checkpoints, human handoff — and defend it against a reviewer asking \"why not one prompt?\"",
+   "resources": [
+    {
+     "title": "Building effective agents",
+     "url": "https://www.anthropic.com/engineering/building-effective-agents",
+     "kind": "Read"
+    },
+    {
+     "title": "ReAct",
+     "url": "https://arxiv.org/abs/2210.03629",
+     "kind": "Paper"
+    },
+    {
+     "title": "Reflexion",
+     "url": "https://arxiv.org/abs/2303.11366",
+     "kind": "Paper"
+    },
+    {
+     "title": "Multi-agent research system",
+     "url": "https://www.anthropic.com/engineering/multi-agent-research-system",
+     "kind": "Read"
+    },
+    {
+     "title": "Don't build multi-agents",
+     "url": "https://cognition.ai/blog/dont-build-multi-agents",
+     "kind": "Read"
+    },
+    {
+     "title": "Temporal docs",
+     "url": "https://docs.temporal.io/",
+     "kind": "Read"
+    },
+    {
+     "title": "12-factor agents",
+     "url": "https://github.com/humanlayer/12-factor-agents",
+     "kind": "Code"
+    }
+   ]
+  },
+  {
+   "id": "m25",
+   "num": 25,
+   "title": "Reliability, failure & degradation",
+   "description": "Designing for the confidently wrong answer, not just the 500.",
+   "group": "402 / Operating Agentic Systems",
+   "course": "402",
+   "sequence": "systems",
+   "hours": 16,
+   "weeks": 1,
+   "priority": false,
+   "pre": "m19, m20, m24, and m4.",
+   "topics": [
+    "The failure taxonomy: provider outage, rate limit, timeout, malformed output, and confidently wrong output",
+    "Output validation and bounded schema repair; failing closed",
+    "Fallbacks and model routing",
+    "Hedged requests and what they cost",
+    "Circuit breakers, load shedding, graceful degradation",
+    "Rate limits as a hard dependency you don't control",
+    "Partial failure across multi-step runs; resumability",
+    "Fault injection and chaos for agents",
+    "Replay from traces as the primary debugging move"
+   ],
+   "reading": [
+    "SRE book ch. 21–22 (handling overload, cascading failures). The Tail at Scale. Principles of Chaos Engineering. Jepsen (for the method). Timeouts, retries and backoff with jitter."
+   ],
+   "coding": [
+    "Build a fault injector covering timeout, 429, truncated output, invalid JSON and plausible-but-wrong content. Oracle: the success-rate curve under each fault at 10% and 50% injection.",
+    "Implement structured output validation with one bounded repair attempt. Oracle: across 200 injected malformations, no invalid payload ever reaches downstream, and you report how often repair succeeded.",
+    "Implement hedging on the slowest call. Oracle: measured p99 improvement, the extra request cost, and the hedge delay at which the trade stops being worth it."
+   ],
+   "written": [
+    "Write the failure-mode table for your design: mode, detection, blast radius, mitigation, user-visible behaviour.",
+    "Explain why retrying a non-idempotent agent step is a correctness bug, not a latency optimization.",
+    "Define the degraded mode: what still works when the model is unavailable?"
+   ],
+   "milestones": [
+    "Explain the concepts and complete the prerequisite check",
+    "Finish written derivations and working implementations",
+    "Pass the mastery check without notes; revisit in 7 days"
+   ],
+   "gate": "Run your own system under fault injection, build the failure-mode table from real evidence, and ship one fix that moves a measured number.",
+   "resources": [
+    {
+     "title": "SRE book",
+     "url": "https://sre.google/sre-book/table-of-contents/",
+     "kind": "Read"
+    },
+    {
+     "title": "The Tail at Scale",
+     "url": "https://research.google/pubs/the-tail-at-scale/",
+     "kind": "Paper"
+    },
+    {
+     "title": "Principles of Chaos",
+     "url": "https://principlesofchaos.org/",
+     "kind": "Read"
+    },
+    {
+     "title": "Jepsen",
+     "url": "https://jepsen.io/analyses",
+     "kind": "Read"
+    }
+   ]
+  },
+  {
+   "id": "m26",
+   "num": 26,
+   "title": "Evaluation, observability & the ops loop",
+   "description": "Shipping a prompt change like it's a deploy, because it is one.",
+   "group": "402 / Operating Agentic Systems",
+   "course": "402",
+   "sequence": "systems",
+   "hours": 18,
+   "weeks": 2,
+   "priority": true,
+   "pre": "m19, m24, and m18 for intervals and multiplicity; m11 for off-policy intuition.",
+   "topics": [
+    "The trace as the unit of debugging: spans, tool calls, token accounting",
+    "Building offline eval sets out of real traces",
+    "Task-level vs step-level metrics, and per-step compounding",
+    "LLM-as-judge: judge bias, position bias, human agreement, and how to validate a judge",
+    "Regression suites; the prompt change as a deploy",
+    "Online metrics, A/B tests, and the counterfactual problem",
+    "Shadow mode, canaries, rollback triggers",
+    "Drift detection",
+    "Incident response when the only thing that changed was a prompt"
+   ],
+   "reading": [
+    "Judging LLM-as-a-Judge (MT-Bench). Chatbot Arena. SWE-bench. τ-bench. OpenTelemetry concepts. Hidden Technical Debt in Machine Learning Systems."
+   ],
+   "coding": [
+    "Add span-level tracing to an agent and build a viewer or dump showing every step, tool call and token count. Oracle: root-cause one real failure from the trace alone.",
+    "Build a 50-case eval set from your own traces with task-level pass/fail and bootstrap CIs. Oracle: show whether a prompt change moves the metric beyond the interval — and report it either way.",
+    "Validate an LLM judge: hand-label 50 cases, measure Cohen's kappa against the judge, and test position bias by swapping candidate order. Oracle: both numbers reported, with a verdict on whether the judge is usable."
+   ],
+   "written": [
+    "Specify the eval protocol for a prompt change: the deploy gate, the rollback trigger, and the sample size needed to detect a 5-point move.",
+    "Explain how a 95% task pass rate can still be an unusable product, using per-step compounding.",
+    "Design the incident review for \"the agent started refusing valid requests after Tuesday's prompt edit\"."
+   ],
+   "milestones": [
+    "Explain the concepts and complete the prerequisite check",
+    "Finish written derivations and working implementations",
+    "Pass the mastery check without notes; revisit in 7 days"
+   ],
+   "gate": "Ship a change behind your own eval harness with a pre-registered metric, sample size and rollback rule — and report the result honestly, including a null result.",
+   "resources": [
+    {
+     "title": "Judging LLM-as-a-Judge",
+     "url": "https://arxiv.org/abs/2306.05685",
+     "kind": "Paper"
+    },
+    {
+     "title": "Chatbot Arena",
+     "url": "https://arxiv.org/abs/2403.04132",
+     "kind": "Paper"
+    },
+    {
+     "title": "SWE-bench",
+     "url": "https://arxiv.org/abs/2310.06770",
+     "kind": "Paper"
+    },
+    {
+     "title": "τ-bench",
+     "url": "https://arxiv.org/abs/2406.12045",
+     "kind": "Paper"
+    },
+    {
+     "title": "OpenTelemetry concepts",
+     "url": "https://opentelemetry.io/docs/concepts/",
+     "kind": "Read"
+    }
+   ]
+  },
+  {
+   "id": "m27",
+   "num": 27,
+   "title": "Security & trust boundaries",
+   "description": "Untrusted text, private data, and the ability to act — pick at most two.",
+   "group": "402 / Operating Agentic Systems",
+   "course": "402",
+   "sequence": "systems",
+   "hours": 16,
+   "weeks": 1,
+   "priority": true,
+   "pre": "m23, m24. Basic authentication and authorization.",
+   "topics": [
+    "The lethal trifecta: untrusted input + private data + external action",
+    "Prompt injection, direct and indirect",
+    "Exfiltration channels: URLs, images, tool arguments, error messages",
+    "Instruction/data separation, and why it is not solved",
+    "Least privilege for tools; scoped, short-lived credentials",
+    "Sandboxing and egress control",
+    "Tenant isolation in retrieval and in memory",
+    "Model output as untrusted input downstream: SQL, shell, SSRF, XSS",
+    "Audit logs that outlive the agent",
+    "Supply chain for prompts, tools and MCP servers"
+   ],
+   "reading": [
+    "OWASP Top 10 for LLM Applications. Not what you've signed up for (indirect prompt injection). The lethal trifecta (Willison). MCP security guidance."
+   ],
+   "coding": [
+    "Build an indirect-injection testbed where a retrieved document instructs the agent to exfiltrate. Oracle: attack success rate over at least 30 attempts with no defense, with tool-permission gating, and with egress allowlisting — all three reported.",
+    "Implement tenant isolation in retrieval with an adversarial test attempting cross-tenant reads via filter bypass and prompt manipulation. Oracle: zero foreign documents retrieved across 50 attempts.",
+    "Pass agent-generated strings across a SQL and a shell boundary with parameterization and escaping. Oracle: injection attempts provably neutralized."
+   ],
+   "written": [
+    "Draw your design's trust boundaries and mark every crossing where untrusted text reaches a privileged action.",
+    "Explain why prompt-level mitigations are defense in depth rather than controls, and name the actual control.",
+    "Write the authorization model for an agent acting on a user's behalf, including delegation and audit."
+   ],
+   "milestones": [
+    "Explain the concepts and complete the prerequisite check",
+    "Finish written derivations and working implementations",
+    "Pass the mastery check without notes; revisit in 7 days"
+   ],
+   "gate": "Attack your own system, document what worked, ship architectural (not prompt-level) mitigations, then re-run the suite and report the delta.",
+   "resources": [
+    {
+     "title": "OWASP Top 10 for LLMs",
+     "url": "https://owasp.org/www-project-top-10-for-large-language-model-applications/",
+     "kind": "Read"
+    },
+    {
+     "title": "Indirect prompt injection",
+     "url": "https://arxiv.org/abs/2302.12173",
+     "kind": "Paper"
+    },
+    {
+     "title": "The lethal trifecta",
+     "url": "https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/",
+     "kind": "Read"
+    },
+    {
+     "title": "MCP specification",
+     "url": "https://modelcontextprotocol.io/docs/getting-started/intro",
+     "kind": "Read"
+    }
+   ]
+  },
+  {
+   "id": "m28",
+   "num": 28,
+   "title": "Cost, capacity & unit economics",
+   "description": "Cost per completed task, which is the only number that matters.",
+   "group": "402 / Operating Agentic Systems",
+   "course": "402",
+   "sequence": "systems",
+   "hours": 12,
+   "weeks": 1,
+   "priority": false,
+   "pre": "m20, m24, m26.",
+   "topics": [
+    "Unit economics: cost per task, not per token; the step-count multiplier",
+    "Model cascades and routing by difficulty",
+    "Caching ROI: prompt cache, result cache, semantic cache and its false-hit risk",
+    "Batch vs interactive pricing",
+    "Capacity planning with growth and seasonality",
+    "Build vs buy across model, serving and vector store",
+    "Pricing an agentic feature",
+    "The cost of evaluation itself",
+    "Where the cost curve breaks as capability rises"
+   ],
+   "reading": [
+    "DDIA ch. 1 on cost and maintainability. Chinchilla, read for the inference-optimal argument. Agents (Chip Huyen). Current vendor pricing pages as primary sources."
+   ],
+   "coding": [
+    "Instrument cost per completed task across at least 50 runs. Oracle: mean, p95 and the tail, plus identification of the single step driving cost.",
+    "Implement a two-tier cascade — small model with a verification gate, escalating to large. Oracle: measured cost reduction and quality delta on your eval set, and the routing threshold at which quality loss becomes unacceptable, stated explicitly.",
+    "Build a semantic result cache. Oracle: hit rate and false-hit rate on near-miss queries, with the quality cost of your chosen similarity threshold."
+   ],
+   "written": [
+    "Model the unit economics at 1k, 100k and 10M tasks/month. Show where it stops being profitable and which lever you pull first.",
+    "Write the capacity plan for a launch with 10× uncertainty in demand.",
+    "Explain why per-token optimizations are often dominated by step-count reductions."
+   ],
+   "milestones": [
+    "Explain the concepts and complete the prerequisite check",
+    "Finish written derivations and working implementations",
+    "Pass the mastery check without notes; revisit in 7 days"
+   ],
+   "gate": "Present a cost model for your own system that predicts next month's bill within 20%, and name the two decisions that most changed it.",
+   "resources": [
+    {
+     "title": "DDIA",
+     "url": "https://dataintensive.net/",
+     "kind": "Read"
+    },
+    {
+     "title": "Chinchilla",
+     "url": "https://arxiv.org/abs/2203.15556",
+     "kind": "Paper"
+    },
+    {
+     "title": "Agents — Chip Huyen",
+     "url": "https://huyenchip.com/2025/01/07/agents.html",
+     "kind": "Read"
+    },
+    {
+     "title": "CS329S ML systems design",
+     "url": "https://stanford-cs329s.github.io/syllabus.html",
+     "kind": "Video"
+    }
+   ]
+  },
+  {
+   "id": "m29",
+   "num": 29,
+   "title": "Capstone: design reviews under constraint",
+   "description": "Four designs, defended out loud, with numbers.",
+   "group": "402 / Operating Agentic Systems",
+   "course": "402",
+   "sequence": "systems",
+   "hours": 20,
+   "weeks": 2,
+   "priority": true,
+   "pre": "m19–m28.",
+   "topics": [
+    "Writing a design doc that invites attack",
+    "Requirements, non-goals, and naming the thing you are optimizing",
+    "Defending a design under questioning without bluffing",
+    "Reading someone else's design and finding the load-bearing assumption",
+    "Post-mortems that change a design"
+   ],
+   "reading": [
+    "Four designs, each given 90 minutes of design plus a written doc: a coding agent over a large private repository; a customer-support agent that can issue refunds, with money and irreversible actions; a research agent over a 50M-document corpus; and an internal agent platform serving 20 teams with shared tools."
+   ],
+   "coding": [
+    "For one of the four, build a vertical slice end-to-end: one real tool, retrieval, a durable loop, tracing, an eval harness and a cost number. Oracle: it runs, and you can show a trace and a cost-per-task figure from a real run."
+   ],
+   "written": [
+    "Four design docs, each with requirements, estimates, a component diagram, a failure-mode table, trust boundaries, an eval plan and unit economics.",
+    "A written critique of one of your own earlier designs, naming the assumption that breaks first."
+   ],
+   "milestones": [
+    "Explain the concepts and complete the prerequisite check",
+    "Finish written derivations and working implementations",
+    "Pass the mastery check without notes; revisit in 7 days"
+   ],
+   "gate": "A 45-minute live design and defense with no notes, producing numbers, a failure table and trust boundaries — and a reviewer should not be able to name a load-bearing assumption you haven't already named yourself.",
+   "resources": [
+    {
+     "title": "Building effective agents",
+     "url": "https://www.anthropic.com/engineering/building-effective-agents",
+     "kind": "Read"
+    },
+    {
+     "title": "Multi-agent research system",
+     "url": "https://www.anthropic.com/engineering/multi-agent-research-system",
+     "kind": "Read"
+    },
+    {
+     "title": "DDIA",
+     "url": "https://dataintensive.net/",
+     "kind": "Read"
+    },
+    {
+     "title": "Google SRE book",
+     "url": "https://sre.google/sre-book/table-of-contents/",
+     "kind": "Read"
+    }
+   ]
+  },
+  {
+   "id": "m30",
+   "num": 30,
+   "title": "Latent-variable, flow & score-based models",
+   "description": "The three ways to model a distribution you can't write down.",
+   "group": "203 / Deep Generative Models",
+   "course": "203",
+   "sequence": "core-ai",
+   "hours": 20,
+   "weeks": 2,
+   "priority": false,
+   "pre": "Modules 3, 4, 8, 9, 15. Change of variables and the Jacobian determinant, KL divergence, the ELBO, basic SDE intuition is not assumed.",
+   "topics": [
+    "The generative trilemma: sample quality, mode coverage, sampling speed — pick two",
+    "Normalizing flows: change of variables, invertible architectures, exact likelihood at the cost of expressiveness",
+    "VAEs revisited: amortized inference, posterior collapse, the reconstruction/KL balance",
+    "Energy-based models and why the partition function ruins everything",
+    "Score matching, denoising score matching, and Langevin sampling",
+    "Diffusion as a hierarchy of denoisers; the variance-preserving/variance-exploding view; flow matching as the modern simplification",
+    "GANs in one sitting: the minimax objective, mode collapse, and why they lost",
+    "Evaluating generative models: FID and Inception Score, and the published cases where both mislead"
+   ],
+   "reading": [
+    "NICE and RealNVP. Deep Unsupervised Learning using Nonequilibrium Thermodynamics. Generative Modeling by Estimating Gradients of the Data Distribution. Score-Based Generative Modeling through SDEs. Flow Matching for Generative Modeling. How to Train Your Energy-Based Models. Are GANs Created Equal? A Note on the Inception Score."
+   ],
+   "coding": [
+    "Implement a 2-D normalizing flow with exact log-likelihood. Oracle: the analytic log-determinant matches torch.autograd.functional.jacobian's log-determinant to 1e-5 on 100 random points, and sampling then inverting returns the input to 1e-6.",
+    "Implement denoising score matching on a 2-D mixture and sample with annealed Langevin dynamics. Oracle: the learned score matches the analytic score of the known mixture to a mean cosine similarity above 0.95 outside the low-density tails, and sampled mode weights are within 5% of the true mixture weights.",
+    "Train a small DDPM on 8×8 synthetic data and ablate the number of sampling steps. Oracle: report sample quality against wall-clock for {10, 50, 200, 1000} steps, and state where the quality/cost curve flattens.",
+    "Compute FID between two samples drawn from the same distribution. Oracle: show FID is non-zero and varies measurably with sample size (n = 100, 1000, 10000), demonstrating that small-sample FID comparisons are not meaningful."
+   ],
+   "written": [
+    "Derive the change-of-variables formula and explain exactly what invertibility costs you in architecture.",
+    "Show that denoising score matching and the diffusion training objective are the same thing up to weighting.",
+    "State the generative trilemma precisely and place autoregressive models, VAEs, flows, diffusion and GANs on it. Defend each placement.",
+    "Explain why the partition function makes maximum-likelihood training of an energy-based model intractable, and what score matching does about it."
+   ],
+   "milestones": [
+    "Explain the concepts and complete the prerequisite check",
+    "Finish written derivations and working implementations",
+    "Pass the mastery check without notes; revisit in 7 days"
+   ],
+   "gate": "Derive the ELBO, the change-of-variables formula and the score-matching objective in one sitting with no notes. Given an unseen generative task with a stated latency budget, pick a family and defend it on the trilemma.",
+   "resources": [
+    {
+     "title": "NICE",
+     "url": "https://arxiv.org/abs/1410.8516",
+     "kind": "Paper"
+    },
+    {
+     "title": "RealNVP",
+     "url": "https://arxiv.org/abs/1605.08803",
+     "kind": "Paper"
+    },
+    {
+     "title": "Nonequilibrium thermodynamics",
+     "url": "https://arxiv.org/abs/1503.03585",
+     "kind": "Paper"
+    },
+    {
+     "title": "NCSN",
+     "url": "https://arxiv.org/abs/1907.05600",
+     "kind": "Paper"
+    },
+    {
+     "title": "Score-based SDEs",
+     "url": "https://arxiv.org/abs/2011.13456",
+     "kind": "Paper"
+    },
+    {
+     "title": "Flow matching",
+     "url": "https://arxiv.org/abs/2210.02747",
+     "kind": "Paper"
+    },
+    {
+     "title": "Energy-based models",
+     "url": "https://arxiv.org/abs/2101.03288",
+     "kind": "Paper"
+    },
+    {
+     "title": "GANs",
+     "url": "https://arxiv.org/abs/1406.2661",
+     "kind": "Paper"
+    },
+    {
+     "title": "Are GANs Created Equal?",
+     "url": "https://arxiv.org/abs/1711.10337",
+     "kind": "Paper"
+    },
+    {
+     "title": "Inception Score critique",
+     "url": "https://arxiv.org/abs/1801.01973",
+     "kind": "Paper"
+    },
+    {
+     "title": "CS236",
+     "url": "https://deepgenerativemodels.github.io/",
+     "kind": "Video"
+    }
+   ]
+  }
+ ],
+ "projects": [
+  {
+   "id": "p1",
+   "num": 1,
+   "title": "Distributed training miniature",
+   "group": "301 / LM from Scratch",
+   "weeks": 5,
+   "hours": 60,
+   "description": "Train one toy transformer across multiple workers and prove the gradients agree.",
+   "topics": [
+    "Data, tensor and pipeline parallelism",
+    "Gradient accumulation and loss scaling",
+    "All-reduce and communication cost",
+    "ZeRO optimizer, gradient and parameter sharding",
+    "Determinism and floating-point reduction order"
+   ],
+   "gate": "Compare per-step gradients, parameter updates and loss with a single-device baseline at the same effective batch size. Declare absolute/relative tolerances by dtype; bitwise equality is only expected with identical operation ordering.",
+   "milestones": [
+    "Single-device deterministic baseline and saved gradient oracle",
+    "Data parallelism and accumulation parity tests",
+    "Tensor and synchronous pipeline partitioning",
+    "ZeRO-style sharding, checkpoint/resume and memory measurements",
+    "Inject a wrong all-reduce scale and demonstrate test failure"
+   ],
+   "resources": [
+    {
+     "title": "Megatron-LM",
+     "url": "https://arxiv.org/abs/1909.08053",
+     "kind": "Paper"
+    },
+    {
+     "title": "ZeRO",
+     "url": "https://arxiv.org/abs/1910.02054",
+     "kind": "Paper"
+    },
+    {
+     "title": "GPipe",
+     "url": "https://arxiv.org/abs/1811.06965",
+     "kind": "Paper"
+    },
+    {
+     "title": "Stanford CS336 lectures",
+     "url": "https://stanford-cs336.github.io/spring2025/",
+     "kind": "Video"
+    },
+    {
+     "title": "Ultra-Scale Playbook",
+     "url": "https://huggingface.co/spaces/nanotron/ultrascale-playbook",
+     "kind": "Read"
+    }
+   ],
+   "pre": "Implement the smallest exact baseline first. Fix seeds, input data, metrics, tolerances and compute budget before optimizing.",
+   "reading": [],
+   "coding": [],
+   "written": [],
+   "priority": false,
+   "course": "301",
+   "sequence": "systems",
+   "badge": "Parallelism",
+   "badgeNote": "Shard a model across devices and prove the gradients still agree."
+  },
+  {
+   "id": "p2",
+   "num": 2,
+   "title": "LLM inference server",
+   "group": "302 / ML Systems Engineering",
+   "weeks": 5,
+   "hours": 60,
+   "description": "Serve variable-length requests with continuous batching and a latency budget.",
+   "topics": [
+    "Continuous batching and scheduler fairness",
+    "Paged KV allocation and fragmentation",
+    "Speculative decoding and rejection sampling",
+    "Admission control, queueing and latency percentiles"
+   ],
+   "gate": "Check Little’s Law in steady state. Compare M/G/1 predictions only under their assumptions (Poisson arrivals, independent service times, one server); batching needs a model-specific approximation. Prove speculative sampling correctness on a finite toy distribution and corroborate statistically.",
+   "milestones": [
+    "Instrument an unbatched baseline with TTFT, token latency and throughput",
+    "Add continuous batching and bounded queue admission",
+    "Implement paged KV cache and fragmentation stress tests",
+    "Implement speculative rejection sampling with exact tiny-vocabulary checks",
+    "Report throughput/p95 latency frontier and model-assumption failures"
+   ],
+   "resources": [
+    {
+     "title": "PagedAttention / vLLM",
+     "url": "https://arxiv.org/abs/2309.06180",
+     "kind": "Paper"
+    },
+    {
+     "title": "Speculative decoding",
+     "url": "https://arxiv.org/abs/2211.17192",
+     "kind": "Paper"
+    },
+    {
+     "title": "Orca paper and presentation",
+     "url": "https://www.usenix.org/conference/osdi22/presentation/yu",
+     "kind": "Video"
+    },
+    {
+     "title": "CS336 inference lectures",
+     "url": "https://stanford-cs336.github.io/spring2025/",
+     "kind": "Video"
+    }
+   ],
+   "pre": "Implement the smallest exact baseline first. Fix seeds, input data, metrics, tolerances and compute budget before optimizing.",
+   "reading": [],
+   "coding": [],
+   "written": [],
+   "priority": false,
+   "course": "302",
+   "sequence": "systems",
+   "badge": "Throughput",
+   "badgeNote": "Hold a latency target while the queue is full, and know why it holds."
+  },
+  {
+   "id": "p3",
+   "num": 3,
+   "title": "ANN index from scratch",
+   "group": "302 / ML Systems Engineering",
+   "weeks": 4,
+   "hours": 48,
+   "description": "Build HNSW and IVF-PQ; map their recall, latency and memory tradeoffs.",
+   "topics": [
+    "Graph navigation and HNSW construction",
+    "K-means, inverted files and product quantization",
+    "Recall@k, exact neighbors and tie handling",
+    "Benchmark hygiene and Pareto frontiers"
+   ],
+   "gate": "Compute recall@k against exact brute force for every parameter setting. Measure build time, warm-query latency and process memory on fixed data; specify distance metric and ties.",
+   "milestones": [
+    "Build exact search and reproducible query split",
+    "Implement HNSW insertion and search",
+    "Implement IVF, product quantization and asymmetric distances",
+    "Sweep parameters and publish recall/latency/memory frontier"
+   ],
+   "resources": [
+    {
+     "title": "HNSW",
+     "url": "https://arxiv.org/abs/1603.09320",
+     "kind": "Paper"
+    },
+    {
+     "title": "Product Quantization",
+     "url": "https://inria.hal.science/inria-00514462",
+     "kind": "Paper"
+    },
+    {
+     "title": "FAISS reference",
+     "url": "https://github.com/facebookresearch/faiss",
+     "kind": "Code"
+    },
+    {
+     "title": "CS336 lecture collection",
+     "url": "https://stanford-cs336.github.io/spring2025/",
+     "kind": "Video"
+    }
+   ],
+   "pre": "Implement the smallest exact baseline first. Fix seeds, input data, metrics, tolerances and compute budget before optimizing.",
+   "reading": [],
+   "coding": [],
+   "written": [],
+   "priority": false,
+   "course": "302",
+   "sequence": "systems",
+   "badge": "Recall",
+   "badgeNote": "Trade recall for latency on purpose, with the curve to show for it."
+  },
+  {
+   "id": "p4",
+   "num": 4,
+   "title": "Two-tower retrieval",
+   "group": "302 / ML Systems Engineering",
+   "weeks": 4,
+   "hours": 48,
+   "description": "Retrieve relevant books or code using learned query and item embeddings.",
+   "topics": [
+    "Dual encoders and in-batch negatives",
+    "Sampling distributions and logQ correction",
+    "Hard negatives and false negatives",
+    "Exact retrieval versus ANN serving"
+   ],
+   "gate": "Separate relevance recall on held-out labels from ANN recall against exact embedding search. Ablate negative-sampling schemes with fixed seeds, data and model budget.",
+   "milestones": [
+    "Choose CodeSearchNet or a public book corpus and define leakage-safe splits",
+    "Train two towers with in-batch negatives",
+    "Add logQ and hard-negative ablations",
+    "Serve with project 3 and report relevance plus ANN recall"
+   ],
+   "resources": [
+    {
+     "title": "Dense Passage Retrieval",
+     "url": "https://arxiv.org/abs/2004.04906",
+     "kind": "Paper"
+    },
+    {
+     "title": "Sampling-bias-corrected retrieval",
+     "url": "https://research.google/pubs/sampling-bias-corrected-neural-modeling-for-large-corpus-item-recommendations/",
+     "kind": "Paper"
+    },
+    {
+     "title": "CodeSearchNet",
+     "url": "https://github.com/github/CodeSearchNet",
+     "kind": "Dataset"
+    },
+    {
+     "title": "TensorFlow retrieval tutorial",
+     "url": "https://www.tensorflow.org/recommenders/examples/basic_retrieval",
+     "kind": "Code"
+    }
+   ],
+   "pre": "Implement the smallest exact baseline first. Fix seeds, input data, metrics, tolerances and compute budget before optimizing.",
+   "reading": [],
+   "coding": [],
+   "written": [],
+   "priority": false,
+   "course": "302",
+   "sequence": "systems",
+   "badge": "Retrieval",
+   "badgeNote": "Train a two-tower model that beats BM25 on your own held-out set."
+  },
+  {
+   "id": "p5",
+   "num": 5,
+   "title": "Point-in-time feature store",
+   "group": "302 / ML Systems Engineering",
+   "weeks": 3,
+   "hours": 36,
+   "description": "Reconstruct what was actually knowable at prediction time.",
+   "topics": [
+    "Event time versus availability time",
+    "Point-in-time joins, TTL and late arrivals",
+    "Batch/stream parity and backfills",
+    "Leakage tests and train/serve skew"
+   ],
+   "gate": "Plant a future-label feature and a late-arriving event. Both must fail availability checks. Compare batch and streaming features at identical event and observation cutoffs.",
+   "milestones": [
+    "Define bitemporal event schema and exact join oracle",
+    "Build batch joins with availability cutoffs",
+    "Implement streaming parity and deterministic backfills",
+    "Inject leakage, duplicates and late data; require failing tests"
+   ],
+   "resources": [
+    {
+     "title": "Feast point-in-time joins",
+     "url": "https://docs.feast.dev/getting-started/concepts/point-in-time-joins",
+     "kind": "Docs"
+    },
+    {
+     "title": "Hidden Technical Debt in ML Systems",
+     "url": "https://research.google/pubs/hidden-technical-debt-in-machine-learning-systems/",
+     "kind": "Paper"
+    },
+    {
+     "title": "Feast source",
+     "url": "https://github.com/feast-dev/feast",
+     "kind": "Code"
+    }
+   ],
+   "pre": "Implement the smallest exact baseline first. Fix seeds, input data, metrics, tolerances and compute budget before optimizing.",
+   "reading": [],
+   "coding": [],
+   "written": [],
+   "priority": false,
+   "course": "302",
+   "sequence": "systems",
+   "badge": "Lineage",
+   "badgeNote": "Serve features that provably never saw the future."
+  },
+  {
+   "id": "p6",
+   "num": 6,
+   "title": "Raft with a fault injector",
+   "group": "303 / Distributed Systems",
+   "weeks": 6,
+   "hours": 72,
+   "description": "A replicated key-value store that stays correct under partial failure.",
+   "topics": [
+    "Terms, elections and persistent state",
+    "Log replication, commit rules and snapshots",
+    "Joint-consensus membership changes",
+    "Partitions, restarts, clock skew and linearizability"
+   ],
+   "gate": "Check completed operation histories for linearizability with a documented treatment of pending operations. Preserve safety under partitions and crashes; test liveness only after eventual synchrony is restored.",
+   "milestones": [
+    "Build a deterministic simulated network and persistent logs",
+    "Implement election and replication invariants",
+    "Add snapshots, crash recovery and membership changes",
+    "Inject packet drops, partitions and clock jumps",
+    "Run history checker and minimize failing schedules"
+   ],
+   "resources": [
+    {
+     "title": "Raft extended paper",
+     "url": "https://raft.github.io/raft.pdf",
+     "kind": "Paper"
+    },
+    {
+     "title": "Raft visualizations and talks",
+     "url": "https://raft.github.io/",
+     "kind": "Video"
+    },
+    {
+     "title": "MIT distributed systems",
+     "url": "https://pdos.csail.mit.edu/6.824/",
+     "kind": "Video"
+    },
+    {
+     "title": "Porcupine checker",
+     "url": "https://github.com/anishathalye/porcupine",
+     "kind": "Code"
+    }
+   ],
+   "pre": "Implement the smallest exact baseline first. Fix seeds, input data, metrics, tolerances and compute budget before optimizing.",
+   "reading": [],
+   "coding": [],
+   "written": [],
+   "priority": false,
+   "course": "303",
+   "sequence": "systems",
+   "badge": "Partition",
+   "badgeNote": "Keep a cluster agreeing while you actively try to break it."
+  },
+  {
+   "id": "p7",
+   "num": 7,
+   "title": "Cost-based query optimizer",
+   "group": "303 / Distributed Systems",
+   "weeks": 4,
+   "hours": 48,
+   "description": "Choose join orders using statistics and a cost model you can inspect.",
+   "topics": [
+    "Relational algebra and physical operators",
+    "Dynamic programming over join subsets",
+    "Histograms, sketches and cardinality errors",
+    "Plan costing and exhaustive enumeration"
+   ],
+   "gate": "Match exhaustive optimal plans for small joins under your own cost model. Compare actual runtimes and intermediate cardinalities with DuckDB; raw cost units across engines are not directly comparable.",
+   "milestones": [
+    "Implement a toy executor and exhaustive plan enumerator",
+    "Add subset dynamic programming for join ordering",
+    "Estimate cardinalities using statistics and sketches",
+    "Run skewed-data experiments and compare DuckDB execution profiles"
+   ],
+   "resources": [
+    {
+     "title": "How Good Are Query Optimizers, Really?",
+     "url": "https://www.vldb.org/pvldb/vol9/p204-leis.pdf",
+     "kind": "Paper"
+    },
+    {
+     "title": "DuckDB EXPLAIN ANALYZE",
+     "url": "https://duckdb.org/docs/stable/guides/meta/explain_analyze",
+     "kind": "Docs"
+    },
+    {
+     "title": "CMU database course lectures",
+     "url": "https://15445.courses.cs.cmu.edu/fall2024/",
+     "kind": "Video"
+    }
+   ],
+   "pre": "Implement the smallest exact baseline first. Fix seeds, input data, metrics, tolerances and compute budget before optimizing.",
+   "reading": [],
+   "coding": [],
+   "written": [],
+   "priority": false,
+   "course": "303",
+   "sequence": "systems",
+   "badge": "Planning",
+   "badgeNote": "Beat the naive join order using statistics you estimated yourself."
+  },
+  {
+   "id": "p8",
+   "num": 8,
+   "title": "Off-policy evaluation harness",
+   "group": "202 / Deep RL",
+   "weeks": 3,
+   "hours": 36,
+   "description": "Know the true policy value, then find where the estimators break.",
+   "topics": [
+    "Logged contextual bandits and propensities",
+    "IPS, SNIPS and doubly robust estimation",
+    "Overlap, effective sample size and confidence intervals",
+    "Cross-fitting and misspecified reward models"
+   ],
+   "gate": "Use a finite simulator with exact summed policy value. Report estimator bias, variance and interval coverage over repeated logs; include lack of support and wrong propensities.",
+   "milestones": [
+    "Specify simulator and compute exact policy values",
+    "Implement IPS and SNIPS with support diagnostics",
+    "Add doubly robust estimation and cross-fitting",
+    "Sweep overlap, sample size and misspecification; publish failures"
+   ],
+   "resources": [
+    {
+     "title": "Doubly Robust Policy Evaluation and Optimization",
+     "url": "https://arxiv.org/abs/1503.02834",
+     "kind": "Paper"
+    },
+    {
+     "title": "Self-normalized estimator",
+     "url": "https://proceedings.neurips.cc/paper/2015/hash/39027dfad5138c9ca0c474d71db915c3-Abstract.html",
+     "kind": "Paper"
+    },
+    {
+     "title": "CS234 materials",
+     "url": "https://web.stanford.edu/class/cs234/",
+     "kind": "Video"
+    }
+   ],
+   "pre": "Implement the smallest exact baseline first. Fix seeds, input data, metrics, tolerances and compute budget before optimizing.",
+   "reading": [],
+   "coding": [],
+   "written": [],
+   "priority": false,
+   "course": "202",
+   "sequence": "core-ai",
+   "badge": "Counterfactual",
+   "badgeNote": "Answer what a policy would have done, with an honest interval."
+  },
+  {
+   "id": "p9",
+   "num": 9,
+   "title": "AlphaZero-lite",
+   "group": "202 / Deep RL",
+   "weeks": 5,
+   "hours": 60,
+   "description": "Learn a small solved game using self-play and search.",
+   "topics": [
+    "PUCT search and value backup",
+    "Policy/value networks and self-play targets",
+    "Replay, exploration and symmetry",
+    "Tablebases, exploitability and Elo uncertainty"
+   ],
+   "gate": "Use tic-tac-toe or a small fully solved game. Compare selected actions to exact optimal action sets on all reachable states; report any failures. Estimate Elo against fixed baselines with confidence intervals, not just one win rate.",
+   "milestones": [
+    "Build game engine, legal-state enumerator and exact minimax tablebase",
+    "Implement MCTS and validate value backup signs",
+    "Train policy/value network from self-play",
+    "Evaluate against tablebase and fixed opponents",
+    "Ablate search budget and training data; preserve unsuccessful runs"
+   ],
+   "resources": [
+    {
+     "title": "AlphaZero",
+     "url": "https://arxiv.org/abs/1712.01815",
+     "kind": "Paper"
+    },
+    {
+     "title": "AlphaZero General reference",
+     "url": "https://github.com/suragnair/alpha-zero-general",
+     "kind": "Code"
+    },
+    {
+     "title": "Silver reinforcement learning course",
+     "url": "https://www.youtube.com/playlist?list=PLqYmG7hTraZDM-OYHWgPebj2MfCFzFObQ",
+     "kind": "Video"
+    }
+   ],
+   "pre": "Implement the smallest exact baseline first. Fix seeds, input data, metrics, tolerances and compute budget before optimizing.",
+   "reading": [],
+   "coding": [],
+   "written": [],
+   "priority": false,
+   "course": "202",
+   "sequence": "core-ai",
+   "badge": "Search",
+   "badgeNote": "Make self-play beat the thing that taught it."
+  },
+  {
+   "id": "p10",
+   "num": 10,
+   "title": "Paper-to-reproduction agent",
+   "group": "401 / Designing Agentic Systems",
+   "weeks": 5,
+   "hours": 60,
+   "description": "Build a planner → implementer → critic loop with measurable scientific output.",
+   "topics": [
+    "Paper parsing, claim extraction and experiment planning",
+    "Tool execution, budgets and reproducible environments",
+    "Independent tests and critique",
+    "Numerical reproduction versus benchmark gaming"
+   ],
+   "gate": "Predeclare one paper, dataset, compute budget, metric and tolerance before execution. Reproduce the headline number under comparable conditions, or document the gap and its evidence; an agent saying success is not a pass.",
+   "milestones": [
+    "Select a small feasible paper and freeze a reproduction rubric",
+    "Build planner and implementer with logged tool calls",
+    "Add independent critic tests and bounded repair loops",
+    "Run from a clean environment with fixed data and seeds",
+    "Publish metric gap, cost, failures and ablation of the critic"
+   ],
+   "resources": [
+    {
+     "title": "PaperBench",
+     "url": "https://arxiv.org/abs/2504.01848",
+     "kind": "Paper"
+    },
+    {
+     "title": "ReAct",
+     "url": "https://arxiv.org/abs/2210.03629",
+     "kind": "Paper"
+    },
+    {
+     "title": "MLAgentBench",
+     "url": "https://arxiv.org/abs/2310.03302",
+     "kind": "Paper"
+    },
+    {
+     "title": "PaperBench official overview",
+     "url": "https://openai.com/index/paperbench/",
+     "kind": "Read"
+    }
+   ],
+   "pre": "Implement the smallest exact baseline first. Fix seeds, input data, metrics, tolerances and compute budget before optimizing.",
+   "reading": [],
+   "coding": [],
+   "written": [],
+   "priority": false,
+   "course": "401",
+   "sequence": "systems",
+   "badge": "Autonomy",
+   "badgeNote": "Hand an agent a paper and get a result you can check."
+  },
+  {
+   "id": "p11",
+   "num": 11,
+   "title": "LLM from scratch",
+   "group": "301 / LM from Scratch",
+   "weeks": 6,
+   "hours": 72,
+   "description": "Build the tokenizer, transformer and training pipeline from an empty file.",
+   "topics": [
+    "Byte-pair encoding and data packing",
+    "Causal attention, residual streams and normalization",
+    "AdamW, schedules and mixed precision",
+    "Compute budgets, validation loss and downstream evaluation",
+    "Checkpointing and reproducibility"
+   ],
+   "gate": "First match logits and gradients to a trusted small reference within declared dtype tolerances. For a GPT-2 reproduction, match tokenizer, data, token budget and evaluation protocol before comparing validation loss and HellaSwag. A laptop-scale run is a separate milestone, not a GPT-2-scale claim.",
+   "milestones": [
+    "Build BPE with encode/decode round-trip and merge tests",
+    "Write a tiny decoder transformer and causal-mask tests",
+    "Overfit a tiny batch and establish a held-out baseline",
+    "Train a budgeted small model with checkpoint/resume parity",
+    "Optional 124M run under the published reproduction protocol",
+    "Report loss curves, sample limitations and evaluation confidence"
+   ],
+   "resources": [
+    {
+     "title": "Attention Is All You Need",
+     "url": "https://arxiv.org/abs/1706.03762",
+     "kind": "Paper"
+    },
+    {
+     "title": "GPT-2 report",
+     "url": "https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf",
+     "kind": "Paper"
+    },
+    {
+     "title": "Chinchilla",
+     "url": "https://arxiv.org/abs/2203.15556",
+     "kind": "Paper"
+    },
+    {
+     "title": "Karpathy — build GPT",
+     "url": "https://www.youtube.com/watch?v=kCc8FmEb1nY",
+     "kind": "Video"
+    },
+    {
+     "title": "Karpathy — reproduce GPT-2",
+     "url": "https://www.youtube.com/watch?v=l8pRSuU81PU",
+     "kind": "Video"
+    },
+    {
+     "title": "CS336 lectures",
+     "url": "https://stanford-cs336.github.io/spring2025/",
+     "kind": "Video"
+    },
+    {
+     "title": "llm.c reproduction protocol",
+     "url": "https://github.com/karpathy/llm.c/discussions/481",
+     "kind": "Code"
+    }
+   ],
+   "pre": "Implement the smallest exact baseline first. Fix seeds, input data, metrics, tolerances and compute budget before optimizing.",
+   "reading": [],
+   "coding": [],
+   "written": [],
+   "priority": false,
+   "course": "301",
+   "sequence": "systems",
+   "badge": "Pretraining",
+   "badgeNote": "Take raw text to a model that generates, end to end, alone."
+  }
+ ],
+ "labels": {
+  "0t8jv5e": "Equations, sums and functions",
+  "0c4j0bo": "Inner products and projection",
+  "0p5nz0m": "MML ch. 2–3: linear algebra, geometry",
+  "17451mf": "Code Gaussian elimination",
+  "03hb1v5": "Fit a line: QR vs gradient descent",
+  "1w7ymnf": "Find rank, null space and all solutions",
+  "0kksto4": "Derive the normal equations",
+  "09xfl4v": "Explain the concepts; check prerequisites",
+  "1ddjtxy": "Finish derivations and working code",
+  "00lf3mp": "Pass without notes; revisit in 7 days",
+  "07xf6on": "Rank, geometry, least squares",
+  "0q7wz1f": "Module 1; orthonormal bases, symmetry",
+  "0jkoluo": "Spectral methods, fewer dimensions",
+  "1wkmg70": "MML ch. 4 and 10: SVD and PCA",
+  "1wsillj": "Code PCA with centering and SVD",
+  "0ypgtnd": "Rank-k vs random projection error",
+  "1t56kie": "Prove XᵀX is positive semidefinite",
+  "0zub64j": "Derive PCA as variance maximization",
+  "08fi215": "Explain SVD; derive the first component",
+  "0khldhs": "Basic derivatives; track matrix shapes",
+  "1qw05wd": "MML ch. 5 and 7: calculus, optimization",
+  "1ojc1vy": "Boyd ch. 3–5: convexity (optional)",
+  "1rkw10c": "Code ridge and logistic gradients",
+  "1r4cwep": "Gradient descent vs momentum",
+  "16kld7w": "Derive the least-squares Hessian",
+  "1kijsnn": "Solve a constrained minimum by Lagrangian",
+  "05s1swn": "Explain backprop as a chain rule",
+  "1g75j60": "Sums, integrals, logs; random variables",
+  "0ndwkjh": "MLE, MAP, intervals, large numbers",
+  "1hlue3n": "MML ch. 6 and 8: probability, modeling",
+  "1xtb5p7": "AIMA: Quantifying Uncertainty",
+  "010rg9a": "Simulate a diagnostic test",
+  "1domo8w": "Estimate a Bernoulli mean repeatedly",
+  "1qjpsvj": "Total expectation, variance",
+  "0xb9f1i": "Derive Bernoulli MLE and Beta MAP",
+  "05e3ajn": "Posterior from a fresh joint table",
+  "0g8zgbz": "Graphs, queues, complexity, induction",
+  "1dfvfnn": "AIMA: search, games and CSP chapters",
+  "1mkglsi": "CS221 search, games and CSP modules",
+  "0fp1aq7": "Build a maze solver: UCS and A*",
+  "0k3i790": "Tic-tac-toe minimax; Sudoku CSP",
+  "117en1t": "Prove A* tree search is optimal",
+  "130d8t2": "Solve a chance game tree; build a CSP",
+  "104zlhs": "Choose and defend a search algorithm",
+  "15co4jh": "Modules 1, 3 and 4",
+  "1ck8rtm": "Loss, generalization, calibration",
+  "1omkaxw": "MML ch. 8–9: fitting, regression",
+  "03giccj": "AIMA: Learning from Examples",
+  "1fyhn1h": "Code ridge and logistic regression",
+  "1amcl33": "Build a small decision tree",
+  "1sliud3": "Derive the logistic loss gradient",
+  "0fq8ess": "Data leakage; bias–variance split",
+  "1xz8f41": "Build a baseline without label leaks",
+  "1qw7d9m": "Truth tables; module 4; graph traversal",
+  "1bgguep": "Bayesian networks",
+  "1bk0zv5": "Elimination, sampling, time models",
+  "10pa4g5": "AIMA: logic and probability chapters",
+  "13yo3j1": "MML ch. 11: mixtures and EM (optional)",
+  "036ucoc": "Code truth-table entailment",
+  "0wkgvvu": "Code Bayes net inference and an HMM",
+  "18kn3cx": "Translate claims to predicate logic",
+  "08sbcdw": "Collider network: explaining away",
+  "0cztu09": "Entailment vs probability, by hand",
+  "07jaku9": "Modules 3 and 4; optimization",
+  "1yavxwj": "Importance sampling, sample size",
+  "0frct2r": "MML ch. 6: revisit expectations",
+  "1vyvcz2": "Deep Learning ch. 3; Sutton ch. 5",
+  "0bm3cn7": "Compare importance sampling proposals",
+  "07mhbms": "Code stable softmax and KL",
+  "12c7npk": "Prove KL ≥ 0 with Jensen",
+  "1fegch8": "Prove the importance sampling identity",
+  "0adel9p": "Likelihood ratio estimators",
+  "1hzmlus": "Modules 1, 3, 4, 6; batch shapes",
+  "10gurak": "Init, activations, optimization",
+  "0vu6wgp": "PyTorch autograd, training loops",
+  "0ftx1w1": "CNNs, attention, sequence models",
+  "0mvphpx": "AIMA and Deep Learning ch. 6–8",
+  "15yqpja": "PyTorch tutorial: trace the shapes",
+  "1shh4n4": "Two-layer MLP by hand in NumPy",
+  "17if11r": "PyTorch classifier; masked attention",
+  "0g4c0af": "Derive two-layer ReLU gradients",
+  "00hbo14": "Vanishing gradients, dropout, resume",
+  "0dt0j25": "Training loop from a blank file",
+  "0fbmpfm": "Modules 1 and 4; contraction idea",
+  "0lov76z": "Markov states, discounted returns",
+  "1q3wnv0": "Bellman expectation and optimality",
+  "1m38oex": "Policy and value iteration",
+  "0yrxhw0": "Sutton & Barto ch. 3–4; CS221 MDPs",
+  "1u9nhfe": "Build a 4×4 gridworld; solve it two ways",
+  "1bb91s3": "Code value and policy iteration",
+  "0wei9k0": "Derive vπ; prove the contraction",
+  "0tf7nj8": "Two value-iteration sweeps by hand",
+  "1mdfqir": "Bellman equations without notes",
+  "1jtxyg3": "Modules 4, 8, 10; 9 for DQN",
+  "1l3w93n": "Sutton & Barto ch. 2, 5–6, 11",
+  "0lxb4nu": "AIMA: Reinforcement Learning",
+  "0un1jh5": "Code MC, TD(0), SARSA, Q-learning",
+  "1341xr4": "Build a small DQN on CartPole",
+  "0fykb5b": "Derive TD error; compare with MC",
+  "0jzjztb": "Q-learning vs behavior targets",
+  "0er5sng": "TD and Q-learning from memory",
+  "153lmfo": "Modules 3 and 8–11",
+  "067zrac": "PPO, offline RL, model-based RL",
+  "0dpynmd": "Sutton & Barto ch. 13; Spinning Up",
+  "02w2xi7": "CS224R prerequisites and intro",
+  "0d0hj7j": "Code REINFORCE, with a baseline",
+  "0ujmloz": "Behavior cloning on a gridworld",
+  "1qv5dpz": "Derive the policy gradient",
+  "0r9mr6s": "Explain PPO clipping and data regimes",
+  "0fa3t86": "Closed-book CS224R readiness exam",
+  "0zyt9y3": "Modules 1, 2, 9; autograd",
+  "0ttj0hb": "Attention as a soft lookup",
+  "1l94zug": "Multi-head attention, subspaces",
+  "0hhcy2p": "Causal masking and the joint",
+  "1c8gbds": "Positions: learned, sine, rotary",
+  "1eir30q": "Residual stream and norms",
+  "1lhzg1s": "MLP block, parameters and FLOPs",
+  "0zf2ruo": "KV cache memory arithmetic",
+  "0rzw94w": "Attention paper, RoPE, CS336 1–3",
+  "1wa4z2y": "Code masked dot-product attention",
+  "0c68p79": "Code multi-head attention by reshape",
+  "102sb0t": "Count a block's parameters and FLOPs",
+  "15tz5gu": "Add a KV cache to decoding",
+  "100gl4m": "Derive attention gradients and √d",
+  "1ddduwv": "Why causal masking factorizes p(x)",
+  "1o12x46": "Compare position encodings",
+  "1a5a0sp": "Derive KV cache bytes for a 7B model",
+  "1s5bboc": "Masked attention from an empty file",
+  "0vvqf2g": "Modules 1, 2, 4, 8; SVD and KL",
+  "0shwgdo": "Cosine vs dot vs Euclidean",
+  "0c1xgnn": "InfoNCE, temperature, negatives",
+  "1plm76g": "Dual vs cross-encoder costs",
+  "1u0rsvp": "Recall@k, nDCG, uniformity",
+  "0a2k4op": "CPC, SimCLR, SBERT, DPR papers",
+  "0s18vnh": "Train a small dual encoder",
+  "11yar4n": "Sweep temperature and batch size",
+  "02mxp60": "Normalized dot product = cosine",
+  "1qxitk5": "Derive the InfoNCE bound",
+  "1l43cnp": "When a cross-encoder must win",
+  "0pnzldp": "Exact search cost at 10M documents",
+  "14deo0t": "Derive InfoNCE; predict recall",
+  "1nt84yn": "Modules 4, 8, 9; likelihood, KL",
+  "1yson77": "Likelihood and cross-entropy as one",
+  "1lm2y24": "Perplexity, bits-per-byte",
+  "0j78mj8": "Decoding: greedy to nucleus",
+  "097497b": "The ELBO, latent models, diffusion",
+  "13n3adq": "What likelihood cannot tell you",
+  "1ao3yzi": "Degeneration, VAE, DDPM, GPT-2",
+  "0o6v6we": "Code perplexity and bits-per-byte",
+  "0yz5v3z": "Code four sampling methods",
+  "1uk17ji": "Fit a tiny VAE on 8×8 data",
+  "09o2gz1": "Forward KL is maximum likelihood",
+  "1mgj28x": "Why perplexity isn't comparable",
+  "1ffedoi": "Derive the ELBO and name its gap",
+  "0vfpjwk": "When beam search hurts",
+  "0yp4oi2": "Derive ELBO; predict a decoder",
+  "00tebq7": "Modules 3, 9, 13; FLOP counting",
+  "16ro7sd": "FLOPs ≈ 6ND: size vs data",
+  "0szyzya": "Kaplan vs Chinchilla",
+  "1svdkgx": "Learning rates, batch scaling",
+  "0o9k3z5": "Where training memory goes",
+  "027ey6q": "Scaling laws, Chinchilla, batch size",
+  "16gs5bm": "Build a memory and FLOP calculator",
+  "1l7ouh3": "Fit a power law to tiny LMs",
+  "1ej9wkz": "Measure AdamW state: 2× memory",
+  "1hosm4g": "Derive 6ND and what it ignores",
+  "0ugqqid": "Chinchilla-optimal N and D",
+  "07vbgoc": "What scaling laws can't predict",
+  "1ki8r7o": "Estimate training cost from memory",
+  "0k0o6qw": "Modules 4, 8, 11, 12",
+  "05nzk30": "Rewards from pairwise preferences",
+  "0m1kkco": "RLHF with PPO; the KL penalty",
+  "0hokg5f": "DPO as a closed form of RLHF",
+  "19y05tv": "Reward hacking and KL budgets",
+  "176th7c": "Evaluate post-training honestly",
+  "0ldf630": "InstructGPT, DPO, PPO papers",
+  "1rstl2w": "Fit a Bradley–Terry reward model",
+  "0bysy10": "Code DPO on a toy sequence task",
+  "0iotg9t": "Reproduce over-optimization",
+  "0bpwxiu": "Derive the DPO objective",
+  "0ockxe7": "KL as a constraint; Goodhart's law",
+  "0mcvg6k": "Compare RLHF-PPO and DPO",
+  "1y0gno4": "Derive the KL optimum and DPO",
+  "1k4znm1": "Modules 4, 6, 8; estimators",
+  "0ten6kh": "Population, metric, decision",
+  "093earn": "Proper scoring: log loss, Brier",
+  "08uosez": "Calibration, ECE, temperature",
+  "0kish7b": "Shift: covariate, label, concept",
+  "1az8ozf": "Conformal prediction, coverage",
+  "0oua45b": "The cost of multiple comparisons",
+  "14qn5rt": "Calibration, conformal, ensembles",
+  "0nzdlj2": "Code bootstrap intervals",
+  "1ndxn0s": "Reliability diagram; fix with temperature",
+  "0a80lnq": "Code split conformal prediction",
+  "12gqbjw": "Prove which scores are proper",
+  "1mxu5ft": "Twelve variants: did luck win?",
+  "1ycuag0": "What conformal really guarantees",
+  "1y21fm3": "Design and defend an evaluation",
+  "12x7ni1": "Quick estimates, HTTP, storage",
+  "14d8qox": "The design loop, end to end",
+  "0wye3ki": "SLIs, SLOs and error budgets",
+  "1mukz2f": "Latency percentiles, fan-out tails",
+  "0x9joye": "What a model in the loop changes",
+  "17iq6y7": "The determinism boundary",
+  "030lfoe": "DDIA 1–2, SRE 3–4, Tail at Scale",
+  "1v5dna2": "Plot a toy agent's latency",
+  "12bbflv": "Simulate fan-out tail latency",
+  "0dol2ho": "Cost model for one agent run",
+  "1ebe49b": "Write SLOs for a support agent",
+  "1n33syj": "Draw the determinism boundary",
+  "0agtx7l": "Better model ≠ capacity plan",
+  "13zttrj": "Design from one line in 30 minutes",
+  "1iwirf7": "Modules 19, 13; Little's law",
+  "0usrkft": "Prefill vs decode; first token time",
+  "1a6hsn7": "KV cache size and paging",
+  "1mv8hdn": "Static vs continuous batching",
+  "014bxcy": "Little's law, queues, backpressure",
+  "0y5p1v7": "Speculative decoding, quantization",
+  "1wah2iu": "Prompt caching and layout",
+  "0k7k58j": "Autoscaling, cold starts, tenancy",
+  "1u9dmye": "When to just call an API",
+  "0dco3ya": "PagedAttention, Orca, FlashAttention",
+  "0obyv40": "Simulate a batched server queue",
+  "1i8ohso": "Measure first-token latency",
+  "1oloorn": "Add prompt-prefix caching",
+  "1iqhgfg": "Max sessions on one 80GB card",
+  "1be4gbj": "Why batching raises p99",
+  "1s4wsv0": "Break-even for self-serving",
+  "0aswk7y": "Size a serving tier from a spec",
+  "16hlia6": "Context is scarce and degrades",
+  "03nzotp": "Position effects; lost in the middle",
+  "1q2gcjk": "Retrieval vs long context vs tuning",
+  "1cnp5l5": "Compaction and external notes",
+  "0xhz0hw": "Types of agent memory",
+  "1em5yxr": "What belongs where in context",
+  "150ryqy": "Cache-aware prompt layout",
+  "0hb54mw": "Signs of an over-stuffed window",
+  "0pcuxln": "Context engineering, MemGPT",
+  "02nayzf": "Needle-in-a-haystack test",
+  "179q8la": "Code a compaction loop",
+  "1w6nw33": "Track where each turn's tokens go",
+  "1pov40s": "Decide what lives where, and why",
+  "0zooss0": "Why a stable prefix is architecture",
+  "08amz7f": "Defend your compaction policy",
+  "0vuxcih": "Diagnose a context-starved agent",
+  "0ytkkki": "Chunking and granularity",
+  "0sajcmm": "Dense vs sparse vs hybrid; BM25",
+  "0cydw6v": "ANN indexes: HNSW and IVF-PQ",
+  "1v1ijeq": "Rerankers: retrieve, then rerank",
+  "081kpt7": "Freshness, updates and deletes",
+  "1edd3ty": "Point-in-time correctness, skew",
+  "0298uyg": "Tenant filters: before or after",
+  "0m7efsb": "Retrieval metrics to answer quality",
+  "1hqbw43": "RAG, DPR, ColBERT, HNSW papers",
+  "0jaupyo": "Compare BM25, dense and hybrid",
+  "0zuqkci": "Exact search against HNSW",
+  "0uqgum3": "Pre- vs post-filtering by tenant",
+  "121gpp1": "Index costs for 50M chunks",
+  "10q7omk": "Explain a point-in-time leak",
+  "0lh4h52": "Specify a freshness SLO",
+  "0uz7cpx": "Design retrieval within a budget",
+  "0ai6a6t": "Modules 19, 21; APIs and auth",
+  "17wjul2": "The tool interface as a contract",
+  "1t8nsw3": "Tools a model can actually use",
+  "1bruyl8": "Read, write or irreversible",
+  "1mi8xr1": "Idempotency: exactly once in effect",
+  "1hkwhs6": "Least privilege, confused deputy",
+  "1e7o52o": "Human approval, and its limits",
+  "09aqbra": "Compensating actions and sagas",
+  "05gzi13": "Tool discovery at scale; MCP",
+  "0tn4lzk": "MCP spec, Toolformer, DDIA ch. 9",
+  "0f1uts1": "Rewrite tool errors; measure gains",
+  "1uje5kj": "Add idempotency keys to a tool",
+  "1098ytc": "Build a tool permission layer",
+  "0viw8og": "Classify tools; set approval policy",
+  "0cr9ofi": "Explain the confused deputy",
+  "04scvn8": "Undo a booking: what you can't",
+  "19ifvas": "Rewrite a real API for an agent",
+  "1ap47w5": "Modules 19, 23; state machines",
+  "0a3ve2r": "Workflow or agent: which wins",
+  "1ri16t9": "The agent loop and when it stops",
+  "11147sy": "Chaining, routing, orchestrating",
+  "1kr6b37": "Durable execution and replay",
+  "1wj1ys4": "Retries, budgets, loop breakers",
+  "0s82lmj": "Multi-agent, or one good agent",
+  "04omj1j": "Handing off to a human",
+  "0o35ap4": "ReAct, Reflexion, 12-factor agents",
+  "0hmhb2s": "One task as workflow and as agent",
+  "0pozmw9": "Checkpoint, kill mid-run, resume",
+  "0yrp4f5": "Add budgets and a loop breaker",
+  "1epgd7r": "Your workflow vs agent rule",
+  "1467elo": "What durable execution guarantees",
+  "1meg24k": "Argue for or against multi-agent",
+  "1li7lmf": "Design and defend a control flow",
+  "11gu2xt": "The failure taxonomy",
+  "16zloe4": "Validate output; fail closed",
+  "0s4b1eq": "Circuit breakers, load shedding",
+  "180kjdm": "Rate limits as a dependency",
+  "0t2y8n4": "Partial failure and resuming",
+  "1s7rnfq": "Debug by replaying traces",
+  "0q86gx2": "SRE 21–22, chaos, Jepsen",
+  "1jwpeso": "Build a fault injector",
+  "0c2mi7c": "Validate output, repair once",
+  "08ojxb4": "Hedge the slowest call",
+  "05bh7dt": "Write the failure-mode table",
+  "1vrm3g4": "Why unsafe retries are a bug",
+  "0gq3adt": "Define the degraded mode",
+  "1vy1ozo": "Inject faults and ship one fix",
+  "0bcuuh7": "Modules 19, 24, 18 and 11",
+  "0ubup03": "Traces, spans, token accounting",
+  "1g5dhrc": "Eval sets from real traces",
+  "1mt5lf2": "Task vs step metrics",
+  "0ye8ht4": "LLM as judge, and its biases",
+  "1pmtsmx": "Regression suites; prompts as deploys",
+  "0wo8tyb": "Online metrics and A/B tests",
+  "1rqp0rm": "Incidents caused by a prompt",
+  "1bzlw7n": "MT-Bench, Arena, SWE-bench",
+  "1m9nagl": "Add tracing; root-cause a failure",
+  "0s3ng90": "Build a 50-case eval set",
+  "0fd9yxn": "Validate an LLM judge",
+  "0dhvinz": "Eval protocol for a prompt change",
+  "15yu1ij": "Why 95% can still be unusable",
+  "0j93jce": "Design a prompt incident review",
+  "1eg6ff7": "Ship a change behind your evals",
+  "080kcay": "Modules 23, 24; basic auth",
+  "09tqerc": "The lethal trifecta",
+  "17hc8jg": "Exfiltration channels",
+  "1nu7d0m": "Instruction vs data separation",
+  "0d1itht": "Least privilege, scoped credentials",
+  "0e8bf4j": "Tenant isolation in retrieval",
+  "1xh0jtr": "Model output is untrusted input",
+  "0r28yf3": "Prompt and tool supply chain",
+  "1fy8z4j": "OWASP LLM Top 10, trifecta",
+  "030jnr6": "Build a prompt injection testbed",
+  "0ikkbqb": "Test tenant isolation under attack",
+  "0xe9dhm": "Neutralize SQL and shell injection",
+  "1x2frzo": "Draw your trust boundaries",
+  "034045e": "Why prompt defenses aren't controls",
+  "0z43z1o": "Authorization for a delegated agent",
+  "0u9bepv": "Attack your system, fix, re-run",
+  "0npirry": "Cost per task, not per token",
+  "1ml5zbm": "Caching returns and false hits",
+  "0kwyj3o": "Capacity, growth, seasonality",
+  "1icks3r": "Build vs buy across the stack",
+  "0kw2zy1": "Where the cost curve breaks",
+  "0inblsa": "DDIA ch. 1, Chinchilla, pricing",
+  "0bvc2gn": "Measure cost per completed task",
+  "1d18ke0": "Build a small-to-large cascade",
+  "0n8hnc5": "Build a semantic result cache",
+  "1j7a0wv": "Model costs from 1k to 10M tasks",
+  "1r53fzh": "Launch plan under 10× uncertainty",
+  "0wjqbvx": "Fewer steps beat cheaper tokens",
+  "086uyci": "Predict next month's bill",
+  "0jrp6eo": "Requirements and non-goals",
+  "0iidgxj": "Defend a design without bluffing",
+  "10akuvd": "Find the load-bearing assumption",
+  "0oj4kq1": "Four designs, 90 minutes each",
+  "0nkw0my": "Build one design end to end",
+  "1yg4rmb": "Write four full design docs",
+  "1ozf12m": "Critique your own earlier design",
+  "0z706zl": "45-minute live design defense",
+  "17fvkj0": "Modules 3, 4, 8, 9 and 15",
+  "07ig5hs": "Quality, coverage, speed: pick two",
+  "1wob376": "Normalizing flows",
+  "0tto8fq": "VAEs revisited: collapse, balance",
+  "0ndga49": "Energy models, partition function",
+  "0x1fmgf": "Score matching and Langevin",
+  "1fr1orz": "Diffusion and flow matching",
+  "0qc7rxz": "GANs in one sitting",
+  "1mr37he": "FID and Inception Score limits",
+  "067f5iu": "Flows, score SDEs, energy models",
+  "08nvnye": "Build a 2-D normalizing flow",
+  "12uxzje": "Denoising score matching in 2-D",
+  "0qho945": "Train a small DDPM; vary steps",
+  "1u5rald": "Show how FID varies with sample size",
+  "0dqi3i8": "Derive change of variables",
+  "0njn2wr": "Score matching equals diffusion",
+  "1fpndfz": "Place five families on the trilemma",
+  "09pmf5k": "Why the partition function hurts",
+  "0h45o7l": "Three derivations; pick a family",
+  "1bawwkw": "Smallest exact baseline first",
+  "0oqc216": "ZeRO sharding",
+  "1dkjzi1": "Determinism, reduction order",
+  "1lb4ws7": "Single-device baseline",
+  "1pmshov": "Data parallel parity tests",
+  "1hdiy64": "Tensor and pipeline partitioning",
+  "1o96hqa": "ZeRO sharding, resume, memory",
+  "04hzx7v": "Inject a wrong scale; see it fail",
+  "1fz277y": "Match the single-device baseline",
+  "1vge9pk": "Speculative decoding, rejection",
+  "1dxc005": "Admission, queues, percentiles",
+  "0rqjzy8": "Measure an unbatched baseline",
+  "16mfukr": "Continuous batching, bounded queue",
+  "1yjuoyn": "Paged KV cache, stress tests",
+  "14rc750": "Speculative sampling, exact checks",
+  "0hl1bdu": "Report the latency frontier",
+  "1ll9i72": "Check Little's Law; prove sampling",
+  "1mlqqsm": "K-means, inverted files, PQ",
+  "0o3d84n": "Exact search and query split",
+  "0wrcc3a": "IVF, PQ, asymmetric distances",
+  "0gi3eq2": "Sweep and publish the frontier",
+  "1v80tno": "Recall@k against brute force",
+  "1m62b1h": "Pick a corpus; leak-safe splits",
+  "17qx1su": "Serve with project 3; report recall",
+  "018uhny": "Relevance recall vs ANN recall",
+  "0kvi3m4": "Bitemporal schema, join oracle",
+  "05zrczn": "Batch joins with cutoffs",
+  "1tpep5j": "Streaming parity, safe backfills",
+  "120wzmo": "Inject leaks and late data",
+  "1e1w9qa": "Catch planted leaks; compare paths",
+  "09jquut": "Log replication and snapshots",
+  "0zxnufz": "Partitions, clocks, linearizability",
+  "04xwic7": "Simulated network, durable logs",
+  "0rxdvon": "Election and replication",
+  "0h230av": "Snapshots, recovery, membership",
+  "1bx53qf": "Drop packets, split, jump clocks",
+  "0ycf2su": "Check histories; shrink failures",
+  "0x0qlix": "Prove linearizable histories",
+  "0sdxugu": "Histograms, sketches, errors",
+  "04oocby": "Toy executor, plan enumerator",
+  "05i71kd": "Dynamic programming for joins",
+  "12tokc5": "Estimate cardinalities",
+  "1bms8gr": "Skewed data against DuckDB",
+  "15bd9ml": "Match exhaustive optimal plans",
+  "1nh5yp7": "Overlap and confidence intervals",
+  "1pu10v8": "Cross-fitting, wrong rewards",
+  "1a5t4u5": "Simulator with exact values",
+  "0ejih27": "IPS and SNIPS with diagnostics",
+  "1b9tara": "Doubly robust, cross-fitted",
+  "0euzi07": "Sweep conditions; publish failures",
+  "0ruiccr": "Bias, variance and coverage",
+  "0odwl4s": "Policy/value nets and self-play",
+  "0vkm1fr": "Tablebases, exploitability, Elo",
+  "01neslq": "Game engine and exact tablebase",
+  "1t1htnb": "Code MCTS; check backup signs",
+  "01evdr1": "Test against the tablebase",
+  "0vr1w36": "Vary search budget and data",
+  "0nzcd1z": "Match exact optimal actions",
+  "1cvrj21": "Parse papers, extract claims",
+  "1jogrk2": "Tools, budgets, environments",
+  "1ty0e2j": "Reproduce, don't game it",
+  "0moba5k": "Pick a paper; freeze the rubric",
+  "0aftcbh": "Planner and implementer, logged",
+  "1fgpv23": "Critic tests and bounded repair",
+  "1vzxk10": "Run clean: fixed data and seeds",
+  "0ywlh8h": "Publish gap, cost and failures",
+  "0pc9fkh": "Reproduce the headline number",
+  "0fh3qgk": "Attention, residuals, norms",
+  "0f8qvxt": "Budgets, validation loss, evals",
+  "0i19tch": "Build BPE with round-trip tests",
+  "0xjnwjo": "Tiny decoder and mask tests",
+  "1et1nyp": "Overfit a batch; set a baseline",
+  "0po9v7d": "Train a small model; test resume",
+  "06dfb63": "Optional 124M run",
+  "1lg9912": "Report loss, limits, confidence",
+  "1tefa7h": "Match a trusted reference",
+  "14vce7c": "REINFORCE and baselines",
+  "01xn7mt": "Recall@k, neighbors, ties",
+  "1dq7ngg": "Convexity, optimization",
+  "15okbdx": "Conditional probability, Bayes",
+  "0wdcwkv": "Constraints and backtracking",
+  "0gf913y": "SFT as behaviour cloning",
+  "06mqa60": "logQ, hard-negative ablations",
+  "0wdjob5": "Logged bandits, propensities"
+ }
+}

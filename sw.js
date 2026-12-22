@@ -1,0 +1,12 @@
+const CACHE='descent-7178442efa16';
+const ASSETS=["./index.html", "./core/migrations/v3-to-v4.23f0b13c5d.js", "./core/progress.670d8befe2.js", "./core/state.0ca61fc2c5.js", "./render/fx.ab242197a3.js", "./render/math.a7cdc62552.js", "./render/svg.d4dd07c8fa.js", "./render/theme.7bdd78d097.js", "./core/catalog.0471a0880c.js", "./core/economy.17cf224dae.js", "./core/loss.785d563f97.js", "./render/camera.2c0d83bd10.js", "./render/layout.681938c2f8.js", "./app.5f3ef62b76.js", "./style.3cf8c3f784.css", "./data.json", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"];
+self.addEventListener('install',event=>event.waitUntil((async()=>{const cache=await caches.open(CACHE);await cache.addAll(ASSETS.map(url=>new Request(url,{cache:'reload'})));await self.skipWaiting()})()));
+// This origin (localhost:8934) belongs to this app alone, so every other cache is stale by definition,
+// including the pre-rebuild app's `study-plan-*` caches, which still hold a full copy of the old site.
+self.addEventListener('activate',event=>event.waitUntil((async()=>{for(const key of await caches.keys()){if(key!==CACHE)await caches.delete(key)}await self.clients.claim()})()));
+self.addEventListener('fetch',event=>{const req=event.request,url=new URL(req.url);if(req.method!=='GET'||url.origin!==self.location.origin)return;
+if(req.mode==='navigate'){event.respondWith((async()=>{const cache=await caches.open(CACHE);try{const response=await fetch(new Request(req,{cache:'no-store'}));if(response.ok)await cache.put('./index.html',response.clone());return response}catch(e){return await cache.match('./index.html')||new Response('Open the launcher once to prepare offline access.',{status:503,headers:{'Content-Type':'text/plain'}})}})());return}
+// data.json keeps a stable name while its contents change, so it must be network-first:
+// cache-first would pin the first copy forever. Only a parseable copy replaces the offline fallback.
+if(url.pathname.endsWith('/data.json')){event.respondWith((async()=>{const cache=await caches.open(CACHE);try{const response=await fetch(new Request(req,{cache:'no-store'}));if(response.ok){try{JSON.parse(await response.clone().text());await cache.put('./data.json',response.clone())}catch(e){}}return response}catch(e){return await cache.match('./data.json')||Response.error()}})());return}
+event.respondWith((async()=>{const cache=await caches.open(CACHE);const hit=await cache.match(req);if(hit)return hit;return fetch(req)})());});

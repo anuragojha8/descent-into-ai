@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Skill-tree mockups</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#faf9f6;color:#1a1a1a;font:16px/1.65 ui-serif,Georgia,serif;padding:50px 34px;max-width:860px;margin:0 auto}
+.eyebrow{font:11px/1 ui-sans-serif,system-ui;letter-spacing:.22em;text-transform:uppercase;color:#6b6b63}
+h1{font-size:32px;font-weight:600;letter-spacing:-.02em;margin:10px 0 18px}
+p{margin-bottom:14px}
+h2{font:600 13px/1 ui-sans-serif,system-ui;letter-spacing:.16em;text-transform:uppercase;color:#6b6b63;margin:34px 0 14px}
+a.card{display:block;text-decoration:none;color:inherit;border:1px solid #e2e0d8;background:#fff;border-radius:4px;
+  padding:16px 18px;margin-bottom:12px;transition:box-shadow .15s}
+a.card:hover{box-shadow:0 4px 14px rgba(0,0,0,.08)}
+a.card b{font-size:18px;font-weight:600;display:block;letter-spacing:-.01em}
+a.card span{font-size:14px;color:#6b6b63}
+table{border-collapse:collapse;width:100%;font:14px/1.5 ui-sans-serif,system-ui;margin-bottom:10px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid #e2e0d8;vertical-align:top}
+th{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#6b6b63;font-weight:600}
+code{font:13px ui-monospace,Menlo,monospace;background:#f0efe9;padding:1px 5px;border-radius:3px}
+</style></head><body>
+<div class="eyebrow">Internal draft</div>
+<h1>Skill-tree mockups</h1>
+<p>Three takes on the catalog as an RPG-style acquisition graph. Same data, same mechanic — they
+differ on layout and on how much game they wear. Nothing here is wired into the app.</p>
+
+<h2>The mechanic</h2>
+<table>
+<tr><th>Concept</th><th>RPG</th><th>Here</th></tr>
+<tr><td>Node</td><td>Skill</td><td>A module (30 of them)</td></tr>
+<tr><td>Cluster</td><td>Skill group</td><td>A course (11 of them)</td></tr>
+<tr><td>Master skill</td><td>Capstone unlocked by the cluster</td><td>The course final + its perk — a capability, not a badge</td></tr>
+<tr><td>XP</td><td>Grinding</td><td>Hours logged (488 total)</td></tr>
+<tr><td>Skill points</td><td>Spent to unlock</td><td>1 per module gate passed; courses cost 0–5 SP to open</td></tr>
+<tr><td>Locked node</td><td>Prerequisite unmet</td><td>Prerequisite course not yet mastered</td></tr>
+<tr><td>Branch choice</td><td>Build path</td><td>After 201 you pick 202, 203 or 301 — a real fork</td></tr>
+</table>
+<p>All three use the same save state: 100 and 102 mastered, 101 at 2/3, 201 at 1/3, 10 of 30
+gates passed, 154 of 488 hours, 3 skill points unspent.</p>
+
+<h2>The three</h2>
+<a class="card" href="a-constellation.html"><b>A · Constellation</b>
+<span>Radial, dark, glowing. Course hubs with module satellites. Maximum game feel; hardest to read precisely.</span></a>
+<a class="card" href="b-techtree.html"><b>B · Tech tree</b>
+<span>Left-to-right tiers, light and editorial. Skill-tree mechanics with none of the fantasy skin. Closest to the current app.</span></a>
+<a class="card" href="c-hexgrid.html"><b>C · Hex map</b>
+<span>One hex per course, progress as a segmented ring. Every prerequisite is a hex adjacency — the graph embeds with no crossings.</span></a>
+</body></html>

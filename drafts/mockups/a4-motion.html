@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Constellation · motion + in-canvas detail</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#05070d;--ink:#e8edf7;--dim:#7183a6;--faint:#1a2236;
+  --done:#5eead4;--active:#fbbf24;--ready:#60a5fa;--lock:#39456a}
+body{background:var(--bg);color:var(--ink);font:15px/1.55 ui-sans-serif,-apple-system,"Segoe UI",Inter,sans-serif;
+  display:flex;flex-direction:column;height:100vh;overflow:hidden}
+.head{display:flex;align-items:baseline;gap:16px;padding:13px 24px 11px;flex:none;z-index:3}
+.brand{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--dim)}
+.brand b{color:var(--ink);font-weight:600}
+.tools{margin-left:auto;display:flex;gap:8px;align-items:center}
+.btn{padding:6px 12px;border-radius:999px;border:1px solid #232c42;background:transparent;color:#8e9db9;
+  font:11px/1 ui-sans-serif,system-ui;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
+.btn:hover{border-color:#3d4a6b;color:#cbd5e9}
+.btn.go{border-color:rgba(251,191,36,.5);color:var(--active)}
+.hint{font-size:10.5px;color:#49567a;letter-spacing:.06em}
+.stage{flex:1;position:relative;overflow:hidden;cursor:grab}
+.stage.drag{cursor:grabbing}
+/* dragging across the map must pan, not highlight the labels */
+.stage,.stage svg{user-select:none;-webkit-user-select:none}
+svg{width:100%;height:100%;display:block}
+.cnode{cursor:pointer}
+.cnode:focus{outline:none}
+.cnode:focus-visible .ringFocus{opacity:1}
+.clabel{font-size:15.5px;font-weight:600;text-anchor:middle;pointer-events:none;paint-order:stroke;
+  stroke:var(--bg);stroke-width:4px}
+.csub{font-size:11.5px;text-anchor:middle;pointer-events:none;fill:#64718f}
+.cnum{font-size:21px;font-weight:700;text-anchor:middle;pointer-events:none}
+.tag{font-size:10.5px;letter-spacing:.16em;text-anchor:middle;pointer-events:none;text-transform:uppercase}
+/* in-canvas detail typography */
+.dTitle{font-size:19px;font-weight:600;fill:var(--ink);pointer-events:none;paint-order:stroke;stroke:var(--bg);stroke-width:5px}
+.dMeta{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;fill:#64718f;pointer-events:none}
+.dMod{font-size:13px;fill:#cbd5e9;pointer-events:none;paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.dMod.off{fill:#5c6882}
+.dH{font-size:10.5px;fill:#5c6882;pointer-events:none}
+.dPerk{font-size:13px;fill:#b9c6dc;pointer-events:none;paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.dPerkT{font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;fill:var(--done);pointer-events:none}
+.dClose{font-size:13px;fill:#7183a6;cursor:pointer;letter-spacing:.14em;text-transform:uppercase}
+.bar{flex:none;border-top:1px solid var(--faint);background:linear-gradient(180deg,#080c16,#05070d);
+  display:grid;grid-template-columns:minmax(220px,1fr) auto minmax(370px,1.4fr) auto auto;z-index:3}
+.cell{padding:12px 20px}.cell+.cell{border-left:1px solid var(--faint)}
+.k{font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:#56648a;margin-bottom:7px}
+.railwrap{display:flex;align-items:center;gap:11px}
+.rail{flex:1;height:7px;border-radius:99px;background:#121a2b;overflow:hidden}
+.rail i{display:block;height:100%;background:linear-gradient(90deg,#2dd4bf,#60a5fa);border-radius:99px;
+  transition:width .9s cubic-bezier(.22,1,.36,1)}
+.pct{font-size:13px;font-weight:600;color:#cbd5e9;font-variant-numeric:tabular-nums}
+.sub{font-size:11px;color:#5c6882;margin-top:6px;font-variant-numeric:tabular-nums}
+.gates{display:flex;gap:3px}
+.gate{width:9px;height:9px;border-radius:2px;background:#16203a;transition:background .5s}
+.gate.on{background:var(--done)}.gate.act{background:var(--active)}
+.next{display:flex;align-items:center;gap:12px;cursor:pointer;border-radius:8px;padding:2px 4px}
+.next:hover{background:#0c1322}
+.chev{width:30px;height:30px;border-radius:50%;flex:none;display:grid;place-items:center;
+  background:rgba(251,191,36,.13);border:1px solid rgba(251,191,36,.42);color:var(--active);font-size:13px}
+.ntitle{font-size:15px;font-weight:600;line-height:1.25}
+.nwhy{font-size:11.5px;color:#7183a6;margin-top:3px}
+.nwhy b{color:#a8b6d1;font-weight:500}
+.hz,.pace{font-size:14.5px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+/* a 1280-wide laptop cannot hold five cells without wrapping; the gate strip is the
+   most redundant of them (the progress rail says the same thing), so it goes first */
+@media (max-width:1460px){
+  .bar{grid-template-columns:minmax(180px,.9fr) minmax(320px,1.4fr) auto auto}
+  .gatesCell{display:none}
+  .cell{padding:11px 15px}
+  .hz,.pace{font-size:13px}
+  .ntitle{font-size:14px}
+  .nwhy{font-size:11px}
+  .tiny{max-width:168px;font-size:10px}
+}
+.hz span{color:var(--ready)}.ok{color:var(--done)}.warn{color:#fb7185}
+.tiny{font-size:10.5px;color:#4f5c79;margin-top:5px;max-width:230px;line-height:1.5}
+@media (prefers-reduced-motion: reduce){ .rail i{transition:none} }
+</style></head><body>
+<div class="head">
+  <div class="brand"><b>Fieldnotes</b> · latent space</div>
+  <div class="tools">
+    <span class="hint" id="hint">drag to pan · scroll to zoom · click a cluster</span>
+    <button class="btn go" id="passBtn">Pass the next gate ▸</button>
+    <button class="btn" id="resetBtn">Reset</button>
+  </div>
+</div>
+<div class="stage" id="stage"><svg id="sky" preserveAspectRatio="xMidYMid meet">
+  <defs id="defs"></defs>
+  <g id="far"></g><g id="near"></g><g id="data"><g id="clouds"></g><g id="edges"></g><g id="nodes"></g><g id="detail"></g></g>
+</svg></div>
+<div class="bar" id="bar"></div>
+<script src="tree-data.js"></script>
+<script>
+/* ============ model ============ */
+// Radial again — tier IS distance from the root — but projected onto an ellipse
+// (x stretched, y squashed) so the bounding box stays ~2:1 instead of square.
+const RX=370, RY=204;                       // one tier-unit, already elliptical
+const TIER={'100':0,'101':1.25,'102':1.25,'201':2.15,'202':3.10,'203':3.10,
+            '301':3.15,'302':4.05,'303':4.90,'401':4.95,'402':5.90};
+const ANG ={'100':0,'101':-46,'102':44,'201':-2,'202':-40,'203':38,
+            '301':-6,'302':2,'303':26,'401':-20,'402':-13};
+const RINGS=[1.25,2.15,3.12,4.05,4.92,5.90];
+const xy=id=>{const r=TIER[id],t=ANG[id]*Math.PI/180;
+  return[RX*r*Math.cos(t), RY*r*Math.sin(t)];};
+const ORB=78, HUB=42, DRX=430, DRY=235;   // satellite orbit, hub radius, detail fan (elliptical)
+const COL={done:'#5eead4',active:'#fbbf24',ready:'#60a5fa',locked:'#39456a'};
+const NS='http://www.w3.org/2000/svg';
+const el=(n,a={})=>{const e=document.createElementNS(NS,n);for(const k in a)if(a[k]!=null)e.setAttribute(k,a[k]);return e;};
+const rnd=(s=>()=>(s=s*16807%2147483647)/2147483647)(42);
+const GOAL='202',PACE=16,TARGET='2027-04-05';
+const REDUCED=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// Selection runs off pointer events, NOT click. On an animated canvas the hover spring
+// keeps resizing the node under the cursor, so the hit target churns between mousedown
+// and mouseup and Chrome then declines to synthesise a click at all. Tracking the press
+// ourselves — same spot, no drag — is both reliable and what makes touch work.
+// `pressing` also freezes cosmetic DOM re-stacking mid-press.
+let pressing=false, press=null;
+addEventListener('pointerdown',e=>{pressing=true;
+  press={id:null,x:e.clientX,y:e.clientY,inStage:stage.contains(e.target)};},true);
+addEventListener('pointercancel',()=>{pressing=false;press=null;},true);
+addEventListener('pointerup',e=>{
+  pressing=false; const p=press; press=null;
+  if(!p) return;
+  if(Math.hypot(e.clientX-p.x,e.clientY-p.y)>6) return;   // that was a drag, not a tap
+  if(p.id) focus(p.id);
+  else if(focusId&&p.inStage) unfocus();
+});
+const SAVE=JSON.parse(JSON.stringify(TREE.save));   // mutable copy so the demo can pass gates
+TREE.save=SAVE;
+
+const downstream=id=>TREE.edges.filter(e=>e[0]===id).map(e=>e[1]);
+const remainingFor=c=>TREE.byId[c].modules.filter(m=>!SAVE.done.includes(m.id)).reduce((a,m)=>a+m.h,0);
+function ancestorsOf(c,acc){acc=acc||new Set();TREE.prereqs(c).forEach(p=>{if(!acc.has(p)){acc.add(p);ancestorsOf(p,acc);}});return acc;}
+const hoursToUnlock=c=>[...ancestorsOf(c)].reduce((a,p)=>a+remainingFor(p),0);
+function recommend(){
+  const cand=[];
+  TREE.courses.forEach(c=>{ if(TREE.courseState(c)==='locked')return;
+    const pr=TREE.courseProgress(c);
+    c.modules.forEach(m=>{const st=TREE.moduleState(c.id,m.id); if(st==='done')return;
+      cand.push({c,m,st,finishes:pr.done+1===pr.total,unlocks:pr.done+1===pr.total?downstream(c.id):[],h:m.h});});});
+  const path=ancestorsOf(GOAL);path.add(GOAL);
+  cand.forEach(x=>x.onPath=path.has(x.c.id));
+  cand.sort((a,b)=>(b.onPath-a.onPath)||((b.st==='active')-(a.st==='active'))||(b.finishes-a.finishes)
+    ||(b.unlocks.length-a.unlocks.length)||(a.h-b.h));
+  return cand[0];
+}
+const sigmaOf=c=>{const pr=TREE.courseProgress(c);const st=TREE.courseState(c);
+  if(st==='mastered')return 0; if(st==='locked')return .9;
+  return .9-.9*(pr.total?pr.done/pr.total:0);};
+
+/* ============ camera ============ */
+function baseView(){
+  const P=TREE.courses.map(c=>xy(c.id));
+  let x0=Math.min(...P.map(p=>p[0]))-150,x1=Math.max(...P.map(p=>p[0]))+150;
+  let y0=Math.min(...P.map(p=>p[1]))-125,y1=Math.max(...P.map(p=>p[1]))+200;
+  let w=x1-x0,h=y1-y0;const AR=(stage.clientWidth||1400)/(stage.clientHeight||700);
+  if(w/h<AR){const nw=h*AR;x0-=(nw-w)/2;w=nw;}else{const nh=w/AR;y0-=(nh-h)/2;h=nh;}
+  return{x:x0,y:y0,w,h};
+}
+const stage=document.getElementById('stage');
+let cam,target,focusId=null,hoverId=null;
+const ptr={x:0,y:0},par={x:0,y:0};
+const lerp=(a,b,t)=>a+(b-a)*t;
+
+/* ============ build ============ */
+const N={};  // per-course live handles
+function build(){
+  const defs=document.getElementById('defs');
+  defs.innerHTML=`<filter id="glow" x="-90%" y="-90%" width="280%" height="280%">
+      <feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>`
+    +TREE.courses.map(c=>`<filter id="nz_${c.id}" x="-70%" y="-70%" width="240%" height="240%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="4" seed="${7+ +c.id%13}" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="0" xChannelSelector="R" yChannelSelector="G" result="d"/>
+      <feGaussianBlur in="d" stdDeviation="0"/></filter>`).join('')
+    +`<radialGradient id="gD"><stop offset="0%" stop-color="#5eead4" stop-opacity=".22"/><stop offset="72%" stop-color="#5eead4" stop-opacity=".045"/><stop offset="100%" stop-color="#5eead4" stop-opacity="0"/></radialGradient>
+      <radialGradient id="gR"><stop offset="0%" stop-color="#60a5fa" stop-opacity=".17"/><stop offset="100%" stop-color="#60a5fa" stop-opacity="0"/></radialGradient>
+      <radialGradient id="gL"><stop offset="0%" stop-color="#39456a" stop-opacity=".2"/><stop offset="100%" stop-color="#39456a" stop-opacity="0"/></radialGradient>`;
+  const v=baseView();
+  // ambient layers — decoration only, so these are the ONLY things parallax is allowed to move
+  // faint tier arcs centred on the root: this is what makes the radial reading legible
+  const arcs=document.getElementById('clouds');
+  const far=document.getElementById('far'),near=document.getElementById('near');
+  far.innerHTML='';near.innerHTML='';
+  for(let i=0;i<220;i++)far.appendChild(el('circle',{cx:v.x-200+rnd()*(v.w+400),cy:v.y-200+rnd()*(v.h+400),
+    r:1+rnd()*.8,fill:'#2f3c5e',opacity:(.1+rnd()*.14).toFixed(2)}));
+  for(let i=0;i<110;i++)near.appendChild(el('circle',{cx:v.x-200+rnd()*(v.w+400),cy:v.y-200+rnd()*(v.h+400),
+    r:1.3+rnd()*1.1,fill:'#5b6b94',opacity:(.14+rnd()*.2).toFixed(2)}));
+
+  const clouds=document.getElementById('clouds'),edges=document.getElementById('edges'),nodes=document.getElementById('nodes');
+  clouds.innerHTML='';edges.innerHTML='';nodes.innerHTML='';
+  RINGS.forEach((r,i)=>{const a0=-64*Math.PI/180,a1=64*Math.PI/180;
+    clouds.appendChild(el('path',{d:`M${RX*r*Math.cos(a0)} ${RY*r*Math.sin(a0)} `+
+      `A${RX*r} ${RY*r} 0 0 1 ${RX*r*Math.cos(a1)} ${RY*r*Math.sin(a1)}`,
+      fill:'none',stroke:'#1b2440','stroke-width':i%2?1:1.6,opacity:.6}));});
+  TREE.courses.forEach(c=>{
+    const[cx,cy]=xy(c.id);
+    const grp=el('g');                     // cluster cloud, scaled to show condensation
+    const halo=el('circle',{cx,cy,r:140});
+    grp.appendChild(halo);
+    const pts=[];
+    for(let i=0;i<64;i++){
+      const a=rnd()*6.283,r=Math.sqrt(-2*Math.log(rnd()||1e-6));
+      const p=el('rect',{width:2.6,height:2.6});
+      p.__u=[Math.cos(a)*r,Math.sin(a)*r];  // unit offset, scaled per state each frame
+      grp.appendChild(p);pts.push(p);
+    }
+    clouds.appendChild(grp);
+    N[c.id]={cx,cy,cloud:grp,halo,pts,hover:0,hoverT:0,spread:0,spreadT:0,noise:0,noiseT:0};
+  });
+  TREE.edges.forEach(([a,b])=>{
+    const[x1,y1]=xy(a),[x2,y2]=xy(b),mx=(x1+x2)/2,my=(y1+y2)/2,nx=-(y2-y1)*.13,ny=(x2-x1)*.13;
+    const p=el('path',{d:`M${x1} ${y1} Q${mx+nx} ${my+ny} ${x2} ${y2}`,fill:'none','stroke-width':1.8});
+    p.__e=[a,b];edges.appendChild(p);
+  });
+  TREE.courses.forEach(c=>{
+    const[cx,cy]=xy(c.id),n=N[c.id];
+    const g=el('g',{class:'cnode'});
+    const scaler=el('g');                         // hover spring lives here
+    const core=el('g',{filter:`url(#nz_${c.id})`});// denoise lives here
+    n.sats=[];
+    const k=Math.max(c.modules.length,1);
+    c.modules.forEach((m,i)=>{
+      const a=(i/k)*6.283-1.5708;
+      const line=el('line',{'stroke-width':1.3,opacity:.45});
+      const dot=el('circle',{r:9.5,'stroke-width':2.2});
+      core.appendChild(line);core.appendChild(dot);
+      n.sats.push({m,a,line,dot,ring:null});
+    });
+    const ring=el('circle',{cx,cy,r:HUB+10,fill:'none','stroke-width':3.4,'stroke-opacity':.38,
+      transform:`rotate(-90 ${cx} ${cy})`});
+    const hub=el('circle',{cx,cy,r:HUB,'stroke-width':2.2});
+    const num=el('text',{x:cx,y:cy+7,class:'cnum'});num.textContent=c.id;
+    // hub body is denoised; the NUMBER and the PROGRESS RING are not — they are
+    // identifiers and quantities, and a displacement filter makes them look broken.
+    core.appendChild(hub);
+    scaler.appendChild(core);scaler.appendChild(ring);scaler.appendChild(num);
+    g.appendChild(scaler);
+    const labG=el('g');
+    const lab=el('text',{x:cx,class:'clabel'});lab.textContent=c.short;
+    const sub=el('text',{x:cx,class:'csub'});
+    const tag=el('text',{x:cx,class:'tag',fill:COL.done});
+    labG.appendChild(lab);labG.appendChild(sub);labG.appendChild(tag);g.appendChild(labG);
+    // Re-parenting on pointerenter is safe (it happens before any mousedown).
+    // Doing it on `focus` is NOT: focus fires between mousedown and mouseup, and a node
+    // moved mid-press makes Chrome retarget the click to the ancestor, so the node's own
+    // click handler never runs. Keyboard focus therefore only highlights, never re-stacks.
+    // Guard the re-stack: moving the node makes the pointer leave and re-enter it, which
+    // calls this again. Without the lastChild check that is an endless remove/insert loop,
+    // and an element yanked out of the DOM between mousedown and mouseup gets NO click event.
+    const raise=()=>{hoverId=c.id;const par=g.parentNode;if(par&&par.lastChild!==g&&!pressing)par.appendChild(g);};
+    g.addEventListener('pointerenter',raise);
+    g.addEventListener('focus',()=>{hoverId=c.id;});
+    g.addEventListener('pointerleave',()=>{if(hoverId===c.id)hoverId=null;});
+    g.addEventListener('blur',()=>{if(hoverId===c.id)hoverId=null;});
+    g.addEventListener('pointerdown',()=>{if(press)press.id=c.id;});
+    g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();focus(c.id);}});
+    g.setAttribute('tabindex','0');
+    g.setAttribute('role','button');
+    g.setAttribute('aria-label',`${c.id} ${c.title}`);
+    document.getElementById('nodes').appendChild(g);
+    Object.assign(n,{g,scaler,labG,core,hub,ring,num,lab,sub,tag,recRing:null});
+  });
+  paint();
+}
+/* ============ paint: state -> attributes (no animation here) ============ */
+function paint(){
+  const rec=recommend();
+  TREE.courses.forEach(c=>{
+    const n=N[c.id],st=TREE.courseState(c),pr=TREE.courseProgress(c);
+    const col=st==='mastered'?COL.done:st==='claimable'?COL.active:st==='open'?COL.ready:COL.locked;
+    n.state=st;
+    n.spreadT = st==='mastered'?32:st==='locked'?118:(104-46*(pr.done/(pr.total||1)));
+    n.noiseT  = st==='mastered'?0:st==='locked'?46:3.5;
+    n.halo.setAttribute('fill',st==='mastered'?'url(#gD)':st==='locked'?'url(#gL)':'url(#gR)');
+    n.halo.setAttribute('r',st==='mastered'?118:150);
+    n.pts.forEach(p=>{p.setAttribute('fill',st==='mastered'?COL.done:st==='locked'?'#aab3cc':COL.ready);
+      p.setAttribute('rx',st==='locked'?0:1.3);
+      p.setAttribute('opacity',st==='locked'?.16:.45);});
+    n.hub.setAttribute('fill',st==='locked'?'#05070d':col);
+    n.hub.setAttribute('stroke',col);
+    n.hub.setAttribute('filter',st!=='locked'?'url(#glow)':null);
+    n.num.setAttribute('fill',st==='locked'?col:'#05070d');
+    n.ring.setAttribute('stroke',col);
+    n.ring.setAttribute('stroke-dasharray',
+      (st!=='mastered'&&pr.total)?`${2*Math.PI*(HUB+10)*(pr.done/pr.total)} 999`:'0 999');
+    n.sats.forEach(s=>{
+      const ms=TREE.moduleState(c.id,s.m.id);
+      const sx=n.cx+ORB*Math.cos(s.a),sy=n.cy+ORB*Math.sin(s.a);
+      s.line.setAttribute('x1',n.cx);s.line.setAttribute('y1',n.cy);
+      s.line.setAttribute('x2',sx);s.line.setAttribute('y2',sy);
+      s.line.setAttribute('stroke',ms==='locked'?COL.locked:col);
+      s.dot.setAttribute('cx',sx);s.dot.setAttribute('cy',sy);
+      s.dot.setAttribute('r',ms==='done'?11.5:9.5);
+      s.dot.setAttribute('fill',ms==='done'?COL[ms]:'#05070d');
+      s.dot.setAttribute('stroke',COL[ms]);
+      s.dot.setAttribute('filter',ms!=='locked'?'url(#glow)':null);
+      s.isRec = rec && s.m.id===rec.m.id;
+    });
+    const hasM=c.modules.length;
+    n.lab.setAttribute('y',n.cy+(hasM?118:80));
+    n.lab.setAttribute('fill',st==='locked'?'#7183a6':'#e8edf7');
+    n.sub.setAttribute('y',n.cy+(hasM?138:98));
+    n.sub.textContent = st==='mastered'?`σ 0.00 · resolved`
+      : st==='locked'?`σ 0.90 · needs ${TREE.prereqs(c.id).join(' + ')}`
+      : `σ ${sigmaOf(c).toFixed(2)} · ${pr.done}/${pr.total} gates`;
+    n.tag.setAttribute('y',n.cy+(hasM?158:118));
+    n.tag.textContent = st==='mastered'?'★ '+c.perk:'';
+  });
+  document.querySelectorAll('#edges path').forEach(p=>{
+    const[a,b]=p.__e,sa=TREE.courseState(TREE.byId[a]),sb=TREE.courseState(TREE.byId[b]);
+    const lit=sb!=='locked',mast=sa==='mastered';
+    p.setAttribute('stroke',mast?COL.done:lit?COL.ready:COL.locked);
+    p.__lit=lit;p.setAttribute('stroke-width',mast?2.4:1.7);
+  });
+  bar();
+}
+/* ============ in-canvas detail (replaces the sidebar) ============ */
+function focus(id){
+  focusId=id;const n=N[id];
+  const AR=(stage.clientWidth||1400)/(stage.clientHeight||700);
+  const h=770,w=Math.max(h*AR,1260);            // detail spans ~700 units tall; leave margin
+  target={x:n.cx-w/2,y:n.cy-h/2+42,w,h};
+  drawDetail();
+}
+function unfocus(){focusId=null;target=baseView();drawDetail();}
+function drawDetail(){
+  const d=document.getElementById('detail');d.innerHTML='';
+  document.getElementById('hint').textContent = focusId
+    ? 'esc or click away to zoom out' : 'drag to pan · scroll to zoom · click a cluster';
+  if(!focusId)return;
+  const c=TREE.byId[focusId],n=N[focusId],st=TREE.courseState(c),pr=TREE.courseProgress(c);
+  const cx=n.cx, cy=n.cy;
+  // modules fan out and become readable, in place — the map is still the map
+  const k=Math.max(c.modules.length,1);
+  c.modules.forEach((m,i)=>{
+    const a=(i/k)*6.283-1.5708, sx=cx+DRX*Math.cos(a), sy=cy+DRY*Math.sin(a);
+    const right=Math.cos(a)>=-0.08, ms=TREE.moduleState(c.id,m.id);
+    d.appendChild(el('line',{x1:cx+Math.cos(a)*(HUB+22),y1:cy+Math.sin(a)*(HUB+22),x2:sx-Math.cos(a)*14,y2:sy-Math.sin(a)*14,
+      stroke:ms==='locked'?COL.locked:COL[ms],'stroke-width':1.2,opacity:.5}));
+    d.appendChild(el('circle',{cx:sx,cy:sy,r:ms==='done'?9:7,fill:ms==='done'?COL[ms]:'#05070d',
+      stroke:COL[ms],'stroke-width':2}));
+    const t=el('text',{x:sx+(right?18:-18),y:sy+4,class:'dMod'+(ms==='locked'?' off':''),
+      'text-anchor':right?'start':'end'});
+    t.textContent=m.t;d.appendChild(t);
+    const hh=el('text',{x:sx+(right?18:-18),y:sy+20,class:'dH','text-anchor':right?'start':'end'});
+    hh.textContent=`${m.h} h · ${ms}`;d.appendChild(hh);
+  });
+  const title=el('text',{x:cx,y:cy-DRY-70,class:'dTitle','text-anchor':'middle'});
+  title.textContent=`${c.id} · ${c.title}`;d.appendChild(title);
+  const meta=el('text',{x:cx,y:cy-DRY-48,class:'dMeta','text-anchor':'middle'});
+  meta.textContent=`${st} · ${pr.done}/${pr.total} gates · σ ${sigmaOf(c).toFixed(2)} · maps to ${c.maps}`;
+  d.appendChild(meta);
+  let yy=cy+DRY+88;
+  if(c.projects.length){
+    const ph=el('text',{x:cx,y:yy,class:'dMeta','text-anchor':'middle'});
+    ph.textContent='Projects · '+c.projects.map(p=>`${p.t} (${p.h}h)`).join('  ·  ');
+    d.appendChild(ph);yy+=30;
+  }
+  const pt=el('text',{x:cx,y:yy,class:'dPerkT','text-anchor':'middle'});
+  pt.textContent=st==='mastered'?'★ master perk — claimed':'master perk — locked';d.appendChild(pt);
+  const pp=el('text',{x:cx,y:yy+22,class:'dPerk','text-anchor':'middle'});
+  pp.textContent=`${c.perk}. ${c.perkText}`;d.appendChild(pp);
+  const cl=el('text',{x:cx,y:yy+54,class:'dClose','text-anchor':'middle'});
+  cl.textContent='← back to the map';
+  cl.addEventListener('click',e=>{e.stopPropagation();unfocus();});
+  d.appendChild(cl);
+}
+/* ============ frame loop ============ */
+let t0=performance.now();
+function tick(now){
+  const dt=Math.min((now-t0)/1000,.05);t0=now;
+  const e=REDUCED?1:1-Math.pow(.0015,dt);          // frame-rate independent easing
+  cam.x=lerp(cam.x,target.x,e);cam.y=lerp(cam.y,target.y,e);
+  cam.w=lerp(cam.w,target.w,e);cam.h=lerp(cam.h,target.h,e);
+  document.getElementById('sky').setAttribute('viewBox',`${cam.x} ${cam.y} ${cam.w} ${cam.h}`);
+  if(!REDUCED){par.x=lerp(par.x,ptr.x,1-Math.pow(.002,dt));par.y=lerp(par.y,ptr.y,1-Math.pow(.002,dt));}
+  const s=cam.w/1600;
+  // parallax moves ONLY the ambient layers. The data layer is rigid, so no point
+  // ever drifts away from the cluster it belongs to.
+  document.getElementById('far').setAttribute('transform',`translate(${par.x*26*s} ${par.y*26*s})`);
+  document.getElementById('near').setAttribute('transform',`translate(${par.x*11*s} ${par.y*11*s})`);
+  document.getElementById('data').setAttribute('transform',`translate(${par.x*-3*s} ${par.y*-3*s})`);
+  const breathe=REDUCED?0:Math.sin(now/1400)*.5+.5;
+  TREE.courses.forEach(c=>{
+    const n=N[c.id],hov=(hoverId===c.id)?1:0,foc=(focusId===c.id);
+    n.hover=lerp(n.hover,hov,1-Math.pow(.004,dt));
+    n.spread=lerp(n.spread,n.spreadT*(1-.3*n.hover),1-Math.pow(.004,dt));
+    n.noise=lerp(n.noise,n.noiseT,1-Math.pow(.01,dt));
+    // cluster points sit at their unit offset times the live spread
+    n.pts.forEach(p=>{p.setAttribute('x',n.cx+p.__u[0]*n.spread);p.setAttribute('y',n.cy+p.__u[1]*n.spread);});
+    const f=document.getElementById('nz_'+c.id);
+    f.children[1].setAttribute('scale',n.noise.toFixed(2));
+    f.children[2].setAttribute('stdDeviation',(n.noise*.11).toFixed(2));
+    const sc=1+n.hover*.42+(foc?.06:0);
+    const tf=`translate(${n.cx} ${n.cy}) scale(${sc.toFixed(3)}) translate(${-n.cx} ${-n.cy})`;
+    n.scaler.setAttribute('transform',tf);
+    n.labG.setAttribute('transform',tf);          // labels grow with the node, staying crisp
+    const dim = focusId && !foc ? .14 : 1;
+    n.g.setAttribute('opacity',dim);n.cloud.setAttribute('opacity',dim*(n.state==='locked'?(.72+.28*breathe):1));
+    const showLbl = focusId? 0 : 1;               // in focus the detail supplies all the text
+    n.labG.setAttribute('opacity',showLbl);
+    n.sats.forEach(s2=>{
+      if(s2.isRec&&!REDUCED&&!focusId){
+        if(!s2.ring){s2.ring=el('circle',{fill:'none',stroke:COL.active,'stroke-width':2});n.g.appendChild(s2.ring);}
+        const sx=n.cx+ORB*Math.cos(s2.a),sy=n.cy+ORB*Math.sin(s2.a);
+        s2.ring.setAttribute('cx',sx);s2.ring.setAttribute('cy',sy);
+        s2.ring.setAttribute('r',21+breathe*9);s2.ring.setAttribute('opacity',.7-breathe*.45);
+      } else if(s2.ring){s2.ring.remove();s2.ring=null;}
+    });
+  });
+  document.querySelectorAll('#edges path').forEach(p=>{
+    const[a,b]=p.__e,hot=hoverId===a||hoverId===b;
+    p.setAttribute('opacity',(focusId&&focusId!==a&&focusId!==b)?.12:(p.__lit?(hot?1:.68):(hot?.5:.22)));
+  });
+  requestAnimationFrame(tick);
+}
+/* ============ bottom bar ============ */
+function bar(){
+  const mods=TREE.courses.flatMap(c=>c.modules);
+  const doneH=mods.filter(m=>SAVE.done.includes(m.id)).reduce((a,m)=>a+m.h,0);
+  const totH=mods.reduce((a,m)=>a+m.h,0);
+  const rec=recommend(),pct=doneH/totH*100;
+  const goalH=hoursToUnlock(GOAL);
+  const others=TREE.courses.filter(c=>TREE.courseState(c)==='locked'&&c.id!==GOAL)
+    .map(c=>({id:c.id,h:hoursToUnlock(c.id)})).sort((a,b)=>a.h-b.h);
+  const cheap=others[0],wks=Math.ceil(goalH/PACE);
+  const left=Math.round((new Date(TARGET)-new Date('2026-12-20'))/6048e5),ok=left>=wks;
+  const gstates=TREE.courses.flatMap(c=>c.modules.map(m=>TREE.moduleState(c.id,m.id)));
+  const pr=rec?TREE.courseProgress(rec.c):null;
+  const whyTxt=rec?[rec.st==='active'?'already in progress':'not started',
+    rec.finishes?`<b>last gate in ${rec.c.id}</b> — masters it, grants ${rec.c.perk}`:`gate ${pr.done+1} of ${pr.total} in ${rec.c.id}`,
+    ...(rec.unlocks.length?[`unlocks ${rec.unlocks.join(', ')}`]:[])].join(' · '):'';
+  document.getElementById('bar').innerHTML=`
+   <div class="cell"><div class="k">Progress</div>
+     <div class="railwrap"><div class="rail"><i style="width:${pct}%"></i></div><span class="pct">${pct.toFixed(0)}%</span></div>
+     <div class="sub">${doneH} of ${totH} h · ${SAVE.done.length}/${mods.length} gates · ${SAVE.sp} SP</div></div>
+   <div class="cell gatesCell"><div class="k">Gates</div>
+     <div class="gates">${gstates.map(s=>`<span class="gate ${s==='done'?'on':s==='active'?'act':''}"></span>`).join('')}</div>
+     <div class="sub">30 modules across 11 courses</div></div>
+   <div class="cell"><div class="k">Recommended next</div>
+     ${rec?`<div class="next" id="nextbtn"><div class="chev">▶</div><div>
+       <div class="ntitle">${rec.m.t}</div><div class="nwhy">${rec.m.h} h · ${whyTxt}</div></div></div>`
+      :'<div class="ntitle">Everything available is done.</div>'}</div>
+   <div class="cell"><div class="k">Horizon</div>
+     <div class="hz">${goalH} h <span>→ unlocks ${GOAL}</span></div>
+     <div class="tiny">${cheap&&cheap.h<goalH?`${cheap.id} opens sooner, at ${cheap.h} h.`:'Goal is also the nearest unlock.'}</div></div>
+   <div class="cell"><div class="k">Pace</div>
+     <div class="pace ${ok?'ok':'warn'}">${wks} wk @ ${PACE} h/wk</div>
+     <div class="tiny">${left} weeks to ${TARGET} — ${ok?'on pace':'behind pace'}</div></div>`;
+  const nb=document.getElementById('nextbtn');
+  if(nb)nb.onclick=()=>focus(rec.c.id);
+}
+/* ============ the one animation that earns its keep ============ */
+function passGate(){
+  const rec=recommend();if(!rec)return;
+  SAVE.done.push(rec.m.id);
+  SAVE.active=SAVE.active.filter(i=>i!==rec.m.id);
+  SAVE.sp+=1;
+  const c=rec.c;
+  if(TREE.courseProgress(c).done===c.modules.length&&c.modules.length){
+    if(!SAVE.claimed.includes(c.id))SAVE.claimed.push(c.id);
+    downstream(c.id).forEach(d=>{                      // unlock anything whose prereqs are now all mastered
+      if(TREE.prereqs(d).every(p=>SAVE.claimed.includes(p))&&!SAVE.unlocked.includes(d))SAVE.unlocked.push(d);});
+  }
+  paint();                                             // targets change; tick() tweens into them
+  if(focusId)drawDetail();
+}
+/* ============ input ============ */
+stage.addEventListener('pointermove',e=>{
+  const r=stage.getBoundingClientRect();
+  ptr.x=(e.clientX-r.left)/r.width*2-1;ptr.y=(e.clientY-r.top)/r.height*2-1;
+});
+stage.addEventListener('pointerleave',()=>{ptr.x=0;ptr.y=0;});
+let drag=null;
+stage.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,cx:target.x,cy:target.y};stage.classList.add('drag');});
+addEventListener('pointerup',()=>{drag=null;stage.classList.remove('drag');});
+addEventListener('pointermove',e=>{
+  if(!drag)return;const r=stage.getBoundingClientRect();
+  target.x=drag.cx-(e.clientX-drag.x)*(cam.w/r.width);
+  target.y=drag.cy-(e.clientY-drag.y)*(cam.h/r.height);
+});
+stage.addEventListener('wheel',e=>{
+  e.preventDefault();const r=stage.getBoundingClientRect();
+  const mx=target.x+(e.clientX-r.left)/r.width*target.w, my=target.y+(e.clientY-r.top)/r.height*target.h;
+  const f=Math.exp(e.deltaY*.0012),nw=Math.min(Math.max(target.w*f,420),3600),nh=nw*(target.h/target.w);
+  target.x=mx-(mx-target.x)*(nw/target.w);target.y=my-(my-target.y)*(nh/target.h);
+  target.w=nw;target.h=nh;
+},{passive:false});
+// background tap -> unfocus is handled by the global pointerup above
+addEventListener('keydown',e=>{if(e.key==='Escape'&&focusId)unfocus();});
+document.getElementById('passBtn').onclick=passGate;
+document.getElementById('resetBtn').onclick=()=>location.reload();
+addEventListener('resize',()=>{if(!focusId)target=baseView();});
+/* ============ go ============ */
+build();cam=baseView();target=baseView();
+TREE.courses.forEach(c=>{const n=N[c.id];n.spread=n.spreadT;n.noise=n.noiseT;});
+requestAnimationFrame(t=>{t0=t;tick(t);});
+</script></body></html>

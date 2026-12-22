@@ -1,0 +1,719 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fieldnotes · Latent Space — Module 4: Probability &amp; Statistical Reasoning</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="e5726ddce990b456===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#84AAFF',
+        'on-primary': '#001944',
+        'primary-container': '#004299',
+        'on-primary-container': '#D9E2FF',
+        'secondary': '#2EE59D',
+        'on-secondary': '#002112',
+        'secondary-container': '#005234',
+        'on-secondary-container': '#BFFFD9',
+        'tertiary': '#F5B749',
+        'on-tertiary': '#281900',
+        'tertiary-container': '#604100',
+        'on-tertiary-container': '#FFDEAD',
+        'surface': '#080A0F',
+        'surface-container-low': '#0B0E16',
+        'surface-container': '#0E121B',
+        'surface-container-high': '#141926',
+        'surface-container-highest': '#1C2333',
+        'on-surface': '#F0F0F8',
+        'on-surface-variant': '#A7ABBA',
+        'outline': '#5A5E6C',
+        'outline-variant': '#1F2737',
+        'error': '#FF897D',
+        'on-error': '#410002',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Hubot Sans"', 'sans-serif'],
+        'headline': ['"Hubot Sans"', 'sans-serif'],
+        'title': ['"Hubot Sans"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Source Code Pro"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '17px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['12px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '15px', letterSpacing: '0.6px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.8px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '140ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+        'orbit-drift': '18000ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+        'orbit-drift': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+        'orbit-drift': 'linear',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Hubot+Sans:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+
+    @keyframes energyFlow {
+      from { stroke-dashoffset: 24; }
+      to { stroke-dashoffset: 0; }
+    }
+    @keyframes cardUnfold {
+      0% { opacity: 0; transform: translateY(8px) scale(0.96); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes gateRipple {
+      0% { transform: scale(0.8); opacity: 0.9; }
+      100% { transform: scale(2.1); opacity: 0; }
+    }
+
+    .edge-active-flow {
+      stroke-dasharray: 5 7;
+      animation: energyFlow 1.5s linear infinite;
+    }
+    .inline-card-enter {
+      animation: cardUnfold 220ms cubic-bezier(0.2, 0, 0, 1) forwards;
+    }
+    .ripple-effect {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: gateRipple 650ms cubic-bezier(0.2, 0, 0, 1) forwards;
+    }
+    .parallax-plane {
+      will-change: transform;
+      transition: transform 180ms cubic-bezier(0.2, 0, 0, 1);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .edge-active-flow, .ripple-effect { animation: none !important; }
+      .parallax-plane { transition: none !important; }
+    }
+
+    .glow-tertiary {
+      filter: drop-shadow(0 0 14px rgba(245, 183, 73, 0.45));
+    }
+    .glow-resolved {
+      filter: drop-shadow(0 0 14px rgba(46, 229, 157, 0.45));
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container overflow-x-hidden">
+
+  <div id="app-shell" class="relative min-h-screen flex flex-col justify-between bg-surface overflow-hidden select-none">
+
+    <!-- Multi-Layer Parallax Starfield -->
+    <div id="parallax-backdrop" aria-hidden="true" class="pointer-events-none fixed inset-0 overflow-hidden z-0">
+      <div id="layer-nebula" class="parallax-plane absolute -inset-12 opacity-50" style="background: radial-gradient(circle at 22% 45%, rgba(132, 170, 255, 0.08), transparent 40%), radial-gradient(circle at 82% 50%, rgba(245, 183, 73, 0.07), transparent 36%);"></div>
+      <svg id="layer-stars-far" class="parallax-plane absolute -inset-8 w-[calc(100%+4rem)] h-[calc(100%+4rem)] opacity-40" preserveAspectRatio="none"></svg>
+      <svg id="layer-stars-mid" class="parallax-plane absolute -inset-12 w-[calc(100%+6rem)] h-[calc(100%+6rem)] opacity-60" preserveAspectRatio="none"></svg>
+    </div>
+
+    <!-- Contextual Module DAG Header -->
+    <header class="relative z-20 flex flex-wrap items-center justify-between gap-gutter-md px-page-margin py-gutter-md border-b border-outline-variant bg-surface-container-low/85 backdrop-blur-md">
+      <div class="flex flex-wrap items-center gap-gutter-md">
+        <a href="../course-hub/CourseHub.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full border border-outline-variant bg-surface-container text-on-surface-variant font-label text-label-md uppercase tracking-wider transition-colors duration-state-change hover:border-outline hover:text-on-surface">
+          <span class="material-symbols-outlined text-title-sm" aria-hidden="true">arrow_back</span>
+          <span data-design-text-token="label-md">100 MATHEMATICS FOR ML</span>
+        </a>
+
+        <div class="flex flex-col">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="font-label text-label-sm uppercase tracking-wider text-primary" data-design-text-token="label-sm">MODULE 4 · 18 ESTIMATED HOURS</span>
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">← Calculus &amp; optimization</span>
+          </div>
+          <h1 class="font-headline text-headline-md text-on-surface text-balance" data-design-text-token="headline-md">
+            Probability &amp; statistical reasoning
+          </h1>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm">
+        <span id="header-loss-pill" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-surface-container border border-outline-variant font-label text-label-md text-on-surface tabular-nums" data-design-text-token="label-md">
+          LOSS σ 1.000 · 0/15 STEPS
+        </span>
+
+        <button id="btn-complete-next" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-full border border-tertiary bg-surface-container-high text-tertiary font-label text-label-lg uppercase tracking-wider transition-colors duration-state-change hover:bg-tertiary hover:text-on-tertiary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tertiary">
+          <span data-design-text-token="label-lg">COMPLETE NEXT STEP ▸</span>
+        </button>
+
+        <button id="btn-reset" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-full border border-outline-variant bg-surface-container text-on-surface-variant font-label text-label-lg uppercase tracking-wider transition-colors duration-state-change hover:border-outline hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span data-design-text-token="label-lg">RESET</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main 6-Stage Optimization DAG Viewport -->
+    <main id="dag-viewport" class="relative z-10 flex-1 min-h-[540px] w-full overflow-hidden">
+      <!-- Bezier DAG Flow SVG -->
+      <svg id="dag-edges" class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 1280 620" preserveAspectRatio="xMidYMid meet"></svg>
+
+      <!-- Stage Column Headers + Interactive Step Nodes -->
+      <div id="dag-nodes" class="absolute inset-0"></div>
+
+      <!-- Inline Step Inspector Card Anchor -->
+      <div id="inline-detail-anchor" class="pointer-events-none absolute inset-0 z-30"></div>
+    </main>
+
+    <!-- Bottom Telemetry & Resource Library HUD Footer -->
+    <footer class="relative z-20 border-t border-outline-variant bg-surface-container/95 backdrop-blur-md px-page-margin py-gutter-md">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-lg items-center">
+
+        <!-- Col 1: MODULE LOSS σ -->
+        <section class="md:col-span-3 flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span class="font-label text-label-sm uppercase tracking-widest text-on-surface-variant" data-design-text-token="label-sm">MODULE LOSS σ</span>
+            <div class="flex items-center gap-gutter-sm tabular-nums">
+              <span id="hud-loss" class="font-label text-label-lg text-tertiary" data-design-text-token="label-lg">1.000</span>
+              <span id="hud-percent" class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">0%</span>
+            </div>
+          </div>
+          <svg id="hud-loss-curve" class="w-full h-5 overflow-visible" viewBox="0 0 180 20" preserveAspectRatio="none" aria-label="Module loss descent curve"></svg>
+          <p id="hud-progress-detail" class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">
+            0/15 steps · Next: Conditional probability and Bayes rule
+          </p>
+        </section>
+
+        <!-- Col 2: RESOURCE LIBRARY -->
+        <section class="md:col-span-6 flex flex-col gap-gutter-xs md:border-l md:border-outline-variant md:pl-gutter-lg">
+          <span class="font-label text-label-sm uppercase tracking-widest text-on-surface-variant" data-design-text-token="label-sm">RESOURCE LIBRARY</span>
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <button type="button" data-resource="mml" class="resource-chip inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full border border-outline-variant bg-surface-container-high text-on-surface font-body text-body-sm hover:border-tertiary transition-colors">
+              <span class="w-2.5 h-2.5 rounded-full border-2 border-tertiary"></span>
+              <span>MML probability (Ch. 6 &amp; 8)</span>
+            </button>
+            <button type="button" data-resource="aima" class="resource-chip inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full border border-outline-variant bg-surface-container-high text-on-surface font-body text-body-sm hover:border-tertiary transition-colors">
+              <span class="w-2.5 h-2.5 rounded-full border-2 border-tertiary"></span>
+              <span>AIMA official companion</span>
+            </button>
+            <button type="button" data-resource="stat110" class="resource-chip inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full border border-outline-variant bg-surface-container-high text-on-surface font-body text-body-sm hover:border-tertiary transition-colors">
+              <span class="w-2.5 h-2.5 rounded-full border-2 border-tertiary"></span>
+              <span>Harvard Stat 110 — lectures</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Col 3: INTERACTION HINT -->
+        <section class="md:col-span-3 flex flex-col gap-gutter-xs md:border-l md:border-outline-variant md:pl-gutter-lg">
+          <span class="font-label text-label-sm uppercase tracking-widest text-on-surface-variant" data-design-text-token="label-sm">CONTROLS</span>
+          <p class="font-label text-label-sm text-on-surface-variant text-pretty" data-design-text-token="label-sm">
+            HOVER A STEP TO TRACE · CLICK TO PIN INSPECTOR · ESC TO CLEAR
+          </p>
+        </section>
+
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const STAGES = [
+        { id: 'before', label: 'BEFORE YOU BEGIN', x: 105 },
+        { id: 'topics', label: 'STUDY TOPICS', x: 315 },
+        { id: 'readings', label: 'BOOK READINGS', x: 525 },
+        { id: 'exercises', label: 'EXERCISES', x: 735 },
+        { id: 'checkpoints', label: 'CHECKPOINTS', x: 945 },
+        { id: 'mastery', label: 'MASTERY TEST', x: 1155 }
+      ];
+
+      // Junction hubs between columns for clean bezier bundling
+      const HUBS = [
+        { x: 210, y: 310 },
+        { x: 420, y: 310 },
+        { x: 630, y: 310 },
+        { x: 840, y: 310 },
+        { x: 1050, y: 310 }
+      ];
+
+      const INITIAL_STEPS = [
+        // Stage 0: BEFORE YOU BEGIN
+        {
+          id: 's0', stage: 0, shape: 'dashed', x: 105, y: 310,
+          short: 'Use sums, integrals & logs; distinguish set vs. random variable',
+          full: 'Use sums, integrals and logarithms; distinguish a set, a random variable, and a probability distribution before starting.',
+          status: 'done'
+        },
+        // Stage 1: STUDY TOPICS (4)
+        {
+          id: 's1', stage: 1, shape: 'circle', x: 315, y: 120,
+          short: 'Conditional probability & Bayes rule',
+          full: 'Conditional probability, Bayes rule, independence, and updating beliefs from new evidence.',
+          status: 'next'
+        },
+        {
+          id: 's2', stage: 1, shape: 'circle', x: 315, y: 245,
+          short: 'Expectation, variance & covariance',
+          full: 'Linearity of expectation, variance identities, covariance matrices, and correlation.',
+          status: 'open'
+        },
+        {
+          id: 's3', stage: 1, shape: 'circle', x: 315, y: 375,
+          short: 'Common distributions & sampling',
+          full: 'Bernoulli, Binomial, Gaussian, Beta, and Monte Carlo empirical sampling.',
+          status: 'open'
+        },
+        {
+          id: 's4', stage: 1, shape: 'circle', x: 315, y: 500,
+          short: 'MLE, MAP, confidence & LLN',
+          full: 'Maximum likelihood estimation, MAP with conjugate priors, confidence intervals, and law of large numbers.',
+          status: 'open'
+        },
+        // Stage 2: BOOK READINGS (2)
+        {
+          id: 's5', stage: 2, shape: 'circle', x: 525, y: 245,
+          short: 'MML Ch. 6: probability & distributions',
+          full: 'MML chapter 6: probability and distributions; chapter 8 for probabilistic modeling.',
+          status: 'open'
+        },
+        {
+          id: 's6', stage: 2, shape: 'circle', x: 525, y: 375,
+          short: 'AIMA: Quantifying Uncertainty',
+          full: 'AIMA: Quantifying Uncertainty; focus on joint, conditional and marginal probability tables.',
+          status: 'open'
+        },
+        // Stage 3: EXERCISES (4)
+        {
+          id: 's7', stage: 3, shape: 'circle', x: 735, y: 120,
+          short: 'Simulate diagnostic test (prev 0.01)',
+          full: 'Simulate a diagnostic test with prevalence 0.01, sensitivity 0.95 and false positive rate 0.05.',
+          status: 'open'
+        },
+        {
+          id: 's8', stage: 3, shape: 'circle', x: 735, y: 245,
+          short: 'Estimate Bernoulli(0.3) mean',
+          full: 'Estimate the mean of a Bernoulli(0.3) variable repeatedly at n = 10, 100, 1000, 10000.',
+          status: 'open'
+        },
+        {
+          id: 's9', stage: 3, shape: 'circle', x: 735, y: 375,
+          short: 'Derive total expectation & variance',
+          full: 'Derive the laws of total expectation and total variance. Give a numerical verification.',
+          status: 'open'
+        },
+        {
+          id: 's10', stage: 3, shape: 'circle', x: 735, y: 500,
+          short: 'Derive Bernoulli MLE & Beta MAP',
+          full: 'Derive Bernoulli MLE and Beta-prior MAP, including boundary cases. Explain regularization.',
+          status: 'open'
+        },
+        // Stage 4: CHECKPOINTS (3)
+        {
+          id: 's11', stage: 4, shape: 'square', x: 945, y: 185,
+          short: 'Explain concepts & prereq check',
+          full: 'Explain the concepts aloud and complete the prerequisite check without reference.',
+          status: 'open'
+        },
+        {
+          id: 's12', stage: 4, shape: 'square', x: 945, y: 310,
+          short: 'Finish derivations & implementations',
+          full: 'Finish all written derivations and working Python simulation implementations.',
+          status: 'open'
+        },
+        {
+          id: 's13', stage: 4, shape: 'square', x: 945, y: 435,
+          short: 'Pass mastery check; revisit in 7d',
+          full: 'Pass the mastery check without notes; schedule spaced repetition revisit in 7 days.',
+          status: 'open'
+        },
+        // Stage 5: MASTERY TEST (1)
+        {
+          id: 's14', stage: 5, shape: 'diamond', x: 1155, y: 310,
+          short: 'Compute posterior from joint table',
+          full: 'Compute a posterior distribution and an expectation from a fresh joint probability table.',
+          status: 'open'
+        }
+      ];
+
+      let steps = JSON.parse(JSON.stringify(INITIAL_STEPS));
+      let selectedStepId = null;
+      let hoveredStepId = null;
+      let rippleStepId = null;
+      let pointerNorm = { x: 0, y: 0 };
+
+      const viewportEl = document.getElementById('dag-viewport');
+      const edgesSvg = document.getElementById('dag-edges');
+      const nodesLayer = document.getElementById('dag-nodes');
+      const detailAnchor = document.getElementById('inline-detail-anchor');
+
+      function populateStarfields() {
+        const layers = [
+          { id: 'layer-stars-far', count: 80, minR: 0.5, maxR: 1.0 },
+          { id: 'layer-stars-mid', count: 45, minR: 0.8, maxR: 1.4 }
+        ];
+        let seed = 9183;
+        function rand() {
+          seed = (seed * 16807) % 2147483647;
+          return (seed - 1) / 2147483646;
+        }
+        layers.forEach((layer) => {
+          const svg = document.getElementById(layer.id);
+          if (!svg) return;
+          svg.setAttribute('viewBox', '0 0 1440 900');
+          let html = '';
+          for (let i = 0; i < layer.count; i++) {
+            const cx = (rand() * 1440).toFixed(1);
+            const cy = (rand() * 900).toFixed(1);
+            const r = (layer.minR + rand() * (layer.maxR - layer.minR)).toFixed(2);
+            const op = (0.22 + rand() * 0.65).toFixed(2);
+            html += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="#F0F0F8" opacity="${op}" />`;
+          }
+          svg.innerHTML = html;
+        });
+      }
+
+      function getScale() {
+        const rect = viewportEl.getBoundingClientRect();
+        return { sx: rect.width / 1280, sy: rect.height / 620, rect };
+      }
+
+      function getLoss() {
+        const done = steps.filter((s) => s.status === 'done').length;
+        return Math.max(0, (steps.length - done) / steps.length);
+      }
+
+      function completeStep(stepId) {
+        const step = steps.find((s) => s.id === stepId);
+        if (!step || step.status === 'done') return;
+        step.status = 'done';
+        rippleStepId = step.id;
+        // Advance 'next' marker
+        steps.forEach((s) => { if (s.status === 'next') s.status = 'open'; });
+        const nextOpen = steps.find((s) => s.status !== 'done');
+        if (nextOpen) nextOpen.status = 'next';
+        renderAll();
+        setTimeout(() => { rippleStepId = null; }, 700);
+      }
+
+      function renderEdges() {
+        let svg = '';
+        const focusId = hoveredStepId || selectedStepId;
+        const focusStep = focusId ? steps.find((s) => s.id === focusId) : null;
+
+        // Draw smooth bezier curves from each step to its adjacent junction hubs
+        steps.forEach((step) => {
+          const isFocus = focusStep && (focusStep.id === step.id || Math.abs(focusStep.stage - step.stage) === 1);
+          const isDone = step.status === 'done';
+
+          // Outgoing to right hub
+          if (step.stage < 5) {
+            const hub = HUBS[step.stage];
+            const mx = (step.x + hub.x) / 2;
+            const stroke = isDone ? '#2EE59D' : (isFocus ? '#F5B749' : '#1F2737');
+            const sw = isDone || isFocus ? '1.8' : '1.3';
+            const op = isDone || isFocus ? '0.9' : '0.6';
+            const cls = (isFocus && !isDone) ? 'edge-active-flow' : '';
+            svg += `<path d="M ${step.x} ${step.y} C ${mx} ${step.y}, ${mx} ${hub.y}, ${hub.x} ${hub.y}" fill="none" stroke="${stroke}" stroke-width="${sw}" opacity="${op}" class="${cls}" />`;
+          }
+          // Incoming from left hub
+          if (step.stage > 0) {
+            const hub = HUBS[step.stage - 1];
+            const mx = (hub.x + step.x) / 2;
+            const stroke = isDone ? '#2EE59D' : (isFocus ? '#F5B749' : '#1F2737');
+            const sw = isDone || isFocus ? '1.8' : '1.3';
+            const op = isDone || isFocus ? '0.9' : '0.6';
+            const cls = (isFocus && !isDone) ? 'edge-active-flow' : '';
+            svg += `<path d="M ${hub.x} ${hub.y} C ${mx} ${hub.y}, ${mx} ${step.y}, ${step.x} ${step.y}" fill="none" stroke="${stroke}" stroke-width="${sw}" opacity="${op}" class="${cls}" />`;
+          }
+        });
+
+        // Junction hub dots
+        HUBS.forEach((h) => {
+          svg += `<circle cx="${h.x}" cy="${h.y}" r="3.2" fill="#84AAFF" opacity="0.65" />`;
+        });
+
+        edgesSvg.innerHTML = svg;
+      }
+
+      function renderNodes() {
+        const { sx, sy } = getScale();
+        let html = '';
+
+        // Stage column headers
+        STAGES.forEach((st) => {
+          html += `
+            <div class="pointer-events-none absolute top-5 -translate-x-1/2 font-label text-label-sm uppercase tracking-widest text-on-surface-variant" style="left: ${st.x * sx}px;" data-design-text-token="label-sm">
+              ${st.label}
+            </div>
+          `;
+        });
+
+        // Step nodes
+        steps.forEach((step) => {
+          const px = step.x * sx;
+          const py = step.y * sy;
+          const isDone = step.status === 'done';
+          const isNext = step.status === 'next';
+          const isSelected = selectedStepId === step.id;
+
+          let shapeClass = 'w-5 h-5 rounded-full';
+          if (step.shape === 'square') shapeClass = 'w-5 h-5 rounded-sm';
+          else if (step.shape === 'diamond') shapeClass = 'w-5 h-5 rounded-sm rotate-45';
+          else if (step.shape === 'dashed') shapeClass = 'w-5 h-5 rounded-full border-dashed';
+
+          let colorClass = 'bg-surface border-2 border-tertiary/80 glow-tertiary';
+          if (isDone) colorClass = 'bg-secondary border-2 border-secondary glow-resolved';
+          else if (isNext) colorClass = 'bg-surface border-2 border-tertiary glow-tertiary scale-110';
+
+          html += `
+            <div
+              class="step-node absolute -translate-x-1/2 -translate-y-1/2 cursor-pointer flex flex-col items-center"
+              style="left: ${px}px; top: ${py}px;"
+              data-step-id="${step.id}"
+              role="button"
+              tabindex="0"
+              aria-label="${step.short}"
+            >
+              ${rippleStepId === step.id ? `<div class="ripple-effect pointer-events-none absolute w-10 h-10 rounded-full border-2 border-secondary"></div>` : ''}
+              <div class="${shapeClass} ${colorClass} transition-transform duration-state-change hover:scale-125 ${isSelected ? 'ring-2 ring-primary ring-offset-2 ring-offset-surface' : ''}"></div>
+              <div class="pointer-events-none mt-2 w-44 text-center px-1.5 py-0.5 rounded-sm bg-surface/85 backdrop-blur-[2px]">
+                <span class="font-body text-body-sm ${isDone ? 'text-secondary' : 'text-on-surface-variant'} leading-tight block" data-design-text-token="body-sm">${step.short}</span>
+              </div>
+            </div>
+          `;
+        });
+
+        nodesLayer.innerHTML = html;
+
+        nodesLayer.querySelectorAll('.step-node').forEach((el) => {
+          const sid = el.getAttribute('data-step-id');
+          el.addEventListener('mouseenter', () => {
+            hoveredStepId = sid;
+            renderEdges();
+          });
+          el.addEventListener('mouseleave', () => {
+            hoveredStepId = null;
+            renderEdges();
+          });
+          el.addEventListener('click', (e) => {
+            e.stopPropagation();
+            selectedStepId = selectedStepId === sid ? null : sid;
+            renderAll();
+          });
+          el.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              selectedStepId = selectedStepId === sid ? null : sid;
+              renderAll();
+            }
+          });
+        });
+      }
+
+      function renderInlineDetail() {
+        if (!selectedStepId) {
+          detailAnchor.innerHTML = '';
+          return;
+        }
+        const step = steps.find((s) => s.id === selectedStepId);
+        if (!step) return;
+
+        const { sx, sy, rect } = getScale();
+        const nx = step.x * sx;
+        const ny = step.y * sy;
+        const cardW = 320;
+        const placeLeft = nx + cardW + 32 > rect.width;
+        const cardX = Math.max(16, Math.min(rect.width - cardW - 16, placeLeft ? nx - cardW - 24 : nx + 24));
+        const cardY = Math.max(16, Math.min(rect.height - 210, ny - 60));
+        const isDone = step.status === 'done';
+        const stageName = STAGES[step.stage].label;
+
+        detailAnchor.innerHTML = `
+          <article
+            id="inline-step-card"
+            data-component-id="card-action"
+            data-component-type="card"
+            data-component-variant="action"
+            class="pointer-events-auto inline-card-enter absolute rounded bg-surface-container/95 border border-outline-variant backdrop-blur-md p-gutter-md flex flex-col gap-gutter-sm shadow-2xl"
+            style="left: ${cardX}px; top: ${cardY}px; width: ${cardW}px;"
+          >
+            <header class="flex items-start justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-0.5">
+                <span class="font-label text-label-sm uppercase tracking-wider text-primary" data-design-text-token="label-sm">${stageName}</span>
+                <h2 class="font-title text-title-sm text-on-surface" data-design-text-token="title-sm">${step.short}</h2>
+              </div>
+              <button id="btn-close-detail" type="button" aria-label="Close step inspector" class="shrink-0 inline-flex items-center justify-center w-7 h-7 rounded-full border border-outline-variant bg-surface-container-high text-on-surface-variant hover:text-on-surface">
+                <span class="material-symbols-outlined text-title-sm" aria-hidden="true">close</span>
+              </button>
+            </header>
+
+            <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">
+              ${step.full}
+            </p>
+
+            <div class="flex items-center justify-between pt-gutter-sm border-t border-outline-variant">
+              <span class="font-label text-label-sm text-on-surface-variant tabular-nums">∇ −0.067 σ</span>
+              ${!isDone ? `
+                <button id="btn-complete-step" type="button" class="px-gutter-md py-gutter-xs rounded-full bg-tertiary text-on-tertiary font-label text-label-sm uppercase tracking-wider hover:opacity-90">
+                  MARK COMPLETE
+                </button>
+              ` : `
+                <span class="font-label text-label-sm text-secondary">✓ STEP RESOLVED</span>
+              `}
+            </div>
+          </article>
+        `;
+
+        document.getElementById('btn-close-detail')?.addEventListener('click', (e) => {
+          e.stopPropagation();
+          selectedStepId = null;
+          renderAll();
+        });
+        document.getElementById('btn-complete-step')?.addEventListener('click', (e) => {
+          e.stopPropagation();
+          completeStep(step.id);
+        });
+      }
+
+      function renderHud() {
+        const done = steps.filter((s) => s.status === 'done').length;
+        const pct = Math.round((done / steps.length) * 100);
+        const loss = getLoss();
+        const nextStep = steps.find((s) => s.status === 'next') || steps.find((s) => s.status !== 'done');
+
+        document.getElementById('header-loss-pill').textContent = `LOSS σ ${loss.toFixed(3)} · ${done}/${steps.length} STEPS`;
+        document.getElementById('hud-loss').textContent = loss.toFixed(3);
+        document.getElementById('hud-percent').textContent = `${pct}%`;
+        document.getElementById('hud-progress-detail').textContent = nextStep
+          ? `${done}/${steps.length} steps · Next: ${nextStep.short}`
+          : `All ${steps.length} steps converged — Module 4 mastered`;
+
+        const curveSvg = document.getElementById('hud-loss-curve');
+        if (curveSvg) {
+          const w = 180;
+          const h = 20;
+          const padY = 3;
+          const curX = (done / steps.length) * w;
+          const lossY = (t) => padY + (1 - Math.pow(1 - t, 1.35)) * (h - padY * 2);
+          let donePts = [];
+          let targetPts = [];
+          for (let i = 0; i <= done; i++) {
+            const t = i / steps.length;
+            donePts.push(`${(t * w).toFixed(1)},${lossY(t).toFixed(1)}`);
+          }
+          for (let i = done; i <= steps.length; i++) {
+            const t = i / steps.length;
+            targetPts.push(`${(t * w).toFixed(1)},${lossY(t).toFixed(1)}`);
+          }
+          const curY = lossY(done / steps.length);
+          curveSvg.innerHTML = `
+            <line x1="0" y1="${h - padY}" x2="${w}" y2="${h - padY}" stroke="#1F2737" stroke-width="1" stroke-dasharray="2 3" />
+            ${targetPts.length > 1 ? `<polyline points="${targetPts.join(' ')}" fill="none" stroke="#5A5E6C" stroke-width="1.2" stroke-dasharray="3 3" opacity="0.7" />` : ''}
+            ${donePts.length > 1 ? `<polyline points="${donePts.join(' ')}" fill="none" stroke="#2EE59D" stroke-width="1.8" stroke-linecap="round" />` : ''}
+            <circle cx="${curX.toFixed(1)}" cy="${curY.toFixed(1)}" r="2.8" fill="#F5B749" stroke="#080A0F" stroke-width="1" />
+          `;
+        }
+      }
+
+      function applyParallax() {
+        const px = pointerNorm.x * 14;
+        const py = pointerNorm.y * 10;
+        document.getElementById('layer-nebula').style.transform = `translate3d(${(px * 0.4).toFixed(1)}px, ${(py * 0.4).toFixed(1)}px, 0)`;
+        document.getElementById('layer-stars-far').style.transform = `translate3d(${(px * 0.5).toFixed(1)}px, ${(py * 0.5).toFixed(1)}px, 0)`;
+        document.getElementById('layer-stars-mid').style.transform = `translate3d(${(px * 1.0).toFixed(1)}px, ${(py * 1.0).toFixed(1)}px, 0)`;
+        requestAnimationFrame(applyParallax);
+      }
+
+      window.addEventListener('pointermove', (e) => {
+        const rect = viewportEl.getBoundingClientRect();
+        pointerNorm.x = ((e.clientX - rect.left) / Math.max(1, rect.width) - 0.5) * 2;
+        pointerNorm.y = ((e.clientY - rect.top) / Math.max(1, rect.height) - 0.5) * 2;
+      });
+
+      viewportEl.addEventListener('click', () => {
+        if (selectedStepId) {
+          selectedStepId = null;
+          renderAll();
+        }
+      });
+
+      document.getElementById('btn-complete-next').addEventListener('click', () => {
+        const nextStep = steps.find((s) => s.status === 'next') || steps.find((s) => s.status !== 'done');
+        if (nextStep) completeStep(nextStep.id);
+      });
+
+      document.getElementById('btn-reset').addEventListener('click', () => {
+        steps = JSON.parse(JSON.stringify(INITIAL_STEPS));
+        selectedStepId = null;
+        renderAll();
+      });
+
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && selectedStepId) {
+          selectedStepId = null;
+          renderAll();
+        }
+      });
+      window.addEventListener('resize', renderAll);
+
+      function renderAll() {
+        renderEdges();
+        renderNodes();
+        renderInlineDetail();
+        renderHud();
+      }
+
+      populateStarfields();
+      renderAll();
+      requestAnimationFrame(applyParallax);
+    })();
+  </script>
+
+
+</body></html>

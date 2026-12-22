@@ -1,0 +1,813 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fieldnotes · Latent Space — 100 Mathematics for Machine Learning</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="e5726ddce990b456===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#84AAFF',
+        'on-primary': '#001944',
+        'primary-container': '#004299',
+        'on-primary-container': '#D9E2FF',
+        'secondary': '#2EE59D',
+        'on-secondary': '#002112',
+        'secondary-container': '#005234',
+        'on-secondary-container': '#BFFFD9',
+        'tertiary': '#F5B749',
+        'on-tertiary': '#281900',
+        'tertiary-container': '#604100',
+        'on-tertiary-container': '#FFDEAD',
+        'surface': '#080A0F',
+        'surface-container-low': '#0B0E16',
+        'surface-container': '#0E121B',
+        'surface-container-high': '#141926',
+        'surface-container-highest': '#1C2333',
+        'on-surface': '#F0F0F8',
+        'on-surface-variant': '#A7ABBA',
+        'outline': '#5A5E6C',
+        'outline-variant': '#1F2737',
+        'error': '#FF897D',
+        'on-error': '#410002',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Hubot Sans"', 'sans-serif'],
+        'headline': ['"Hubot Sans"', 'sans-serif'],
+        'title': ['"Hubot Sans"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Source Code Pro"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '17px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['12px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '15px', letterSpacing: '0.6px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.8px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '140ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+        'orbit-drift': '18000ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+        'orbit-drift': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+        'orbit-drift': 'linear',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Hubot+Sans:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+
+    @keyframes orbitSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes orbitCounterSpin {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+    @keyframes pulseRing {
+      0%, 100% { transform: scale(1); opacity: 0.45; }
+      50% { transform: scale(1.12); opacity: 0.85; }
+    }
+    @keyframes energyFlow {
+      from { stroke-dashoffset: 28; }
+      to { stroke-dashoffset: 0; }
+    }
+    @keyframes gateRipple {
+      0% { transform: scale(0.8); opacity: 0.9; }
+      100% { transform: scale(2.1); opacity: 0; }
+    }
+    @keyframes cardUnfold {
+      0% { opacity: 0; transform: translateY(8px) scale(0.96); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes lossDropFloat {
+      0%   { opacity: 0; transform: translate(-50%, 4px); }
+      20%  { opacity: 1; transform: translate(-50%, -4px); }
+      100% { opacity: 0; transform: translate(-50%, -22px); }
+    }
+
+    .orbit-ring {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: orbitSpin 28s linear infinite;
+    }
+    .orbit-ring-slow {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: orbitCounterSpin 38s linear infinite;
+    }
+    .halo-pulse {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: pulseRing 3.4s ease-in-out infinite;
+    }
+    .edge-active-flow {
+      stroke-dasharray: 6 8;
+      animation: energyFlow 1.6s linear infinite;
+    }
+    .ripple-effect {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: gateRipple 650ms cubic-bezier(0.2, 0, 0, 1) forwards;
+    }
+    .inline-card-enter {
+      animation: cardUnfold 220ms cubic-bezier(0.2, 0, 0, 1) forwards;
+    }
+    .loss-drop-float {
+      animation: lossDropFloat 1200ms cubic-bezier(0.2, 0, 0, 1) forwards;
+    }
+    .parallax-plane {
+      will-change: transform;
+      transition: transform 180ms cubic-bezier(0.2, 0, 0, 1);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .orbit-ring, .orbit-ring-slow, .halo-pulse, .edge-active-flow, .ripple-effect, .loss-drop-float {
+        animation: none !important;
+      }
+      .parallax-plane {
+        transition: none !important;
+      }
+    }
+
+    .glow-active {
+      filter: drop-shadow(0 0 24px rgba(132, 170, 255, 0.52));
+    }
+    .glow-resolved {
+      filter: drop-shadow(0 0 22px rgba(46, 229, 157, 0.45));
+    }
+    .glow-tertiary {
+      filter: drop-shadow(0 0 14px rgba(245, 183, 73, 0.5));
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container overflow-x-hidden">
+
+  <div id="app-shell" class="relative min-h-screen flex flex-col justify-between bg-surface overflow-hidden select-none">
+
+    <!-- Multi-Layer Parallax Starfield -->
+    <div id="parallax-backdrop" aria-hidden="true" class="pointer-events-none fixed inset-0 overflow-hidden z-0">
+      <div id="layer-nebula" class="parallax-plane absolute -inset-12 opacity-60" style="background: radial-gradient(circle at 50% 48%, rgba(132, 170, 255, 0.12), transparent 44%), radial-gradient(circle at 78% 28%, rgba(46, 229, 157, 0.06), transparent 36%);"></div>
+      <svg id="layer-stars-far" class="parallax-plane absolute -inset-8 w-[calc(100%+4rem)] h-[calc(100%+4rem)] opacity-45" preserveAspectRatio="none"></svg>
+      <svg id="layer-stars-mid" class="parallax-plane absolute -inset-12 w-[calc(100%+6rem)] h-[calc(100%+6rem)] opacity-65" preserveAspectRatio="none"></svg>
+      <svg id="layer-stars-near" class="parallax-plane absolute -inset-16 w-[calc(100%+8rem)] h-[calc(100%+8rem)] opacity-85" preserveAspectRatio="none"></svg>
+    </div>
+
+    <!-- Contextual Course Hub Header -->
+    <header class="relative z-20 flex flex-wrap items-center justify-between gap-gutter-md px-page-margin py-gutter-md border-b border-outline-variant bg-surface-container-low/85 backdrop-blur-md">
+      <div class="flex flex-wrap items-center gap-gutter-md">
+        <a href="../latent-space-graph/LatentSpaceGraph.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full border border-outline-variant bg-surface-container text-on-surface-variant font-label text-label-md uppercase tracking-wider transition-colors duration-state-change hover:border-outline hover:text-on-surface">
+          <span class="material-symbols-outlined text-title-sm" aria-hidden="true">arrow_back</span>
+          <span data-design-text-token="label-md">BACK TO MAP</span>
+        </a>
+
+        <div class="flex flex-col">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="font-label text-label-md text-primary tabular-nums" data-design-text-token="label-md">CS 100</span>
+            <h1 class="font-headline text-headline-md text-on-surface text-balance" data-design-text-token="headline-md">
+              Mathematics for Machine Learning
+            </h1>
+            <span id="course-status-pill" data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="inline-flex items-center px-gutter-sm py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm uppercase tracking-wider tabular-nums">
+              <span data-design-text-token="label-sm">OPEN · σ 1.000</span>
+            </span>
+          </div>
+          <p id="header-meta-sub" class="font-label text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">
+            0/4 modules done · 0/60 h · maps to MML Parts I–II · click any module gate to inspect or dive in
+          </p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm">
+        <button id="btn-pass-next" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-full border border-tertiary bg-surface-container-high text-tertiary font-label text-label-lg uppercase tracking-wider transition-colors duration-state-change hover:bg-tertiary hover:text-on-tertiary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tertiary">
+          <span data-design-text-token="label-lg">PASS NEXT MODULE ▸</span>
+        </button>
+
+        <button id="btn-reset" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-full border border-outline-variant bg-surface-container text-on-surface-variant font-label text-label-lg uppercase tracking-wider transition-colors duration-state-change hover:border-outline hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span data-design-text-token="label-lg">RESET</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Radial Course Hub Viewport -->
+    <main id="hub-viewport" class="relative z-10 flex-1 min-h-[540px] w-full overflow-hidden">
+      <!-- Radial Spokes + Background Downstream Ghosts SVG -->
+      <svg id="hub-edges" class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 1280 680" preserveAspectRatio="xMidYMid meet"></svg>
+
+      <!-- Ghosted Downstream Context Nodes (101, 102) -->
+      <div id="hub-ghosts" class="pointer-events-none absolute inset-0"></div>
+
+      <!-- Central 100 Core & 4 Orbital Module Gates -->
+      <div id="hub-nodes" class="absolute inset-0"></div>
+
+      <!-- Inline Module Detail Card Anchor -->
+      <div id="inline-detail-anchor" class="pointer-events-none absolute inset-0 z-30"></div>
+
+      <!-- Top-Left Hint Pill -->
+      <div class="pointer-events-none absolute top-4 left-6 z-20 hidden sm:flex items-center gap-gutter-md px-gutter-md py-gutter-xs rounded-full bg-surface-container/80 border border-outline-variant backdrop-blur-sm">
+        <span class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">
+          <span class="w-2 h-2 rounded-full bg-secondary"></span> Converged
+        </span>
+        <span class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">
+          <span class="w-2 h-2 rounded-full border border-tertiary"></span> Next Module
+        </span>
+        <span class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">
+          <span class="w-2 h-2 rounded-full border border-primary"></span> Open Gate
+        </span>
+      </div>
+    </main>
+
+    <!-- Bottom Telemetry HUD Footer -->
+    <footer class="relative z-20 border-t border-outline-variant bg-surface-container/95 backdrop-blur-md px-page-margin py-gutter-md">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-lg items-start">
+
+        <!-- Col 1: COURSE LOSS σ -->
+        <section class="md:col-span-3 flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span class="font-label text-label-sm uppercase tracking-widest text-on-surface-variant" data-design-text-token="label-sm">COURSE LOSS σ</span>
+            <div class="flex items-center gap-gutter-sm tabular-nums">
+              <span id="hud-loss" class="font-label text-label-lg text-primary" data-design-text-token="label-lg">1.000</span>
+              <span id="hud-percent" class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">0%</span>
+            </div>
+          </div>
+          <svg id="hud-loss-curve" class="w-full h-5 overflow-visible" viewBox="0 0 180 20" preserveAspectRatio="none" aria-label="Course loss descent curve"></svg>
+          <p id="hud-progress-detail" class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">
+            0 of 60 h · 0/4 modules converged
+          </p>
+        </section>
+
+        <!-- Col 2: MASTER SKILL -->
+        <section class="md:col-span-5 flex flex-col gap-gutter-xs md:border-l md:border-outline-variant md:pl-gutter-lg">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="font-label text-label-sm uppercase tracking-widest text-on-surface-variant" data-design-text-token="label-sm">MASTER SKILL</span>
+            <span id="hud-skill-badge" class="px-2 py-0.5 rounded-full bg-surface-container-highest text-on-surface-variant font-label text-label-sm uppercase tracking-wider" data-design-text-token="label-sm">
+              ★ FLUENCY — NOT YET
+            </span>
+          </div>
+          <p class="font-body text-body-md text-on-surface text-pretty" data-design-text-token="body-md">
+            Fluency. Matrix calculus and probability no longer stall you in a paper.
+          </p>
+        </section>
+
+        <!-- Col 3: DOWNSTREAM UNLOCKS -->
+        <section class="md:col-span-4 flex flex-col gap-gutter-xs md:border-l md:border-outline-variant md:pl-gutter-lg">
+          <span class="font-label text-label-sm uppercase tracking-widest text-on-surface-variant" data-design-text-token="label-sm">DOWNSTREAM UNLOCKS</span>
+          <div class="flex flex-wrap items-center gap-gutter-xs">
+            <span class="inline-flex items-center gap-1 px-gutter-sm py-0.5 rounded-full bg-surface-container-highest border border-outline-variant font-label text-label-sm text-on-surface-variant">
+              → 102 Machine Learning
+            </span>
+            <span class="inline-flex items-center gap-1 px-gutter-sm py-0.5 rounded-full bg-surface-container-highest border border-outline-variant font-label text-label-sm text-on-surface-variant">
+              → 201 Deep Learning
+            </span>
+          </div>
+          <p id="hud-unlock-sub" class="font-body text-body-sm text-on-surface-variant text-balance" data-design-text-token="body-sm">
+            Converge all 4 gates to drop σ → 0.000 and unlock downstream tracks.
+          </p>
+        </section>
+
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const INITIAL_MODULES = [
+        {
+          id: 'mod-1',
+          num: 1,
+          title: 'Linear algebra foundations',
+          hours: 14,
+          steps: 15,
+          pos: { x: 640, y: 118 },
+          labelAlign: 'right',
+          summary: 'Vector spaces, linear transformations, bases, inner products, and orthogonal projections.',
+          dagUrl: '../module-dag/ModuleDag.html',
+          status: 'open'
+        },
+        {
+          id: 'mod-2',
+          num: 2,
+          title: 'Eigenvectors, SVD & representations',
+          hours: 10,
+          steps: 12,
+          pos: { x: 970, y: 340 },
+          labelAlign: 'right',
+          summary: 'Spectral decomposition, singular value decomposition, low-rank approximation, and PCA.',
+          dagUrl: '../module-dag/ModuleDag.html',
+          status: 'open'
+        },
+        {
+          id: 'mod-3',
+          num: 3,
+          title: 'Calculus & optimization',
+          hours: 18,
+          steps: 16,
+          pos: { x: 640, y: 562 },
+          labelAlign: 'right',
+          summary: 'Jacobians, Hessians, chain rule on computation graphs, and convex gradient descent.',
+          dagUrl: '../module-dag/ModuleDag.html',
+          status: 'open'
+        },
+        {
+          id: 'mod-4',
+          num: 4,
+          title: 'Probability & statistical reasoning',
+          hours: 18,
+          steps: 17,
+          pos: { x: 310, y: 340 },
+          labelAlign: 'left',
+          summary: 'Conditional probability, Bayes rule, expectations, common distributions, MLE & MAP estimation.',
+          dagUrl: '../module-dag/ModuleDag.html',
+          status: 'next'
+        }
+      ];
+
+      let modules = JSON.parse(JSON.stringify(INITIAL_MODULES));
+      let selectedModuleId = null;
+      let hoveredModuleId = null;
+      let rippleCenter = false;
+      let lastLossDrop = null;
+      let pointerNorm = { x: 0, y: 0 };
+
+      const viewportEl = document.getElementById('hub-viewport');
+      const edgesSvg = document.getElementById('hub-edges');
+      const ghostsLayer = document.getElementById('hub-ghosts');
+      const nodesLayer = document.getElementById('hub-nodes');
+      const detailAnchor = document.getElementById('inline-detail-anchor');
+
+      function populateStarfields() {
+        const layers = [
+          { id: 'layer-stars-far', count: 90, minR: 0.5, maxR: 1.1 },
+          { id: 'layer-stars-mid', count: 50, minR: 0.8, maxR: 1.5 },
+          { id: 'layer-stars-near', count: 22, minR: 1.1, maxR: 2.0 }
+        ];
+        let seed = 7319;
+        function rand() {
+          seed = (seed * 16807) % 2147483647;
+          return (seed - 1) / 2147483646;
+        }
+        layers.forEach((layer) => {
+          const svg = document.getElementById(layer.id);
+          if (!svg) return;
+          svg.setAttribute('viewBox', '0 0 1440 900');
+          let html = '';
+          for (let i = 0; i < layer.count; i++) {
+            const cx = (rand() * 1440).toFixed(1);
+            const cy = (rand() * 900).toFixed(1);
+            const r = (layer.minR + rand() * (layer.maxR - layer.minR)).toFixed(2);
+            const op = (0.22 + rand() * 0.72).toFixed(2);
+            const tint = rand() > 0.82 ? '#84AAFF' : (rand() > 0.9 ? '#2EE59D' : '#F0F0F8');
+            html += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${tint}" opacity="${op}" />`;
+          }
+          svg.innerHTML = html;
+        });
+      }
+
+      function getScale() {
+        const rect = viewportEl.getBoundingClientRect();
+        return { sx: rect.width / 1280, sy: rect.height / 680, rect };
+      }
+
+      function getCourseLoss() {
+        const done = modules.filter((m) => m.status === 'done').length;
+        return (modules.length - done) / modules.length;
+      }
+
+      function recomputeNext() {
+        let foundNext = false;
+        modules.forEach((m) => {
+          if (m.status === 'done') return;
+          if (!foundNext && m.id === 'mod-4') {
+            m.status = 'next';
+            foundNext = true;
+          } else if (m.status === 'next') {
+            m.status = 'open';
+          }
+        });
+        if (!foundNext) {
+          const firstOpen = modules.find((m) => m.status !== 'done');
+          if (firstOpen) firstOpen.status = 'next';
+        }
+      }
+
+      function passModule(modId) {
+        const mod = modules.find((m) => m.id === modId);
+        if (!mod || mod.status === 'done') return;
+        mod.status = 'done';
+        rippleCenter = true;
+        lastLossDrop = '0.250';
+        recomputeNext();
+        renderAll();
+        setTimeout(() => {
+          rippleCenter = false;
+          lastLossDrop = null;
+        }, 1200);
+      }
+
+      function renderEdges() {
+        const cx = 640;
+        const cy = 340;
+        let svg = '';
+
+        // Ghosted background arcs to downstream 101 and 102
+        svg += `
+          <path d="M ${cx} ${cy} Q 770 250 895 148" fill="none" stroke="#1F2737" stroke-width="1.2" opacity="0.65" />
+          <path d="M ${cx} ${cy} Q 770 430 895 510" fill="none" stroke="#1F2737" stroke-width="1.2" opacity="0.65" />
+          <circle cx="895" cy="148" r="34" fill="none" stroke="#1F2737" stroke-width="1" opacity="0.45" />
+          <circle cx="895" cy="510" r="34" fill="none" stroke="#1F2737" stroke-width="1" opacity="0.45" />
+        `;
+
+        // Radial spokes from central 100 core to each of the 4 modules
+        modules.forEach((mod) => {
+          const isFocus = hoveredModuleId === mod.id || selectedModuleId === mod.id;
+          let stroke = '#5A5E6C';
+          let strokeWidth = isFocus ? '2.2' : '1.4';
+          let extra = '';
+          let opacity = isFocus ? '0.95' : '0.6';
+
+          if (mod.status === 'done') {
+            stroke = '#2EE59D';
+            strokeWidth = isFocus ? '2.6' : '2.0';
+            opacity = '0.9';
+          } else if (mod.status === 'next' || isFocus) {
+            stroke = isFocus ? '#F5B749' : '#84AAFF';
+            extra = 'edge-active-flow';
+            opacity = '0.95';
+          }
+
+          svg += `
+            <line x1="${cx}" y1="${cy}" x2="${mod.pos.x}" y2="${mod.pos.y}"
+                  stroke="${stroke}" stroke-width="${strokeWidth}" opacity="${opacity}" class="${extra}" />
+          `;
+        });
+
+        edgesSvg.innerHTML = svg;
+      }
+
+      function renderGhosts() {
+        const { sx, sy } = getScale();
+        const ghosts = [
+          { code: '101', x: 895, y: 148 },
+          { code: '102', x: 895, y: 510 }
+        ];
+        ghostsLayer.innerHTML = ghosts.map((g) => `
+          <div class="absolute -translate-x-1/2 -translate-y-1/2 flex items-center justify-center w-12 h-12 rounded-full border border-outline-variant/60 bg-surface-container/70 font-label text-label-md text-on-surface-variant tabular-nums opacity-70"
+               style="left: ${g.x * sx}px; top: ${g.y * sy}px;">
+            ${g.code}
+          </div>
+        `).join('');
+      }
+
+      function renderNodes() {
+        const { sx, sy } = getScale();
+        const loss = getCourseLoss();
+        const isResolved = loss === 0;
+        const cx = 640 * sx;
+        const cy = 340 * sy;
+
+        // Orbital 4 satellites around central 100 core
+        const satOffsets = [
+          { dx: 0, dy: -56 },
+          { dx: 56, dy: 0 },
+          { dx: 0, dy: 56 },
+          { dx: -56, dy: 0 }
+        ];
+        const satsHtml = modules.map((mod, idx) => {
+          const o = satOffsets[idx];
+          let cls = 'w-3 h-3 rounded-full bg-surface border-2 border-primary';
+          if (mod.status === 'done') cls = 'w-3 h-3 rounded-full bg-secondary shadow-sm';
+          else if (mod.status === 'next') cls = 'w-3.5 h-3.5 rounded-full bg-surface border-2 border-tertiary glow-tertiary';
+          return `<span class="absolute ${cls}" style="left: calc(50% + ${o.dx}px); top: calc(50% + ${o.dy}px); transform: translate(-50%, -50%);"></span>`;
+        }).join('');
+
+        let html = `
+          <!-- Central 100 Core -->
+          <div class="absolute -translate-x-1/2 -translate-y-1/2 flex items-center justify-center" style="left: ${cx}px; top: ${cy}px;">
+            <div class="halo-pulse pointer-events-none absolute w-36 h-36 rounded-full ${isResolved ? 'bg-secondary/15' : 'bg-primary/15'}"></div>
+            ${rippleCenter ? `<div class="ripple-effect pointer-events-none absolute w-20 h-20 rounded-full border-2 border-tertiary"></div>` : ''}
+            ${lastLossDrop ? `
+              <div class="loss-drop-float pointer-events-none absolute left-1/2 -top-12 z-30 px-gutter-xs py-0.5 rounded-full bg-secondary-container/90 border border-secondary/50 font-label text-label-sm text-secondary whitespace-nowrap tabular-nums">
+                ∇ −${lastLossDrop} σ
+              </div>
+            ` : ''}
+            <div class="orbit-ring pointer-events-none relative flex items-center justify-center w-28 h-28 rounded-full border border-outline-variant/60">
+              ${satsHtml}
+            </div>
+            <div class="absolute flex items-center justify-center w-16 h-16 rounded-full font-headline text-headline-md tabular-nums ${isResolved ? 'bg-secondary text-on-secondary glow-resolved' : 'bg-primary text-on-primary glow-active'}">
+              100
+            </div>
+          </div>
+        `;
+
+        // 4 Outer Module Gate Nodes
+        modules.forEach((mod) => {
+          const px = mod.pos.x * sx;
+          const py = mod.pos.y * sy;
+          const isDone = mod.status === 'done';
+          const isNext = mod.status === 'next';
+          const isSelected = selectedModuleId === mod.id;
+
+          let nodeRing = 'bg-surface border-2 border-primary text-primary hover:scale-110';
+          if (isDone) nodeRing = 'bg-secondary border-2 border-secondary text-on-secondary glow-resolved';
+          else if (isNext) nodeRing = 'bg-surface border-2 border-tertiary text-tertiary glow-tertiary hover:scale-110';
+
+          const labelPosClass = mod.labelAlign === 'left'
+            ? 'right-7 top-1/2 -translate-y-1/2 text-right items-end'
+            : 'left-7 top-1/2 -translate-y-1/2 text-left items-start';
+
+          html += `
+            <div
+              class="module-node absolute -translate-x-1/2 -translate-y-1/2 cursor-pointer"
+              style="left: ${px}px; top: ${py}px;"
+              data-mod-id="${mod.id}"
+              role="button"
+              tabindex="0"
+              aria-label="Module ${mod.num}: ${mod.title}"
+            >
+              <div class="relative flex items-center justify-center">
+                <div class="flex items-center justify-center w-5 h-5 rounded-full transition-transform duration-state-change ${nodeRing} ${isSelected ? 'ring-2 ring-tertiary ring-offset-2 ring-offset-surface' : ''}">
+                  ${isDone ? `<span class="material-symbols-outlined text-label-sm" aria-hidden="true">check</span>` : ''}
+                </div>
+                <div class="pointer-events-none absolute ${labelPosClass} flex flex-col whitespace-nowrap px-gutter-sm py-0.5 rounded-sm bg-surface/85 backdrop-blur-[2px]">
+                  <span class="font-title text-title-sm ${isDone ? 'text-secondary' : 'text-on-surface'}" data-design-text-token="title-sm">${mod.title}</span>
+                  <span class="font-label text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">
+                    ${mod.hours} h · σ ${isDone ? '0.000 · converged' : '1.000'}${isNext ? ' · ▸ NEXT' : ''}
+                  </span>
+                </div>
+              </div>
+            </div>
+          `;
+        });
+
+        nodesLayer.innerHTML = html;
+
+        nodesLayer.querySelectorAll('.module-node').forEach((el) => {
+          const mid = el.getAttribute('data-mod-id');
+          el.addEventListener('mouseenter', () => {
+            hoveredModuleId = mid;
+            renderEdges();
+          });
+          el.addEventListener('mouseleave', () => {
+            hoveredModuleId = null;
+            renderEdges();
+          });
+          el.addEventListener('click', (e) => {
+            e.stopPropagation();
+            selectedModuleId = selectedModuleId === mid ? null : mid;
+            renderAll();
+          });
+          el.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              selectedModuleId = selectedModuleId === mid ? null : mid;
+              renderAll();
+            }
+          });
+        });
+      }
+
+      function renderInlineDetail() {
+        if (!selectedModuleId) {
+          detailAnchor.innerHTML = '';
+          return;
+        }
+        const mod = modules.find((m) => m.id === selectedModuleId);
+        if (!mod) return;
+
+        const { sx, sy, rect } = getScale();
+        const nx = mod.pos.x * sx;
+        const ny = mod.pos.y * sy;
+        const cardW = 340;
+        const placeLeft = nx + cardW + 40 > rect.width;
+        const cardX = Math.max(16, Math.min(rect.width - cardW - 16, placeLeft ? nx - cardW - 28 : nx + 28));
+        const cardY = Math.max(16, Math.min(rect.height - 250, ny - 80));
+        const isDone = mod.status === 'done';
+
+        detailAnchor.innerHTML = `
+          <article
+            id="inline-module-card"
+            data-component-id="card-action"
+            data-component-type="card"
+            data-component-variant="action"
+            class="pointer-events-auto inline-card-enter absolute rounded bg-surface-container/95 border border-outline-variant backdrop-blur-md p-gutter-md flex flex-col gap-gutter-sm shadow-2xl"
+            style="left: ${cardX}px; top: ${cardY}px; width: ${cardW}px;"
+          >
+            <header class="flex items-start justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="font-label text-label-md text-primary tabular-nums" data-design-text-token="label-md">MODULE ${mod.num}</span>
+                  <span class="px-2 py-0.5 rounded-full ${isDone ? 'bg-secondary-container text-on-secondary-container' : 'bg-surface-container-highest text-on-surface-variant'} font-label text-label-sm tabular-nums">
+                    ${isDone ? 'σ 0.000 · CONVERGED' : `σ 1.000 · ${mod.steps} STEPS`}
+                  </span>
+                </div>
+                <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">${mod.title}</h2>
+              </div>
+              <button id="btn-close-detail" type="button" aria-label="Close module detail" class="shrink-0 inline-flex items-center justify-center w-7 h-7 rounded-full border border-outline-variant bg-surface-container-high text-on-surface-variant hover:text-on-surface">
+                <span class="material-symbols-outlined text-title-sm" aria-hidden="true">close</span>
+              </button>
+            </header>
+
+            <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">
+              ${mod.summary}
+            </p>
+
+            <div class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-outline-variant">
+              <a
+                href="${mod.dagUrl}"
+                class="inline-flex items-center gap-1 px-gutter-md py-gutter-xs rounded-full border border-primary bg-primary-container/40 text-on-primary-container font-label text-label-sm uppercase tracking-wider hover:bg-primary hover:text-on-primary transition-colors"
+              >
+                <span>OPEN MODULE DAG →</span>
+              </a>
+              ${!isDone ? `
+                <button
+                  id="btn-pass-selected"
+                  type="button"
+                  class="inline-flex items-center gap-1 px-gutter-md py-gutter-xs rounded-full bg-tertiary text-on-tertiary font-label text-label-sm uppercase tracking-wider hover:opacity-90 transition-opacity"
+                >
+                  PASS (∇ −0.25 σ)
+                </button>
+              ` : `
+                <span class="font-label text-label-sm text-secondary">★ GATE RESOLVED</span>
+              `}
+            </div>
+          </article>
+        `;
+
+        document.getElementById('btn-close-detail')?.addEventListener('click', (e) => {
+          e.stopPropagation();
+          selectedModuleId = null;
+          renderAll();
+        });
+        document.getElementById('btn-pass-selected')?.addEventListener('click', (e) => {
+          e.stopPropagation();
+          passModule(mod.id);
+        });
+      }
+
+      function renderHud() {
+        const doneCount = modules.filter((m) => m.status === 'done').length;
+        const doneHours = modules.filter((m) => m.status === 'done').reduce((a, m) => a + m.hours, 0);
+        const totalHours = modules.reduce((a, m) => a + m.hours, 0);
+        const pct = Math.round((doneHours / totalHours) * 100);
+        const loss = getCourseLoss();
+
+        document.getElementById('hud-loss').textContent = loss.toFixed(3);
+        document.getElementById('hud-percent').textContent = `${pct}%`;
+        document.getElementById('hud-progress-detail').textContent = `${doneHours} of ${totalHours} h · ${doneCount}/${modules.length} modules converged`;
+        document.getElementById('header-meta-sub').textContent = `${doneCount}/${modules.length} modules done · ${doneHours}/${totalHours} h · maps to MML Parts I–II · click any module gate to inspect or dive in`;
+
+        const pill = document.getElementById('course-status-pill');
+        if (loss === 0) {
+          pill.className = 'inline-flex items-center px-gutter-sm py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm uppercase tracking-wider tabular-nums';
+          pill.innerHTML = `<span data-design-text-token="label-sm">CONVERGED · σ 0.000</span>`;
+          document.getElementById('hud-skill-badge').className = 'px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm uppercase tracking-wider';
+          document.getElementById('hud-skill-badge').textContent = '★ FLUENCY — UNLOCKED';
+          document.getElementById('hud-unlock-sub').textContent = 'All 4 gates converged — CS 102 & CS 201 pathways active.';
+        } else {
+          pill.className = 'inline-flex items-center px-gutter-sm py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm uppercase tracking-wider tabular-nums';
+          pill.innerHTML = `<span data-design-text-token="label-sm">OPEN · σ ${loss.toFixed(3)}</span>`;
+          document.getElementById('hud-skill-badge').className = 'px-2 py-0.5 rounded-full bg-surface-container-highest text-on-surface-variant font-label text-label-sm uppercase tracking-wider';
+          document.getElementById('hud-skill-badge').textContent = '★ FLUENCY — NOT YET';
+          document.getElementById('hud-unlock-sub').textContent = 'Converge all 4 gates to drop σ → 0.000 and unlock downstream tracks.';
+        }
+
+        const curveSvg = document.getElementById('hud-loss-curve');
+        if (curveSvg) {
+          const w = 180;
+          const h = 20;
+          const padY = 3;
+          const curX = (doneCount / modules.length) * w;
+          const lossY = (t) => padY + (1 - Math.pow(1 - t, 1.35)) * (h - padY * 2);
+          let donePts = [];
+          let targetPts = [];
+          for (let i = 0; i <= doneCount; i++) {
+            const t = i / modules.length;
+            donePts.push(`${(t * w).toFixed(1)},${lossY(t).toFixed(1)}`);
+          }
+          for (let i = doneCount; i <= modules.length; i++) {
+            const t = i / modules.length;
+            targetPts.push(`${(t * w).toFixed(1)},${lossY(t).toFixed(1)}`);
+          }
+          const curY = lossY(doneCount / modules.length);
+          curveSvg.innerHTML = `
+            <line x1="0" y1="${h - padY}" x2="${w}" y2="${h - padY}" stroke="#1F2737" stroke-width="1" stroke-dasharray="2 3" />
+            ${targetPts.length > 1 ? `<polyline points="${targetPts.join(' ')}" fill="none" stroke="#5A5E6C" stroke-width="1.2" stroke-dasharray="3 3" opacity="0.7" />` : ''}
+            ${donePts.length > 1 ? `<polyline points="${donePts.join(' ')}" fill="none" stroke="#2EE59D" stroke-width="1.8" stroke-linecap="round" />` : ''}
+            <circle cx="${curX.toFixed(1)}" cy="${curY.toFixed(1)}" r="2.8" fill="#F5B749" stroke="#080A0F" stroke-width="1" />
+          `;
+        }
+      }
+
+      function applyParallax() {
+        const px = pointerNorm.x * 16;
+        const py = pointerNorm.y * 12;
+        document.getElementById('layer-nebula').style.transform = `translate3d(${(px * 0.4).toFixed(1)}px, ${(py * 0.4).toFixed(1)}px, 0)`;
+        document.getElementById('layer-stars-far').style.transform = `translate3d(${(px * 0.5).toFixed(1)}px, ${(py * 0.5).toFixed(1)}px, 0)`;
+        document.getElementById('layer-stars-mid').style.transform = `translate3d(${(px * 1.0).toFixed(1)}px, ${(py * 1.0).toFixed(1)}px, 0)`;
+        document.getElementById('layer-stars-near').style.transform = `translate3d(${(px * 1.8).toFixed(1)}px, ${(py * 1.8).toFixed(1)}px, 0)`;
+        requestAnimationFrame(applyParallax);
+      }
+
+      window.addEventListener('pointermove', (e) => {
+        const rect = viewportEl.getBoundingClientRect();
+        pointerNorm.x = ((e.clientX - rect.left) / Math.max(1, rect.width) - 0.5) * 2;
+        pointerNorm.y = ((e.clientY - rect.top) / Math.max(1, rect.height) - 0.5) * 2;
+      });
+
+      viewportEl.addEventListener('click', () => {
+        if (selectedModuleId) {
+          selectedModuleId = null;
+          renderAll();
+        }
+      });
+
+      document.getElementById('btn-pass-next').addEventListener('click', () => {
+        const nextMod = modules.find((m) => m.status === 'next') || modules.find((m) => m.status !== 'done');
+        if (nextMod) passModule(nextMod.id);
+      });
+
+      document.getElementById('btn-reset').addEventListener('click', () => {
+        modules = JSON.parse(JSON.stringify(INITIAL_MODULES));
+        selectedModuleId = null;
+        renderAll();
+      });
+
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && selectedModuleId) {
+          selectedModuleId = null;
+          renderAll();
+        }
+      });
+      window.addEventListener('resize', renderAll);
+
+      function renderAll() {
+        renderEdges();
+        renderGhosts();
+        renderNodes();
+        renderInlineDetail();
+        renderHud();
+      }
+
+      populateStarfields();
+      renderAll();
+      requestAnimationFrame(applyParallax);
+    })();
+  </script>
+
+
+</body></html>

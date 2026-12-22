@@ -1,0 +1,7 @@
+.DS_Store
+server.log
+__pycache__/
+*.pyc
+.claude/
+.env*
+node_modules/

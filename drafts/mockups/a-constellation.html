@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mockup A · Constellation</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#070a12; --bg2:#0c1222; --ink:#e8edf7; --dim:#7c8aa8; --faint:#2a3550;
+  --done:#6ee7b7; --active:#fbbf24; --ready:#60a5fa; --lock:#35405f;
+  --core:#60a5fa; --sys:#c084fc;
+}
+body{background:radial-gradient(1200px 800px at 25% 15%,#111a30 0%,#070a12 60%);color:var(--ink);
+  font:15px/1.55 ui-sans-serif,-apple-system,"Segoe UI",Inter,sans-serif;min-height:100vh}
+.wrap{display:grid;grid-template-columns:1fr 340px;min-height:100vh}
+header{position:absolute;top:28px;left:34px;z-index:5}
+.eyebrow{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--dim)}
+h1{font-size:24px;font-weight:600;letter-spacing:-.01em;margin-top:6px}
+h1 span{color:var(--dim);font-weight:400}
+.stage{position:relative;overflow:hidden;min-height:100vh}
+svg{width:100%;height:100%;display:block}
+.star{fill:#fff;opacity:.5}
+.edge{stroke:var(--faint);stroke-width:2;fill:none}
+.edge.lit{stroke:#3f6ea8;stroke-width:2.5}
+.edge.flow{stroke:var(--done);stroke-width:2.5;stroke-dasharray:5 7;animation:dash 2.4s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-24}}
+.cnode{cursor:pointer}
+.ring{fill:none;stroke-width:3}
+.hub{stroke-width:2}
+.clabel{font-size:14.5px;font-weight:600;text-anchor:middle;fill:var(--ink);pointer-events:none;paint-order:stroke;stroke:#070a12;stroke-width:4px}
+.cnum{font-size:19px;font-weight:700;text-anchor:middle;fill:#0b1020;pointer-events:none}
+.csub{font-size:11.5px;text-anchor:middle;fill:#8795b3;pointer-events:none}
+.sat{stroke-width:2}
+.locked .clabel{fill:#8795b3}
+.perk{font-size:10px;letter-spacing:.14em;text-transform:uppercase;text-anchor:middle;fill:var(--done)}
+aside{background:linear-gradient(180deg,#0d1424,#090d18);border-left:1px solid #1b2440;padding:26px 24px;
+  display:flex;flex-direction:column;gap:22px;overflow:auto}
+.hud{display:grid;gap:14px}
+.stat{display:flex;justify-content:space-between;align-items:baseline;font-size:13px}
+.stat b{font-size:20px;font-weight:600}
+.stat .u{color:var(--dim);font-size:11px;letter-spacing:.1em;text-transform:uppercase}
+.bar{height:6px;border-radius:99px;background:#1b2440;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#34d399,#60a5fa)}
+.sp{display:flex;gap:6px;align-items:center}
+.pip{width:13px;height:13px;border-radius:50%;background:#1b2440;border:1px solid #2e3b5e}
+.pip.on{background:var(--active);border-color:#fcd34d;box-shadow:0 0 10px rgba(251,191,36,.6)}
+.card{background:#0a0f1d;border:1px solid #1b2440;border-radius:12px;padding:16px}
+.card h3{font-size:16px;font-weight:600;margin-bottom:2px}
+.card .meta{font-size:11px;color:var(--dim);letter-spacing:.08em;text-transform:uppercase;margin-bottom:12px}
+.mlist{display:grid;gap:7px;margin-top:4px}
+.m{display:flex;gap:9px;align-items:center;font-size:13px;color:#cbd5e9}
+.dot{width:9px;height:9px;border-radius:50%;flex:none}
+.m.locked{color:#5c6a88}
+.perkbox{margin-top:14px;padding:12px;border-radius:10px;border:1px dashed #2f6b55;background:rgba(52,211,153,.06)}
+.perkbox .t{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--done);margin-bottom:5px}
+.perkbox p{font-size:13px;color:#a7f3d0}
+.legend{display:grid;gap:8px;font-size:12px;color:var(--dim)}
+.legend div{display:flex;gap:9px;align-items:center}
+.note{font-size:11.5px;color:#5f6d8c;line-height:1.5;border-top:1px solid #1b2440;padding-top:14px}
+</style></head><body>
+<div class="wrap">
+  <div class="stage">
+    <header><div class="eyebrow">Mockup A</div><h1>Constellation <span>· full RPG skin</span></h1></header>
+    <svg id="sky" viewBox="0 0 1580 1120" preserveAspectRatio="xMidYMid meet">
+      <defs>
+        <filter id="glow" x="-80%" y="-80%" width="260%" height="260%">
+          <feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+        <radialGradient id="halo"><stop offset="0%" stop-color="#60a5fa" stop-opacity=".30"/><stop offset="100%" stop-color="#60a5fa" stop-opacity="0"/></radialGradient>
+        <radialGradient id="haloG"><stop offset="0%" stop-color="#34d399" stop-opacity=".34"/><stop offset="100%" stop-color="#34d399" stop-opacity="0"/></radialGradient>
+      </defs>
+      <g id="stars"></g><g id="edges"></g><g id="nodes"></g>
+    </svg>
+  </div>
+  <aside>
+    <div class="hud">
+      <div class="stat"><span class="u">Hours logged</span><b id="h">—</b></div>
+      <div class="bar"><i id="hb"></i></div>
+      <div class="stat"><span class="u">Gates passed</span><b id="g">—</b></div>
+      <div class="stat"><span class="u">Skill points</span><span class="sp" id="spp"></span></div>
+    </div>
+    <div class="card" id="detail"></div>
+    <div class="legend">
+      <div><span class="dot" style="background:var(--done)"></span> Gate passed</div>
+      <div><span class="dot" style="background:var(--active)"></span> In progress</div>
+      <div><span class="dot" style="background:var(--ready)"></span> Unlocked, not started</div>
+      <div><span class="dot" style="background:#35405f"></span> Locked — prerequisite unmet</div>
+    </div>
+    <div class="note">Hub = course. Satellites = its modules. Completing every satellite lights the hub and grants its master perk. Click any hub.</div>
+  </aside>
+</div>
+<script src="tree-data.js"></script>
+<script>
+const POS={'100':[0,0],'101':[-68,300],'102':[18,300],'201':[36,470],'202':[-28,600],
+  '203':[30,610],'301':[92,600],'302':[99,770],'303':[132,940],'401':[74,940],'402':[70,1115]};
+const CX=0, CY=0;
+const xy=id=>{const[a,r]=POS[id],t=a*Math.PI/180;return[CX+r*Math.sin(t),CY-r*Math.cos(t)];};
+const COL={done:'#6ee7b7',active:'#fbbf24',ready:'#60a5fa',locked:'#4b5878'};
+const SVG='http://www.w3.org/2000/svg';
+const el=(n,a={})=>{const e=document.createElementNS(SVG,n);for(const k in a)e.setAttribute(k,a[k]);return e;};
+
+// viewBox computed from actual node extents so nothing is ever clipped
+const PTS=TREE.courses.map(c=>xy(c.id));
+const PAD=150;
+const bx0=Math.min(...PTS.map(p=>p[0]))-PAD, bx1=Math.max(...PTS.map(p=>p[0]))+PAD;
+const by0=Math.min(...PTS.map(p=>p[1]))-PAD, by1=Math.max(...PTS.map(p=>p[1]))+PAD;
+let BW=bx1-bx0, BH=by1-by0;
+const AR=1.42; // widescreen-ish; pad the short axis rather than clip
+let ox=bx0, oy=by0;
+if(BW/BH < AR){ const w=BH*AR; ox-= (w-BW)/2; BW=w; } else { const h=BW/AR; oy-=(h-BH)/2; BH=h; }
+document.getElementById('sky').setAttribute('viewBox',`${ox} ${oy} ${BW} ${BH}`);
+const sg=document.getElementById('stars');
+for(let i=0;i<260;i++){const r=Math.random()*1.5+.3;
+  sg.appendChild(el('circle',{class:'star',cx:ox+Math.random()*BW,cy:oy+Math.random()*BH,r,opacity:(Math.random()*.6+.1).toFixed(2)}));}
+
+// edges
+const eg=document.getElementById('edges');
+TREE.edges.forEach(([a,b])=>{
+  const[x1,y1]=xy(a),[x2,y2]=xy(b);
+  const mx=(x1+x2)/2,my=(y1+y2)/2, nx=-(y2-y1)*.12, ny=(x2-x1)*.12;
+  const sa=TREE.courseState(TREE.byId[a]), sb=TREE.courseState(TREE.byId[b]);
+  const cls = (sa==='mastered'&&sb!=='locked')?'edge flow' : (sb!=='locked'?'edge lit':'edge');
+  eg.appendChild(el('path',{class:cls,d:`M${x1} ${y1} Q${mx+nx} ${my+ny} ${x2} ${y2}`}));
+});
+
+// nodes
+const ng=document.getElementById('nodes');
+TREE.courses.forEach(c=>{
+  const[cx,cy]=xy(c.id), st=TREE.courseState(c), pr=TREE.courseProgress(c);
+  const g=el('g',{class:'cnode'+(st==='locked'?' locked':''),tabindex:0});
+  const hubCol = st==='mastered'?COL.done : st==='claimable'?COL.active : st==='open'?COL.ready : COL.locked;
+  if(st!=='locked') g.appendChild(el('circle',{cx,cy,r:110,fill:st==='mastered'?'url(#haloG)':'url(#halo)'}));
+  // satellites
+  const n=Math.max(c.modules.length,1);
+  c.modules.forEach((m,i)=>{
+    const a=(i/n)*Math.PI*2 - Math.PI/2, sx=cx+66*Math.cos(a), sy=cy+66*Math.sin(a);
+    const ms=TREE.moduleState(c.id,m.id);
+    g.appendChild(el('line',{x1:cx,y1:cy,x2:sx,y2:sy,stroke:ms==='locked'?'#223052':'#39507d','stroke-width':1.5}));
+    const dot=el('circle',{cx:sx,cy:sy,r:ms==='done'?11:9,fill:ms==='done'?COL.done:ms==='active'?COL.active:ms==='locked'?'#141c2f':'#13203a',
+      stroke:COL[ms],class:'sat'});
+    if(ms!=='locked')dot.setAttribute('filter','url(#glow)');
+    g.appendChild(dot);
+  });
+  // hub
+  g.appendChild(el('circle',{cx,cy,r:34,fill:st==='locked'?'#0e1526':hubCol,stroke:hubCol,class:'hub',
+    filter:st==='locked'?null:'url(#glow)'}));
+  if(st!=='mastered')g.appendChild(el('circle',{cx,cy,r:42,class:'ring',stroke:hubCol,'stroke-opacity':.35,
+    'stroke-dasharray':`${pr.total?2*Math.PI*42*(pr.done/pr.total):0} 999`,transform:`rotate(-90 ${cx} ${cy})`}));
+  const num=el('text',{x:cx,y:cy+7,class:'cnum'});num.textContent=c.id;
+  if(st==='locked')num.setAttribute('fill','#44527a');
+  g.appendChild(num);
+  const lb=el('text',{x:cx,y:cy+(c.modules.length?104:70),class:'clabel'});lb.textContent=c.short;g.appendChild(lb);
+  const sb=el('text',{x:cx,y:cy+(c.modules.length?122:88),class:'csub'});
+  sb.textContent = st==='locked' ? `needs ${TREE.prereqs(c.id).join(' + ')} · ${c.cost} SP` : `${pr.done}/${pr.total} gates · ${TREE.hours(c)}h`;
+  g.appendChild(sb);
+  if(st==='mastered'){const p=el('text',{x:cx,y:cy+(c.modules.length?142:108),class:'perk'});p.textContent='★ '+c.perk;g.appendChild(p);}
+  g.addEventListener('click',()=>show(c.id));
+  ng.appendChild(g);
+});
+
+function show(id){
+  const c=TREE.byId[id],st=TREE.courseState(c),pr=TREE.courseProgress(c);
+  const rows=c.modules.map(m=>{const s=TREE.moduleState(c.id,m.id);
+    return `<div class="m ${s}"><span class="dot" style="background:${s==='locked'?'#35405f':COL[s]}"></span>${m.t} <span style="margin-left:auto;color:#5f6d8c">${m.h}h</span></div>`;}).join('')
+    || `<div class="m locked">No modules — projects only (known gap)</div>`;
+  const prj=c.projects.map(p=>`<div class="m locked"><span class="dot" style="background:#35405f"></span>${p.t} <span style="margin-left:auto;color:#5f6d8c">${p.h}h</span></div>`).join('');
+  document.getElementById('detail').innerHTML=
+    `<h3>${c.id} · ${c.title}</h3><div class="meta">${st} · ${pr.done}/${pr.total} gates · maps to ${c.maps}</div>
+     <div class="mlist">${rows}${prj?'<div style="height:6px"></div>'+prj:''}</div>
+     <div class="perkbox"><div class="t">${st==='mastered'?'Master perk — claimed':'Master perk — locked'}</div>
+     <p><b>${c.perk}.</b> ${c.perkText}</p></div>`;
+}
+const T=TREE.totals;
+document.getElementById('h').textContent=`${T.doneHours} / ${T.hours}`;
+document.getElementById('hb').style.width=(T.doneHours/T.hours*100)+'%';
+document.getElementById('g').textContent=`${T.done} / ${T.modules}`;
+document.getElementById('spp').innerHTML=Array.from({length:6},(_,i)=>`<span class="pip ${i<TREE.save.sp?'on':''}"></span>`).join('');
+show('201');
+</script></body></html>

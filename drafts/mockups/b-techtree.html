@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mockup B · Tech tree</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --paper:#faf9f6; --card:#fff; --ink:#1a1a1a; --dim:#6b6b63; --rule:#e2e0d8;
+  --done:#1f7a5a; --doneBg:#e8f3ee; --active:#9a6a12; --activeBg:#fbf2df;
+  --ready:#2b4f8a; --readyBg:#eaf0f9; --lock:#a8a69c;
+}
+html,body{height:100%}
+body{background:var(--paper);color:var(--ink);
+  font:15px/1.6 ui-serif,Georgia,"Iowan Old Style",serif;display:flex;flex-direction:column}
+.top{padding:30px 40px 18px;border-bottom:1px solid var(--rule);display:flex;align-items:flex-end;gap:38px;flex-wrap:wrap}
+.eyebrow{font:11px/1 ui-sans-serif,system-ui;letter-spacing:.22em;text-transform:uppercase;color:var(--dim)}
+h1{font-size:27px;font-weight:600;letter-spacing:-.015em;margin-top:8px}
+h1 em{color:var(--dim);font-style:normal;font-weight:400}
+.hud{display:flex;gap:30px;margin-left:auto;font:13px/1.4 ui-sans-serif,system-ui}
+.hud div span{display:block;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-bottom:4px}
+.hud b{font:600 21px/1 ui-sans-serif,system-ui}
+.sp{display:flex;gap:5px;margin-top:6px}
+.pip{width:12px;height:12px;border-radius:50%;border:1.5px solid #cfcdc3}
+.pip.on{background:var(--active);border-color:var(--active)}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;flex:1;min-height:0}
+.scroll{position:relative;overflow-x:auto;padding:26px 24px 40px;display:flex;align-items:center}
+#wires{position:absolute;inset:0;pointer-events:none;overflow:visible}
+.grid{display:grid;grid-auto-flow:column;grid-auto-columns:152px;gap:24px;align-items:start;position:relative;z-index:1;margin:0 auto}
+.tier{display:grid;gap:22px;align-content:start}
+.tierhead{font:10px/1 ui-sans-serif,system-ui;letter-spacing:.2em;text-transform:uppercase;color:var(--lock);
+  padding-bottom:9px;border-bottom:1px solid var(--rule)}
+.c{background:var(--card);border:1px solid var(--rule);border-radius:4px;padding:12px 12px 11px;cursor:pointer;
+  box-shadow:0 1px 2px rgba(0,0,0,.04);transition:box-shadow .15s,transform .15s}
+.c:hover{box-shadow:0 4px 14px rgba(0,0,0,.09);transform:translateY(-1px)}
+.c.sel{border-color:#1a1a1a;box-shadow:0 0 0 1px #1a1a1a}
+.c.locked{background:#f4f3ef;border-style:dashed;color:var(--lock);box-shadow:none}
+.c .n{font:600 12px/1 ui-sans-serif,system-ui;letter-spacing:.1em;color:var(--dim)}
+.c.done .n{color:var(--done)} .c.locked .n{color:var(--lock)}
+.c h3{font-size:14px;font-weight:600;line-height:1.28;margin:5px 0 8px;letter-spacing:-.01em}
+.pips{display:flex;gap:4px;margin-bottom:8px}
+.mp{height:5px;flex:1;border-radius:99px;background:#e6e4dc}
+.mp.done{background:var(--done)} .mp.active{background:var(--active)} .mp.ready{background:#c3cedf}
+.c .f{font:10.5px/1.3 ui-sans-serif,system-ui;color:var(--dim);display:flex;justify-content:space-between;gap:8px}
+.badge{display:inline-flex;align-items:center;gap:5px;font:9px/1.3 ui-sans-serif,system-ui;letter-spacing:.1em;
+  text-transform:uppercase;padding:4px 7px;border-radius:3px;margin-top:9px}
+.badge.m{background:var(--doneBg);color:var(--done)}
+.badge.k{background:var(--activeBg);color:var(--active)}
+.badge.l{background:#efeee9;color:var(--lock)}
+aside{border-left:1px solid var(--rule);padding:26px 22px;background:#fff;overflow:auto}
+aside h2{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);
+  font-family:ui-sans-serif,system-ui;font-weight:600;margin-bottom:14px}
+aside h3{font-size:20px;font-weight:600;letter-spacing:-.015em;line-height:1.25}
+.meta{font:11px/1.5 ui-sans-serif,system-ui;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin:7px 0 18px}
+.m{display:flex;gap:10px;align-items:baseline;padding:8px 0;border-bottom:1px solid #f0efe9;font-size:14px}
+.m .d{width:8px;height:8px;border-radius:50%;flex:none;position:relative;top:-1px;background:#d8d6cd}
+.m .d.done{background:var(--done)} .m .d.active{background:var(--active)} .m .d.ready{background:#9fb2cf}
+.m .h{margin-left:auto;font:11px/1 ui-sans-serif,system-ui;color:var(--lock)}
+.m.locked{color:var(--lock)}
+.sec{font:10px/1 ui-sans-serif,system-ui;letter-spacing:.18em;text-transform:uppercase;color:var(--lock);margin:18px 0 4px}
+.perkbox{margin-top:20px;border-top:2px solid var(--ink);padding-top:12px}
+.perkbox .t{font:10px/1 ui-sans-serif,system-ui;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);margin-bottom:6px}
+.perkbox p{font-size:14.5px}.perkbox b{font-weight:600}
+.legend{margin-top:26px;padding-top:16px;border-top:1px solid var(--rule);font:12px/2 ui-sans-serif,system-ui;color:var(--dim)}
+.legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:8px}
+</style></head><body>
+<div class="top">
+  <div><div class="eyebrow">Mockup B</div><h1>Tech tree <em>· mechanics, no fantasy</em></h1></div>
+  <div class="hud">
+    <div><span>Hours</span><b id="h"></b></div>
+    <div><span>Gates</span><b id="g"></b></div>
+    <div><span>Skill points</span><div class="sp" id="spp"></div></div>
+  </div>
+</div>
+<div class="layout">
+  <div class="scroll"><svg id="wires"></svg><div class="grid" id="grid"></div></div>
+  <aside><h2>Course detail</h2><div id="detail"></div>
+    <div class="legend">
+      <div><i style="background:var(--done)"></i>Gate passed</div>
+      <div><i style="background:var(--active)"></i>In progress</div>
+      <div><i style="background:#9fb2cf"></i>Unlocked</div>
+      <div><i style="background:#d8d6cd"></i>Locked</div>
+    </div>
+  </aside>
+</div>
+<script src="tree-data.js"></script>
+<script>
+const TIERS={1:'Tier I · foundations',2:'Tier II',3:'Tier III',4:'Tier IV · branch',5:'Tier V',6:'Tier VI',7:'Tier VII · capstone'};
+const grid=document.getElementById('grid');
+for(const t of Object.keys(TIERS)){
+  const col=document.createElement('div');col.className='tier';
+  col.innerHTML=`<div class="tierhead">${TIERS[t]}</div>`;
+  TREE.courses.filter(c=>c.tier==+t).forEach(c=>{
+    const st=TREE.courseState(c),pr=TREE.courseProgress(c);
+    const d=document.createElement('div');
+    d.className='c '+(st==='locked'?'locked':st==='mastered'?'done':'');
+    d.dataset.id=c.id;
+    const pips=(c.modules.length?c.modules:[{id:'_'}]).map(m=>{
+      const s=m.id==='_'?'':TREE.moduleState(c.id,m.id);return `<i class="mp ${s}"></i>`;}).join('');
+    const badge = st==='mastered' ? `<div class="badge m">★ ${c.perk}</div>`
+      : st==='claimable' ? `<div class="badge k">Perk ready to claim</div>`
+      : st==='locked' ? `<div class="badge l">Needs ${TREE.prereqs(c.id).join(' + ')} · ${c.cost} SP</div>` : '';
+    d.innerHTML=`<div class="n">${c.id}</div><h3>${c.short}</h3><div class="pips">${pips}</div>
+      <div class="f"><span>${pr.done}/${pr.total} gates</span><span>${TREE.hours(c)}h${c.projects.length?' · '+c.projects.length+' proj':''}</span></div>${badge}`;
+    d.onclick=()=>show(c.id);
+    col.appendChild(d);
+  });
+  grid.appendChild(col);
+}
+function show(id){
+  document.querySelectorAll('.c').forEach(e=>e.classList.toggle('sel',e.dataset.id===id));
+  const c=TREE.byId[id],st=TREE.courseState(c),pr=TREE.courseProgress(c);
+  const rows=c.modules.map(m=>{const s=TREE.moduleState(c.id,m.id);
+    return `<div class="m ${s==='locked'?'locked':''}"><span class="d ${s}"></span><span>${m.t}</span><span class="h">${m.h}h</span></div>`;}).join('')
+    || `<div class="m locked"><span class="d"></span><span>No modules — projects only (known gap)</span></div>`;
+  const prj=c.projects.length?`<div class="sec">Projects</div>`+c.projects.map(p=>
+    `<div class="m locked"><span class="d"></span><span>${p.t}</span><span class="h">${p.h}h</span></div>`).join(''):'';
+  document.getElementById('detail').innerHTML=
+   `<h3>${c.title}</h3><div class="meta">${c.id} · ${st} · maps to ${c.maps}</div>${rows}${prj}
+    <div class="perkbox"><div class="t">Master perk ${st==='mastered'?'— claimed':'— locked'}</div>
+    <p><b>${c.perk}.</b> ${c.perkText}</p></div>`;
+  wires();
+}
+function wires(){
+  const svg=document.getElementById('wires'),box=svg.parentElement.getBoundingClientRect();
+  svg.innerHTML='';svg.setAttribute('width',svg.parentElement.scrollWidth);svg.setAttribute('height',svg.parentElement.scrollHeight);
+  const sl=svg.parentElement.scrollLeft;
+  TREE.edges.forEach(([a,b])=>{
+    const A=document.querySelector(`.c[data-id="${a}"]`).getBoundingClientRect();
+    const B=document.querySelector(`.c[data-id="${b}"]`).getBoundingClientRect();
+    const x1=A.right-box.left+sl, y1=A.top-box.top+A.height/2, x2=B.left-box.left+sl, y2=B.top-box.top+B.height/2;
+    const lit=TREE.courseState(TREE.byId[b])!=='locked', mast=TREE.courseState(TREE.byId[a])==='mastered';
+    const p=document.createElementNS('http://www.w3.org/2000/svg','path');
+    p.setAttribute('d',`M${x1} ${y1} C${x1+26} ${y1}, ${x2-26} ${y2}, ${x2} ${y2}`);
+    p.setAttribute('fill','none');
+    p.setAttribute('stroke',mast?'#1f7a5a':lit?'#2b4f8a':'#d8d6cd');
+    p.setAttribute('stroke-width',mast?2:1.4);
+    if(!lit)p.setAttribute('stroke-dasharray','3 5');
+    svg.appendChild(p);
+  });
+}
+const T=TREE.totals;
+document.getElementById('h').textContent=T.doneHours+' / '+T.hours;
+document.getElementById('g').textContent=T.done+' / '+T.modules;
+document.getElementById('spp').innerHTML=Array.from({length:6},(_,i)=>`<span class="pip ${i<TREE.save.sp?'on':''}"></span>`).join('');
+show('201');
+addEventListener('resize',wires);
+document.querySelector('.scroll').addEventListener('scroll',wires);
+</script></body></html>

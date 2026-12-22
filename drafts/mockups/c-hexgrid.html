@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mockup C · Hex map</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#16181d;--panel:#1e2128;--ink:#ecebe6;--dim:#8b8a82;--rule:#2d313a;
+  --done:#58c08f;--active:#e0a93b;--ready:#6ea8dc;--lock:#3a3f4a}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 ui-sans-serif,-apple-system,"Segoe UI",Inter,sans-serif}
+.top{padding:26px 34px 16px;display:flex;gap:34px;align-items:flex-end;flex-wrap:wrap;border-bottom:1px solid var(--rule)}
+.eyebrow{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--dim)}
+h1{font-size:25px;font-weight:600;letter-spacing:-.015em;margin-top:7px}
+h1 span{color:var(--dim);font-weight:400}
+.hud{margin-left:auto;display:flex;gap:28px;font-size:13px}
+.hud span{display:block;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-bottom:4px}
+.hud b{font-size:21px;font-weight:600}
+.sp{display:flex;gap:5px;margin-top:7px}
+.pip{width:12px;height:12px;border-radius:2px;transform:rotate(45deg);background:#2b2f38;border:1px solid #3c424e}
+.pip.on{background:var(--active);border-color:#f0c05a}
+.layout{display:grid;grid-template-columns:1fr 340px;min-height:calc(100vh - 86px)}
+.map{padding:10px 20px;overflow:auto;background:
+  repeating-linear-gradient(0deg,rgba(255,255,255,.015) 0 1px,transparent 1px 36px),
+  repeating-linear-gradient(90deg,rgba(255,255,255,.015) 0 1px,transparent 1px 36px)}
+svg{width:100%;height:auto;display:block}
+.hex{cursor:pointer;transition:transform .12s}
+.hex:hover{transform:translateY(-2px)}
+.hx{stroke-width:2.5}
+.num{font-size:21px;font-weight:700;text-anchor:middle;pointer-events:none}
+.ttl{font-size:11px;font-weight:600;text-anchor:middle;pointer-events:none;letter-spacing:.01em}
+.sub{font-size:10px;text-anchor:middle;pointer-events:none;fill:var(--dim)}
+.star{font-size:15px;text-anchor:middle;pointer-events:none;fill:var(--done)}
+.link{stroke-width:7;stroke-linecap:round;fill:none}
+aside{background:var(--panel);border-left:1px solid var(--rule);padding:28px 24px}
+aside h2{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);margin-bottom:14px}
+aside h3{font-size:19px;font-weight:600;letter-spacing:-.01em;line-height:1.3}
+.meta{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin:7px 0 18px}
+.m{display:flex;gap:10px;align-items:baseline;padding:8px 0;border-bottom:1px solid #262a32;font-size:14px}
+.d{width:9px;height:9px;flex:none;transform:rotate(45deg);background:#343943;position:relative;top:-1px}
+.d.done{background:var(--done)}.d.active{background:var(--active)}.d.ready{background:#4d6b8e}
+.m .h{margin-left:auto;font-size:11px;color:#6a6f7a}
+.m.locked{color:#6a6f7a}
+.sec{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#6a6f7a;margin:18px 0 2px}
+.perkbox{margin-top:20px;padding:14px;border-radius:6px;background:#191c22;border:1px solid var(--rule)}
+.perkbox .t{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--done);margin-bottom:6px}
+.perkbox p{font-size:14px;color:#c8cdd4}
+.legend{margin-top:24px;padding-top:16px;border-top:1px solid var(--rule);font-size:12px;line-height:2;color:var(--dim)}
+.legend i{display:inline-block;width:9px;height:9px;transform:rotate(45deg);margin-right:9px}
+.note{margin-top:16px;font-size:11.5px;color:#6a6f7a;line-height:1.55}
+</style></head><body>
+<div class="top">
+  <div><div class="eyebrow">Mockup C</div><h1>Hex map <span>· adjacency is prerequisite</span></h1></div>
+  <div class="hud">
+    <div><span>Hours</span><b id="h"></b></div><div><span>Gates</span><b id="g"></b></div>
+    <div><span>Skill points</span><div class="sp" id="spp"></div></div>
+  </div>
+</div>
+<div class="layout">
+  <div class="map"><svg id="map" viewBox="-140 -290 1200 690" preserveAspectRatio="xMidYMid meet">
+    <g id="links"></g><g id="hexes"></g></svg></div>
+  <aside><h2>Territory</h2><div id="detail"></div>
+    <div class="legend">
+      <div><i style="background:var(--done)"></i>Gate passed</div>
+      <div><i style="background:var(--active)"></i>In progress</div>
+      <div><i style="background:#4d6b8e"></i>Unlocked</div>
+      <div><i style="background:#343943"></i>Locked</div>
+    </div>
+    <div class="note">Every prerequisite in the catalog happens to be a hex adjacency — the graph embeds in the grid with no crossings. The ring around each hex is module progress.</div>
+  </aside>
+</div>
+<script src="tree-data.js"></script>
+<script>
+const HEX={'100':[0,0],'101':[1,-1],'102':[1,0],'201':[2,0],'202':[2,-1],'203':[2,1],
+  '301':[3,0],'302':[4,0],'303':[4,1],'401':[5,0],'402':[6,0]};
+const S=86, SVGNS='http://www.w3.org/2000/svg';
+const px=id=>{const[q,r]=HEX[id];return[S*Math.sqrt(3)*(q+r/2), S*1.5*r];};
+const COL={done:'#58c08f',active:'#e0a93b',ready:'#6ea8dc',locked:'#3a3f4a'};
+const el=(n,a={})=>{const e=document.createElementNS(SVGNS,n);for(const k in a)if(a[k]!=null)e.setAttribute(k,a[k]);return e;};
+const corners=(cx,cy,s)=>Array.from({length:6},(_,i)=>{const a=Math.PI/180*(60*i-90);
+  return [cx+s*Math.cos(a),cy+s*Math.sin(a)];}).map(p=>p.join(',')).join(' ');
+
+const lg=document.getElementById('links');
+TREE.edges.forEach(([a,b])=>{const[x1,y1]=px(a),[x2,y2]=px(b);
+  const st=TREE.courseState(TREE.byId[b]), ma=TREE.courseState(TREE.byId[a])==='mastered';
+  lg.appendChild(el('line',{x1,y1,x2,y2,class:'link',stroke:ma?'#2f6b52':st!=='locked'?'#33516e':'#262a32'}));});
+
+const hg=document.getElementById('hexes');
+TREE.courses.forEach(c=>{
+  const[cx,cy]=px(c.id),st=TREE.courseState(c),pr=TREE.courseProgress(c);
+  const base=st==='mastered'?'#1d3b2f':st==='claimable'?'#3a3121':st==='open'?'#1f2d3d':'#1b1e24';
+  const edge=st==='mastered'?COL.done:st==='claimable'?COL.active:st==='open'?COL.ready:'#2f343e';
+  const g=el('g',{class:'hex',tabindex:0});
+  g.appendChild(el('polygon',{points:corners(cx,cy,S*0.93),fill:base,stroke:edge,class:'hx',
+    'stroke-dasharray':st==='locked'?'6 6':null}));
+  // module progress ring: one arc segment per module
+  const n=c.modules.length;
+  c.modules.forEach((m,i)=>{
+    const s=TREE.moduleState(c.id,m.id), a0=-Math.PI/2+(i/n)*2*Math.PI+0.06, a1=-Math.PI/2+((i+1)/n)*2*Math.PI-0.06, R=S*0.72;
+    const large=(a1-a0)>Math.PI?1:0;
+    g.appendChild(el('path',{d:`M${cx+R*Math.cos(a0)} ${cy+R*Math.sin(a0)} A${R} ${R} 0 ${large} 1 ${cx+R*Math.cos(a1)} ${cy+R*Math.sin(a1)}`,
+      fill:'none',stroke:COL[s],'stroke-width':s==='done'?7:4,'stroke-linecap':'round','stroke-opacity':s==='locked'?.5:1}));
+  });
+  const num=el('text',{x:cx,y:cy+2,class:'num',fill:st==='locked'?'#4b515e':'#ecebe6'});num.textContent=c.id;g.appendChild(num);
+  // wrap the title onto at most two lines rather than truncating it
+  const words=c.short.split(' '), lines=[]; let cur='';
+  for(const w of words){ if((cur+' '+w).trim().length>17 && cur){lines.push(cur);cur=w;} else cur=(cur+' '+w).trim(); }
+  if(cur)lines.push(cur);
+  const two=lines.slice(0,2); if(lines.length>2) two[1]=two[1]+'…';
+  two.forEach((ln,i)=>{const t=el('text',{x:cx,y:cy+24+i*14,class:'ttl',fill:st==='locked'?'#616877':'#c8cdd4'});
+    t.textContent=ln;g.appendChild(t);});
+  const sb=el('text',{x:cx,y:cy+26+two.length*14,class:'sub'});
+  sb.textContent=pr.total?`${pr.done}/${pr.total} gates`:'projects only';g.appendChild(sb);
+  if(st==='mastered'){const s2=el('text',{x:cx,y:cy-28,class:'star'});s2.textContent='★';g.appendChild(s2);}
+  g.addEventListener('click',()=>show(c.id));
+  hg.appendChild(g);
+});
+function show(id){
+  const c=TREE.byId[id],st=TREE.courseState(c),pr=TREE.courseProgress(c);
+  const rows=c.modules.map(m=>{const s=TREE.moduleState(c.id,m.id);
+    return `<div class="m ${s==='locked'?'locked':''}"><span class="d ${s}"></span><span>${m.t}</span><span class="h">${m.h}h</span></div>`;}).join('')
+    || `<div class="m locked"><span class="d"></span><span>No modules — projects only (known gap)</span></div>`;
+  const prj=c.projects.length?`<div class="sec">Projects</div>`+c.projects.map(p=>
+    `<div class="m locked"><span class="d"></span><span>${p.t}</span><span class="h">${p.h}h</span></div>`).join(''):'';
+  document.getElementById('detail').innerHTML=
+   `<h3>${c.id} · ${c.title}</h3><div class="meta">${st} · ${pr.done}/${pr.total} gates · maps to ${c.maps}</div>${rows}${prj}
+    <div class="perkbox"><div class="t">Master perk ${st==='mastered'?'— claimed':'— locked'}</div>
+    <p><b>${c.perk}.</b> ${c.perkText}</p></div>`;
+}
+const T=TREE.totals;
+document.getElementById('h').textContent=T.doneHours+' / '+T.hours;
+document.getElementById('g').textContent=T.done+' / '+T.modules;
+document.getElementById('spp').innerHTML=Array.from({length:6},(_,i)=>`<span class="pip ${i<TREE.save.sp?'on':''}"></span>`).join('');
+show('201');
+</script></body></html>

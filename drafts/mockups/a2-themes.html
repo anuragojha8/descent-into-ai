@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Constellation · theme studies</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#05070d;color:#e8edf7;font:15px/1.55 ui-sans-serif,-apple-system,"Segoe UI",Inter,sans-serif;
+  display:flex;flex-direction:column;height:100vh;overflow:hidden}
+.bar{display:flex;align-items:center;gap:20px;padding:14px 24px;border-bottom:1px solid #161c2c;flex:none;flex-wrap:wrap}
+.brand{font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:#6b7a99}
+.tabs{display:flex;gap:6px}
+.tab{padding:7px 14px;border-radius:999px;border:1px solid #232c42;background:transparent;color:#8e9db9;
+  font:12px/1 ui-sans-serif,system-ui;letter-spacing:.09em;text-transform:uppercase;cursor:pointer;transition:.15s}
+.tab:hover{border-color:#36425f;color:#cbd5e9}
+.tab.on{background:#e8edf7;color:#05070d;border-color:#e8edf7}
+.blurb{margin-left:auto;font-size:12.5px;color:#6b7a99;max-width:520px;text-align:right;line-height:1.45}
+.main{flex:1;display:grid;grid-template-columns:1fr 330px;min-height:0}
+.stage{position:relative;overflow:hidden}
+svg{width:100%;height:100%;display:block}
+aside{border-left:1px solid #161c2c;padding:22px 20px;overflow:auto;background:#070a12}
+aside h3{font-size:17px;font-weight:600;line-height:1.3}
+.meta{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#64718f;margin:6px 0 14px}
+.m{display:flex;gap:9px;align-items:baseline;padding:7px 0;border-bottom:1px solid #121826;font-size:13.5px;color:#cbd5e9}
+.m .d{width:8px;height:8px;border-radius:50%;flex:none;position:relative;top:-1px}
+.m .h{margin-left:auto;font-size:10.5px;color:#5c6882}
+.m.locked{color:#5c6882}
+.sec{font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:#4f5a73;margin:16px 0 2px}
+.perkbox{margin-top:16px;padding:12px;border-radius:9px;border:1px solid #1d2941;background:#0a0f1b}
+.perkbox .t{font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:#64718f;margin-bottom:5px}
+.perkbox p{font-size:13.5px;color:#b9c6dc}
+.hud{display:flex;gap:18px;align-items:center;font-size:12px;color:#8e9db9;margin-bottom:18px;flex-wrap:wrap}
+.hud b{color:#e8edf7;font-size:15px}
+.why{margin-top:20px;padding-top:14px;border-top:1px solid #161c2c;font-size:11.5px;line-height:1.6;color:#64718f}
+.why b{color:#9aa9c6;font-weight:600}
+/* ---- theme skins ---- */
+body.telemetry{font-family:ui-monospace,"SF Mono",Menlo,monospace}
+body.telemetry .tab{border-radius:2px}
+body.telemetry aside h3{font-size:15px;letter-spacing:-.01em}
+.clabel{font-size:14px;font-weight:600;text-anchor:middle;pointer-events:none;
+  paint-order:stroke;stroke-width:4px}
+.csub{font-size:11px;text-anchor:middle;pointer-events:none}
+.cnum{font-size:18px;font-weight:700;text-anchor:middle;pointer-events:none}
+.tag{font-size:9.5px;letter-spacing:.16em;text-anchor:middle;pointer-events:none;text-transform:uppercase}
+.cnode{cursor:pointer}
+</style></head><body class="latent">
+<div class="bar">
+  <div class="brand">Constellation · theme studies</div>
+  <div class="tabs" id="tabs"></div>
+  <div class="blurb" id="blurb"></div>
+</div>
+<div class="main">
+  <div class="stage"><svg id="sky" preserveAspectRatio="xMidYMid meet"><g id="bg"></g><g id="edges"></g><g id="nodes"></g></svg></div>
+  <aside>
+    <div class="hud"><span>Hours <b id="hh"></b></span><span>Gates <b id="gg"></b></span><span>SP <b id="ss"></b></span></div>
+    <div id="detail"></div>
+    <div class="why" id="why"></div>
+  </aside>
+</div>
+<script src="tree-data.js"></script>
+<script>
+const POS={'100':[0,0],'101':[-68,300],'102':[18,300],'201':[36,470],'202':[-28,600],
+  '203':[30,610],'301':[92,600],'302':[99,770],'303':[132,940],'401':[74,940],'402':[70,1115]};
+const xy=id=>{const[a,r]=POS[id],t=a*Math.PI/180;return[r*Math.sin(t),-r*Math.cos(t)];};
+const SVGNS='http://www.w3.org/2000/svg';
+const el=(n,a={})=>{const e=document.createElementNS(SVGNS,n);for(const k in a)if(a[k]!=null)e.setAttribute(k,a[k]);return e;};
+const rng=(s=>()=>(s=s*16807%2147483647)/2147483647)(42);
+
+const THEMES={
+  latent:{ label:'Latent', bg:'#05070d', ink:'#e8edf7', dim:'#7183a6',
+    note:'The map is an embedding projection. Courses are clusters; the sprawl is the point — a projection is not a grid. Learned regions condense, unlearned ones stay diffuse.',
+    why:'<b>Load-bearing.</b> Position means similarity, cluster tightness means mastery. The layout stops being decorative and starts being a claim about the material.',
+    col:{done:'#5eead4',active:'#fbbf24',ready:'#60a5fa',locked:'#39456a'} },
+  denoise:{ label:'Denoise', bg:'#07070a', ink:'#f2f2f4', dim:'#7c7c8a',
+    note:'Locked material is literally rendered as noise. Study is the reverse diffusion step: nodes resolve from σ=0.9 grain into a clean sample as their gates pass.',
+    why:'<b>Strongest metaphor.</b> The progression mechanic and the model are the same process. Costs legibility — you cannot read a locked node, which is either honest or annoying.',
+    col:{done:'#a7f3d0',active:'#fcd34d',ready:'#cbd5e1',locked:'#4a4a55'} },
+  gradient:{ label:'Loss landscape', bg:'#0a0612', ink:'#f3e8ff', dim:'#8b7aa8',
+    note:'Contours are iso-loss curves; the root sits on the plateau and every mastered course is a basin you descended into. Edges are descent paths.',
+    why:'<b>Load-bearing but inverted.</b> Reads well for optimization-minded people; implies a single scalar objective, which a curriculum is not.',
+    col:{done:'#fde047',active:'#fb923c',ready:'#a78bfa',locked:'#3c2f52'} },
+  telemetry:{ label:'Telemetry', bg:'#07090b', ink:'#d6e4dd', dim:'#6c7d75',
+    note:'The anti-mystical option. Courses are runs, modules are checkpoints, the tree is a dependency DAG in a scheduler. Monospace, hairlines, no glow.',
+    why:'<b>Deliberately decorative — and that is fine.</b> No metaphor to over-read. The most legible at a glance and the only one that survives being printed.',
+    col:{done:'#4ade80',active:'#facc15',ready:'#7dd3fc',locked:'#333d38'} }
+};
+let THEME='latent', SEL='201';
+
+function viewBox(){
+  const P=TREE.courses.map(c=>xy(c.id)),PAD=170;
+  let x0=Math.min(...P.map(p=>p[0]))-PAD,x1=Math.max(...P.map(p=>p[0]))+PAD;
+  let y0=Math.min(...P.map(p=>p[1]))-PAD,y1=Math.max(...P.map(p=>p[1]))+PAD;
+  let w=x1-x0,h=y1-y0;const AR=1.45;
+  if(w/h<AR){const nw=h*AR;x0-=(nw-w)/2;w=nw;}else{const nh=w/AR;y0-=(nh-h)/2;h=nh;}
+  return[x0,y0,w,h];
+}
+function defs(t){
+  const d=el('defs');
+  d.innerHTML=`
+   <filter id="glow" x="-90%" y="-90%" width="280%" height="280%">
+     <feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+   <filter id="nz3" x="-60%" y="-60%" width="220%" height="220%">
+     <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="4" seed="7" result="n"/>
+     <feDisplacementMap in="SourceGraphic" in2="n" scale="48" xChannelSelector="R" yChannelSelector="G" result="d"/>
+     <feGaussianBlur in="d" stdDeviation="5.5"/></filter>
+   <filter id="nz2" x="-60%" y="-60%" width="220%" height="220%">
+     <feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="3" seed="3" result="n"/>
+     <feDisplacementMap in="SourceGraphic" in2="n" scale="22" xChannelSelector="R" yChannelSelector="G"/>
+     <feGaussianBlur stdDeviation="2.6"/></filter>
+   <filter id="nz1" x="-50%" y="-50%" width="200%" height="200%">
+     <feTurbulence type="fractalNoise" baseFrequency="0.45" numOctaves="2" seed="11" result="n"/>
+     <feDisplacementMap in="SourceGraphic" in2="n" scale="4" xChannelSelector="R" yChannelSelector="G"/></filter>
+   <radialGradient id="cl"><stop offset="0%" stop-color="${t.col.done}" stop-opacity=".22"/><stop offset="70%" stop-color="${t.col.done}" stop-opacity=".05"/><stop offset="100%" stop-color="${t.col.done}" stop-opacity="0"/></radialGradient>
+   <radialGradient id="cl2"><stop offset="0%" stop-color="${t.col.ready}" stop-opacity=".18"/><stop offset="100%" stop-color="${t.col.ready}" stop-opacity="0"/></radialGradient>
+   <radialGradient id="cl3"><stop offset="0%" stop-color="${t.col.locked}" stop-opacity=".16"/><stop offset="100%" stop-color="${t.col.locked}" stop-opacity="0"/></radialGradient>`;
+  return d;
+}
+function background(g,t,vb){
+  const[x0,y0,w,h]=vb;
+  if(THEME==='latent'){
+    // the projected dataset: points drawn from a gaussian around each course centroid
+    TREE.courses.forEach(c=>{const[cx,cy]=xy(c.id),st=TREE.courseState(c);
+      const tight=st==='mastered'?34:st==='locked'?120:68, n=st==='locked'?34:58;
+      g.appendChild(el('circle',{cx,cy,r:st==='mastered'?120:150,
+        fill:st==='mastered'?'url(#cl)':st==='locked'?'url(#cl3)':'url(#cl2)'}));
+      for(let i=0;i<n;i++){
+        const a=rng()*6.283,r=Math.sqrt(-2*Math.log(rng()||1e-6))*tight;
+        g.appendChild(el('circle',{cx:cx+r*Math.cos(a),cy:cy+r*Math.sin(a),r:1.5,
+          fill:st==='mastered'?t.col.done:st==='locked'?t.col.locked:t.col.ready,
+          opacity:(st==='locked'?.3:.55)}));}});
+    for(let i=0;i<340;i++)g.appendChild(el('circle',{cx:x0+rng()*w,cy:y0+rng()*h,r:1.1,fill:'#44527a',opacity:.18}));
+  }
+  if(THEME==='denoise'){
+    g.appendChild(el('rect',{x:x0,y:y0,width:w,height:h,fill:'#07070a'}));
+    const nz=el('rect',{x:x0,y:y0,width:w,height:h,filter:'url(#nz2)',fill:'#15151b',opacity:.5});
+    g.appendChild(nz);
+    for(let i=0;i<500;i++)g.appendChild(el('rect',{x:x0+rng()*w,y:y0+rng()*h,width:2.4,height:2.4,
+      fill:'#ffffff',opacity:(rng()*.09).toFixed(3)}));
+  }
+  if(THEME==='gradient'){
+    const[rx,ry]=[w*.74,h*.74],[cx,cy]=xy('100');
+    for(let i=14;i>=1;i--)g.appendChild(el('ellipse',{cx,cy,rx:rx*i/14,ry:ry*i/14,fill:'none',
+      stroke:i%3===0?'#50407a':'#2b2340','stroke-width':i%3===0?1.5:1,opacity:.85}));
+    for(let i=0;i<160;i++)g.appendChild(el('circle',{cx:x0+rng()*w,cy:y0+rng()*h,r:1,fill:'#6d5a93',opacity:.22}));
+  }
+  if(THEME==='telemetry'){
+    for(let x=x0;x<x0+w;x+=70)g.appendChild(el('line',{x1:x,y1:y0,x2:x,y2:y0+h,stroke:'#0f1513','stroke-width':1}));
+    for(let y=y0;y<y0+h;y+=70)g.appendChild(el('line',{x1:x0,y1:y,x2:x0+w,y2:y,stroke:'#0f1513','stroke-width':1}));
+  }
+}
+function render(){
+  const t=THEMES[THEME];document.body.className=THEME;document.body.style.background=t.bg;
+  document.getElementById('blurb').textContent=t.note;
+  document.getElementById('why').innerHTML=t.why;
+  const svg=document.getElementById('sky'),vb=viewBox();
+  svg.setAttribute('viewBox',vb.join(' '));
+  svg.innerHTML='<g id="bg"></g><g id="edges"></g><g id="nodes"></g>';
+  svg.prepend(defs(t));
+  background(document.getElementById('bg'),t,vb);
+  const eg=document.getElementById('edges');
+  TREE.edges.forEach(([a,b])=>{
+    const[x1,y1]=xy(a),[x2,y2]=xy(b);
+    const sa=TREE.courseState(TREE.byId[a]),sb=TREE.courseState(TREE.byId[b]);
+    const lit=sb!=='locked',mast=sa==='mastered';
+    const col=mast?t.col.done:lit?t.col.ready:t.col.locked;
+    if(THEME==='telemetry'){
+      const mx=(x1+x2)/2;
+      eg.appendChild(el('path',{d:`M${x1} ${y1} H${mx} V${y2} H${x2}`,fill:'none',stroke:col,
+        'stroke-width':1.4,opacity:lit?.8:.3,'stroke-dasharray':lit?null:'4 4'}));
+    } else {
+      const mx=(x1+x2)/2,my=(y1+y2)/2,nx=-(y2-y1)*.13,ny=(x2-x1)*.13;
+      const p=el('path',{d:`M${x1} ${y1} Q${mx+nx} ${my+ny} ${x2} ${y2}`,fill:'none',stroke:col,
+        'stroke-width':mast?2.4:1.8,opacity:lit?.72:.26});
+      if(THEME==='gradient'&&lit)p.setAttribute('stroke-dasharray','9 6');
+      if(THEME==='denoise'&&!lit)p.setAttribute('filter','url(#nz2)');
+      eg.appendChild(p);
+    }
+  });
+  const ng=document.getElementById('nodes');
+  TREE.courses.forEach(c=>{
+    const[cx,cy]=xy(c.id),st=TREE.courseState(c),pr=TREE.courseProgress(c);
+    const col=st==='mastered'?t.col.done:st==='claimable'?t.col.active:st==='open'?t.col.ready:t.col.locked;
+    const g=el('g',{class:'cnode'});
+    const noise = THEME==='denoise' ? (st==='mastered'?null:st==='open'?'url(#nz1)':st==='claimable'?'url(#nz1)':'url(#nz3)') : null;
+    if(THEME==='denoise'&&st==='locked'){ // grain cloud: the node has not been sampled yet
+      for(let i=0;i<90;i++){const a=rng()*6.283,r=Math.sqrt(rng())*74;
+        g.appendChild(el('rect',{x:cx+r*Math.cos(a),y:cy+r*Math.sin(a),width:2.6,height:2.6,
+          fill:'#c9c9d4',opacity:(0.05+rng()*0.22).toFixed(3)}));}}
+    const core=el('g',noise?{filter:noise}:{});
+    // satellites = modules
+    const n=Math.max(c.modules.length,1);
+    c.modules.forEach((m,i)=>{
+      const a=(i/n)*6.283-1.5708,sx=cx+66*Math.cos(a),sy=cy+66*Math.sin(a);
+      const ms=TREE.moduleState(c.id,m.id);
+      core.appendChild(el('line',{x1:cx,y1:cy,x2:sx,y2:sy,stroke:ms==='locked'?t.col.locked:col,
+        'stroke-width':1.3,opacity:.5}));
+      if(THEME==='telemetry')
+        core.appendChild(el('rect',{x:sx-6,y:sy-6,width:12,height:12,fill:ms==='done'?t.col[ms]:t.bg,
+          stroke:t.col[ms],'stroke-width':1.6}));
+      else
+        core.appendChild(el('circle',{cx:sx,cy:sy,r:ms==='done'?10:8,fill:ms==='done'?t.col[ms]:t.bg,
+          stroke:t.col[ms],'stroke-width':2,filter:(ms!=='locked'&&THEME!=='telemetry')?'url(#glow)':null}));
+    });
+    // hub
+    if(THEME==='telemetry'){
+      core.appendChild(el('rect',{x:cx-34,y:cy-26,width:68,height:52,fill:'#0b1210',stroke:col,'stroke-width':1.8}));
+    } else {
+      core.appendChild(el('circle',{cx,cy,r:34,fill:st==='locked'?t.bg:col,stroke:col,'stroke-width':2,
+        filter:(st!=='locked'&&THEME!=='telemetry')?'url(#glow)':null}));
+      if(st!=='mastered'&&pr.total)
+        core.appendChild(el('circle',{cx,cy,r:44,fill:'none',stroke:col,'stroke-opacity':.4,'stroke-width':3,
+          'stroke-dasharray':`${2*Math.PI*44*(pr.done/pr.total)} 999`,transform:`rotate(-90 ${cx} ${cy})`}));
+    }
+    const num=el('text',{x:cx,y:cy+6,class:'cnum',
+      fill:(st==='locked'||THEME==='telemetry')?col:(THEME==='denoise'?'#07070a':t.bg)});
+    num.textContent=c.id;core.appendChild(num);
+    g.appendChild(core);
+    // labels stay outside the noise filter so the map is still navigable
+    const lb=el('text',{x:cx,y:cy+(c.modules.length?104:72),class:'clabel',
+      fill:st==='locked'?t.dim:t.ink,stroke:t.bg});lb.textContent=c.short;g.appendChild(lb);
+    const sb=el('text',{x:cx,y:cy+(c.modules.length?122:90),class:'csub',fill:t.dim});
+    sb.textContent=flavour(c,st,pr);g.appendChild(sb);
+    if(st==='mastered'){const p=el('text',{x:cx,y:cy+(c.modules.length?142:110),class:'tag',fill:t.col.done});
+      p.textContent='★ '+c.perk;g.appendChild(p);}
+    g.addEventListener('click',()=>{SEL=c.id;panel();});
+    ng.appendChild(g);
+  });
+  panel();
+}
+function flavour(c,st,pr){
+  const frac=pr.total?pr.done/pr.total:0;
+  if(THEME==='denoise') return st==='mastered'?'σ = 0.00 · sampled':`σ = ${(0.9-0.9*frac).toFixed(2)} · ${pr.done}/${pr.total}`;
+  if(THEME==='gradient') return st==='mastered'?'loss 0.41 · basin':`loss ${(2.4-1.6*frac).toFixed(2)} · ${pr.done}/${pr.total}`;
+  if(THEME==='telemetry') return st==='locked'?`BLOCKED on ${TREE.prereqs(c.id).join(',')}`:`step ${pr.done}/${pr.total} · ${TREE.hours(c)}h`;
+  return st==='locked'?`${pr.total} pts · unprojected`:`${pr.done}/${pr.total} resolved · ${TREE.hours(c)}h`;
+}
+function panel(){
+  const t=THEMES[THEME],c=TREE.byId[SEL],st=TREE.courseState(c),pr=TREE.courseProgress(c);
+  const rows=c.modules.map(m=>{const s=TREE.moduleState(c.id,m.id);
+    return `<div class="m ${s==='locked'?'locked':''}"><span class="d" style="background:${t.col[s]}"></span><span>${m.t}</span><span class="h">${m.h}h</span></div>`;}).join('')
+    ||`<div class="m locked"><span class="d" style="background:${t.col.locked}"></span><span>No modules — projects only</span></div>`;
+  const prj=c.projects.length?`<div class="sec">Projects</div>`+c.projects.map(p=>
+    `<div class="m locked"><span class="d" style="background:${t.col.locked}"></span><span>${p.t}</span><span class="h">${p.h}h</span></div>`).join(''):'';
+  document.getElementById('detail').innerHTML=
+   `<h3>${c.id} · ${c.title}</h3><div class="meta">${st} · ${pr.done}/${pr.total} gates · maps to ${c.maps}</div>${rows}${prj}
+    <div class="perkbox"><div class="t">Master perk ${st==='mastered'?'— claimed':'— locked'}</div>
+    <p><b>${c.perk}.</b> ${c.perkText}</p></div>`;
+}
+const tabs=document.getElementById('tabs');
+Object.entries(THEMES).forEach(([k,v])=>{const b=document.createElement('button');
+  b.className='tab'+(k===THEME?' on':'');b.textContent=v.label;
+  b.onclick=()=>{THEME=k;[...tabs.children].forEach(c=>c.classList.remove('on'));b.classList.add('on');render();};
+  tabs.appendChild(b);});
+const T=TREE.totals;
+document.getElementById('hh').textContent=T.doneHours+'/'+T.hours;
+document.getElementById('gg').textContent=T.done+'/'+T.modules;
+document.getElementById('ss').textContent=TREE.save.sp;
+render();
+</script></body></html>

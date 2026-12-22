@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Constellation · latent + denoise</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#05070d; --bg2:#070b14; --ink:#e8edf7; --dim:#7183a6; --faint:#1a2236;
+  --done:#5eead4; --active:#fbbf24; --ready:#60a5fa; --lock:#39456a;
+}
+body{background:var(--bg);color:var(--ink);font:15px/1.55 ui-sans-serif,-apple-system,"Segoe UI",Inter,sans-serif;
+  display:flex;flex-direction:column;height:100vh;overflow:hidden}
+.head{display:flex;align-items:baseline;gap:16px;padding:14px 24px 12px;flex:none}
+.brand{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--dim)}
+.brand b{color:var(--ink);font-weight:600}
+.proj{margin-left:auto;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#4f5c79}
+.main{flex:1;display:grid;grid-template-columns:minmax(0,1fr) 330px;min-height:0}
+.stage{position:relative;overflow:hidden}
+svg{width:100%;height:100%;display:block}
+aside{border-left:1px solid var(--faint);padding:20px;overflow:auto;background:var(--bg2)}
+aside h3{font-size:17px;font-weight:600;line-height:1.3}
+.meta{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#64718f;margin:6px 0 14px}
+.m{display:flex;gap:9px;align-items:baseline;padding:7px 0;border-bottom:1px solid #111828;font-size:13.5px;color:#cbd5e9}
+.m .d{width:8px;height:8px;border-radius:50%;flex:none;position:relative;top:-1px}
+.m .h{margin-left:auto;font-size:10.5px;color:#5c6882}
+.m.locked{color:#5c6882}
+.m.rec{color:#fff}
+.m.rec .t{box-shadow:inset 0 -2px 0 var(--active)}
+.sec{font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:#4f5a73;margin:16px 0 2px}
+.perkbox{margin-top:16px;padding:12px;border-radius:9px;border:1px solid #1d2941;background:#0a0f1b}
+.perkbox .t{font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:#64718f;margin-bottom:5px}
+.perkbox p{font-size:13.5px;color:#b9c6dc}
+.sigma{margin-top:14px;font-size:11px;color:#4f5c79;line-height:1.6}
+/* ---------- bottom bar ---------- */
+.bar{flex:none;border-top:1px solid var(--faint);background:linear-gradient(180deg,#080c16,#05070d);
+  display:grid;grid-template-columns:minmax(230px,1fr) auto minmax(380px,1.5fr) auto auto;
+  align-items:center;gap:0}
+.cell{padding:13px 22px}
+.cell+.cell{border-left:1px solid var(--faint)}
+.k{font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:#56648a;margin-bottom:7px}
+.railwrap{display:flex;align-items:center;gap:11px}
+.rail{flex:1;height:7px;border-radius:99px;background:#121a2b;overflow:hidden;position:relative}
+.rail i{display:block;height:100%;background:linear-gradient(90deg,#2dd4bf,#60a5fa);border-radius:99px}
+.rail u{position:absolute;top:-3px;width:2px;height:13px;background:#fbbf24;opacity:.85}
+.pct{font-size:13px;font-weight:600;color:#cbd5e9;font-variant-numeric:tabular-nums}
+.sub{font-size:11px;color:#5c6882;margin-top:6px;font-variant-numeric:tabular-nums}
+.gates{display:flex;gap:3px}
+.gate{width:9px;height:9px;border-radius:2px;background:#16203a}
+.gate.on{background:var(--done)}
+.gate.act{background:var(--active)}
+.next{display:flex;align-items:center;gap:13px;cursor:pointer;border-radius:8px;transition:.15s}
+.next:hover{background:#0c1322}
+.chev{width:30px;height:30px;border-radius:50%;flex:none;display:grid;place-items:center;
+  background:rgba(251,191,36,.13);border:1px solid rgba(251,191,36,.42);color:var(--active);font-size:14px}
+.ntitle{font-size:15px;font-weight:600;line-height:1.25}
+.nwhy{font-size:11.5px;color:#7183a6;margin-top:3px}
+.nwhy b{color:#a8b6d1;font-weight:500}
+.hz{font-size:14.5px;font-weight:600;font-variant-numeric:tabular-nums}
+.hz span{color:var(--ready)}
+.pace{font-size:14.5px;font-weight:600;font-variant-numeric:tabular-nums}
+.warn{color:#fb7185}
+.ok{color:var(--done)}
+.tiny{font-size:10.5px;color:#4f5c79;margin-top:5px;max-width:230px;line-height:1.5}
+.clabel{font-size:14px;font-weight:600;text-anchor:middle;pointer-events:none;paint-order:stroke;
+  stroke:var(--bg);stroke-width:4px}
+.csub{font-size:10.5px;text-anchor:middle;pointer-events:none;fill:#64718f}
+.cnum{font-size:18px;font-weight:700;text-anchor:middle;pointer-events:none}
+.tag{font-size:9.5px;letter-spacing:.16em;text-anchor:middle;pointer-events:none;text-transform:uppercase}
+.cnode{cursor:pointer}
+@keyframes pulse{0%,100%{opacity:.25;r:20}50%{opacity:.75;r:28}}
+.recring{animation:pulse 2s ease-in-out infinite;fill:none;stroke:#fbbf24;stroke-width:2}
+</style></head><body>
+<div class="head">
+  <div class="brand"><b>Fieldnotes</b> · latent space</div>
+  <div class="proj">projection of 30 modules · 11 clusters</div>
+</div>
+<div class="main">
+  <div class="stage"><svg id="sky" preserveAspectRatio="xMidYMid meet"></svg></div>
+  <aside><div id="detail"></div>
+    <div class="sigma" id="sigma"></div>
+  </aside>
+</div>
+<div class="bar" id="bar"></div>
+<script src="tree-data.js"></script>
+<script>
+const POS={'100':[0,0],'101':[-68,300],'102':[18,300],'201':[36,470],'202':[-28,600],
+  '203':[30,610],'301':[92,600],'302':[99,770],'303':[132,940],'401':[74,940],'402':[70,1115]};
+const xy=id=>{const[a,r]=POS[id],t=a*Math.PI/180;return[r*Math.sin(t),-r*Math.cos(t)];};
+const COL={done:'#5eead4',active:'#fbbf24',ready:'#60a5fa',locked:'#39456a'};
+const NS='http://www.w3.org/2000/svg';
+const el=(n,a={})=>{const e=document.createElementNS(NS,n);for(const k in a)if(a[k]!=null)e.setAttribute(k,a[k]);return e;};
+const rng=(s=>()=>(s=s*16807%2147483647)/2147483647)(42);
+const GOAL='202', PACE=16, TARGET='2027-04-05';   // placeholder — see note in the write-up
+let SEL='201';
+
+/* ---------- recommendation engine ---------- */
+const downstream=id=>TREE.edges.filter(e=>e[0]===id).map(e=>e[1]);
+function remainingFor(cid){ // hours of unpassed modules in a course
+  return TREE.byId[cid].modules.filter(m=>!TREE.save.done.includes(m.id)).reduce((a,m)=>a+m.h,0);
+}
+function ancestorsOf(cid,acc){ // full prerequisite closure, not just the direct parents
+  acc=acc||new Set();
+  TREE.prereqs(cid).forEach(p=>{ if(!acc.has(p)){acc.add(p);ancestorsOf(p,acc);} });
+  return acc;
+}
+function hoursToUnlock(cid){ // every gate still unpassed anywhere upstream of this course
+  return [...ancestorsOf(cid)].reduce((a,p)=>a+remainingFor(p),0);
+}
+function recommend(){
+  const s=TREE.save;
+  const cand=[];
+  TREE.courses.forEach(c=>{
+    if(TREE.courseState(c)==='locked')return;
+    const pr=TREE.courseProgress(c);
+    c.modules.forEach(m=>{
+      const st=TREE.moduleState(c.id,m.id); if(st==='done')return;
+      const finishes = pr.done+1===pr.total;
+      cand.push({c,m,st,finishes,unlocks:finishes?downstream(c.id):[],h:m.h});
+    });
+  });
+  // on the path to the goal > already started > completes a course > unlocks most > cheapest
+  const path=ancestorsOf(GOAL); path.add(GOAL);
+  cand.forEach(x=>x.onPath=path.has(x.c.id));
+  cand.sort((a,b)=>
+    (b.onPath-a.onPath) || ((b.st==='active')-(a.st==='active')) || (b.finishes-a.finishes) ||
+    (b.unlocks.length-a.unlocks.length) || (a.h-b.h));
+  return cand[0];
+}
+function why(r){
+  const pr=TREE.courseProgress(r.c);
+  const bits=[];
+  bits.push(r.st==='active'?'already in progress':'not started');
+  if(r.finishes)bits.push(`<b>last gate in ${r.c.id}</b> — masters the course and grants ${r.c.perk}`);
+  else bits.push(`gate ${pr.done+1} of ${pr.total} in ${r.c.id}`);
+  if(r.unlocks.length)bits.push(`unlocks ${r.unlocks.join(', ')}`);
+  return bits.join(' · ');
+}
+
+/* ---------- map ---------- */
+function viewBox(){
+  const P=TREE.courses.map(c=>xy(c.id)),PAD=175;
+  let x0=Math.min(...P.map(p=>p[0]))-PAD,x1=Math.max(...P.map(p=>p[0]))+PAD;
+  let y0=Math.min(...P.map(p=>p[1]))-PAD,y1=Math.max(...P.map(p=>p[1]))+PAD;
+  let w=x1-x0,h=y1-y0;const AR=1.55;
+  if(w/h<AR){const nw=h*AR;x0-=(nw-w)/2;w=nw;}else{const nh=w/AR;y0-=(nh-h)/2;h=nh;}
+  return[x0,y0,w,h];
+}
+function draw(){
+  const svg=document.getElementById('sky'),vb=viewBox(),[x0,y0,w,h]=vb;
+  svg.setAttribute('viewBox',vb.join(' '));
+  svg.innerHTML=`<defs>
+    <filter id="glow" x="-90%" y="-90%" width="280%" height="280%">
+      <feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <filter id="nzHi" x="-70%" y="-70%" width="240%" height="240%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="4" seed="7" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="46" xChannelSelector="R" yChannelSelector="G" result="d"/>
+      <feGaussianBlur in="d" stdDeviation="5"/></filter>
+    <filter id="nzLo" x="-50%" y="-50%" width="200%" height="200%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.6" numOctaves="2" seed="11" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G"/></filter>
+    <radialGradient id="gD"><stop offset="0%" stop-color="#5eead4" stop-opacity=".22"/><stop offset="72%" stop-color="#5eead4" stop-opacity=".045"/><stop offset="100%" stop-color="#5eead4" stop-opacity="0"/></radialGradient>
+    <radialGradient id="gR"><stop offset="0%" stop-color="#60a5fa" stop-opacity=".17"/><stop offset="100%" stop-color="#60a5fa" stop-opacity="0"/></radialGradient>
+    <radialGradient id="gL"><stop offset="0%" stop-color="#39456a" stop-opacity=".2"/><stop offset="100%" stop-color="#39456a" stop-opacity="0"/></radialGradient>
+   </defs><g id="bg"></g><g id="edges"></g><g id="nodes"></g>`;
+  const bg=document.getElementById('bg');
+  // ambient projection noise
+  for(let i=0;i<300;i++)bg.appendChild(el('circle',{cx:x0+rng()*w,cy:y0+rng()*h,r:1.1,fill:'#3b4a70',opacity:.16}));
+  // each course is a point cloud: tight + resolved when mastered, wide + grainy when locked
+  TREE.courses.forEach(c=>{
+    const[cx,cy]=xy(c.id),st=TREE.courseState(c),pr=TREE.courseProgress(c);
+    const frac=pr.total?pr.done/pr.total:0;
+    const spread=st==='mastered'?32:st==='locked'?118:(104-46*frac);
+    bg.appendChild(el('circle',{cx,cy,r:st==='mastered'?118:150,
+      fill:st==='mastered'?'url(#gD)':st==='locked'?'url(#gL)':'url(#gR)'}));
+    const n=st==='locked'?64:56;
+    for(let i=0;i<n;i++){
+      const a=rng()*6.283,r=Math.sqrt(-2*Math.log(rng()||1e-6))*spread;
+      const px=cx+r*Math.cos(a),py=cy+r*Math.sin(a);
+      if(st==='locked') // unsampled: square grain, not points
+        bg.appendChild(el('rect',{x:px,y:py,width:2.6,height:2.6,fill:'#aab3cc',opacity:(.05+rng()*.2).toFixed(3)}));
+      else
+        bg.appendChild(el('circle',{cx:px,cy:py,r:1.5,fill:st==='mastered'?COL.done:COL.ready,opacity:.5}));
+    }
+  });
+  const eg=document.getElementById('edges');
+  TREE.edges.forEach(([a,b])=>{
+    const[x1,y1]=xy(a),[x2,y2]=xy(b);
+    const sa=TREE.courseState(TREE.byId[a]),sb=TREE.courseState(TREE.byId[b]);
+    const lit=sb!=='locked',mast=sa==='mastered';
+    const mx=(x1+x2)/2,my=(y1+y2)/2,nx=-(y2-y1)*.13,ny=(x2-x1)*.13;
+    eg.appendChild(el('path',{d:`M${x1} ${y1} Q${mx+nx} ${my+ny} ${x2} ${y2}`,fill:'none',
+      stroke:mast?COL.done:lit?COL.ready:COL.locked,'stroke-width':mast?2.4:1.7,
+      opacity:lit?.7:.22,filter:lit?null:'url(#nzLo)'}));
+  });
+  const ng=document.getElementById('nodes'),rec=recommend();
+  TREE.courses.forEach(c=>{
+    const[cx,cy]=xy(c.id),st=TREE.courseState(c),pr=TREE.courseProgress(c);
+    const col=st==='mastered'?COL.done:st==='claimable'?COL.active:st==='open'?COL.ready:COL.locked;
+    const g=el('g',{class:'cnode'});
+    const core=el('g',st==='locked'?{filter:'url(#nzHi)'}:st==='mastered'?{}:{filter:'url(#nzLo)'});
+    const n=Math.max(c.modules.length,1);
+    c.modules.forEach((m,i)=>{
+      const a=(i/n)*6.283-1.5708,sx=cx+66*Math.cos(a),sy=cy+66*Math.sin(a);
+      const ms=TREE.moduleState(c.id,m.id);
+      core.appendChild(el('line',{x1:cx,y1:cy,x2:sx,y2:sy,stroke:ms==='locked'?COL.locked:col,'stroke-width':1.3,opacity:.45}));
+      core.appendChild(el('circle',{cx:sx,cy:sy,r:ms==='done'?10:8,fill:ms==='done'?COL[ms]:'#05070d',
+        stroke:COL[ms],'stroke-width':2,filter:ms!=='locked'?'url(#glow)':null}));
+      if(rec&&m.id===rec.m.id) g.appendChild(el('circle',{cx:sx,cy:sy,r:22,class:'recring'}));
+    });
+    core.appendChild(el('circle',{cx,cy,r:34,fill:st==='locked'?'#05070d':col,stroke:col,'stroke-width':2,
+      filter:st!=='locked'?'url(#glow)':null}));
+    if(st!=='mastered'&&pr.total)
+      core.appendChild(el('circle',{cx,cy,r:44,fill:'none',stroke:col,'stroke-opacity':.38,'stroke-width':3,
+        'stroke-dasharray':`${2*Math.PI*44*(pr.done/pr.total)} 999`,transform:`rotate(-90 ${cx} ${cy})`}));
+    const num=el('text',{x:cx,y:cy+6,class:'cnum',fill:st==='locked'?col:'#05070d'});
+    num.textContent=c.id;core.appendChild(num);
+    g.appendChild(core);
+    const lb=el('text',{x:cx,y:cy+(c.modules.length?104:72),class:'clabel',fill:st==='locked'?'#7183a6':'#e8edf7'});
+    lb.textContent=c.short;g.appendChild(lb);
+    const frac=pr.total?pr.done/pr.total:0;
+    const sb=el('text',{x:cx,y:cy+(c.modules.length?122:90),class:'csub'});
+    sb.textContent = st==='mastered' ? `σ 0.00 · resolved · ${TREE.hours(c)}h`
+      : st==='locked' ? `σ ${(0.9).toFixed(2)} · needs ${TREE.prereqs(c.id).join(' + ')}`
+      : `σ ${(0.9-0.9*frac).toFixed(2)} · ${pr.done}/${pr.total} gates`;
+    g.appendChild(sb);
+    if(st==='mastered'){const p=el('text',{x:cx,y:cy+(c.modules.length?142:110),class:'tag',fill:COL.done});
+      p.textContent='★ '+c.perk;g.appendChild(p);}
+    g.addEventListener('click',()=>{SEL=c.id;panel();});
+    ng.appendChild(g);
+  });
+}
+function panel(){
+  const c=TREE.byId[SEL],st=TREE.courseState(c),pr=TREE.courseProgress(c),rec=recommend();
+  const rows=c.modules.map(m=>{const s=TREE.moduleState(c.id,m.id);
+    const isRec=rec&&m.id===rec.m.id;
+    return `<div class="m ${s==='locked'?'locked':''} ${isRec?'rec':''}"><span class="d" style="background:${COL[s]}"></span><span class="t">${m.t}</span><span class="h">${isRec?'next · ':''}${m.h}h</span></div>`;}).join('')
+    ||`<div class="m locked"><span class="d" style="background:${COL.locked}"></span><span>No modules — projects only</span></div>`;
+  const prj=c.projects.length?`<div class="sec">Projects</div>`+c.projects.map(p=>
+    `<div class="m locked"><span class="d" style="background:${COL.locked}"></span><span>${p.t}</span><span class="h">${p.h}h</span></div>`).join(''):'';
+  const frac=pr.total?pr.done/pr.total:0;
+  document.getElementById('detail').innerHTML=
+   `<h3>${c.id} · ${c.title}</h3><div class="meta">${st} · ${pr.done}/${pr.total} gates · maps to ${c.maps}</div>${rows}${prj}
+    <div class="perkbox"><div class="t">Master perk ${st==='mastered'?'— claimed':'— locked'}</div>
+    <p><b>${c.perk}.</b> ${c.perkText}</p></div>`;
+  document.getElementById('sigma').textContent = st==='mastered'
+    ? 'Cluster resolved. Points condensed to σ 0.00 — every gate passed.'
+    : `Cluster at σ ${(0.9-0.9*frac).toFixed(2)}. Each gate you pass is one denoising step: the point cloud tightens and the node sharpens.`;
+}
+/* ---------- bottom bar ---------- */
+function bar(){
+  const T=TREE.totals,rec=recommend();
+  const pct=(T.doneHours/T.hours*100);
+  const gates=TREE.courses.flatMap(c=>c.modules.map(m=>TREE.moduleState(c.id,m.id)));
+  const goalH=hoursToUnlock(GOAL);
+  // the cheapest unlock may not be the goal — say so rather than hiding it
+  const others=TREE.courses.filter(c=>TREE.courseState(c)==='locked'&&c.id!==GOAL)
+    .map(c=>({id:c.id,h:hoursToUnlock(c.id)})).sort((a,b)=>a.h-b.h);
+  const cheap=others[0];
+  const weeksToGoal=Math.ceil(goalH/PACE);
+  const d=new Date(TARGET), now=new Date('2026-12-20');
+  const weeksLeft=Math.round((d-now)/6048e5);
+  const onPace=weeksLeft>=weeksToGoal;
+  document.getElementById('bar').innerHTML=`
+   <div class="cell"><div class="k">Progress</div>
+     <div class="railwrap"><div class="rail"><i style="width:${pct}%"></i><u style="left:${pct}%"></u></div>
+     <span class="pct">${pct.toFixed(0)}%</span></div>
+     <div class="sub">${T.doneHours} of ${T.hours} h · ${T.done}/${T.modules} gates · ${TREE.save.sp} SP unspent</div></div>
+   <div class="cell"><div class="k">Gates</div>
+     <div class="gates">${gates.map(s=>`<span class="gate ${s==='done'?'on':s==='active'?'act':''}"></span>`).join('')}</div>
+     <div class="sub">30 modules across 11 courses</div></div>
+   <div class="cell"><div class="k">Recommended next</div>
+     <div class="next" id="nextbtn"><div class="chev">▶</div>
+       <div><div class="ntitle">${rec.m.t}</div>
+       <div class="nwhy">${rec.m.h} h · ${why(rec)}</div></div></div></div>
+   <div class="cell"><div class="k">Horizon</div>
+     <div class="hz">${goalH} h <span>→ unlocks ${GOAL}</span></div>
+     <div class="tiny">${cheap&&cheap.h<goalH?`${cheap.id} opens sooner, at ${cheap.h} h.`:'Goal is also the nearest unlock.'}</div></div>
+   <div class="cell"><div class="k">Pace</div>
+     <div class="pace ${onPace?'ok':'warn'}">${weeksToGoal} wk @ ${PACE} h/wk</div>
+     <div class="tiny">${weeksLeft} weeks to ${TARGET} — ${onPace?'on pace':'behind pace'}</div></div>`;
+  document.getElementById('nextbtn').onclick=()=>{SEL=rec.c.id;panel();};
+}
+draw();panel();bar();
+addEventListener('resize',()=>{draw();});
+</script></body></html>
