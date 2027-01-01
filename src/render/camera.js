@@ -24,12 +24,14 @@ export function createCamera({ view, min = ZOOM_MIN, max = ZOOM_MAX, easing = 0.
     /* returns true while still moving, so a caller could idle the loop */
     step(dt, { reduced = false } = {}) {
       const t = reduced ? 1 : ease(dt, easing);
-      const before = cam.x + cam.y + cam.w;
       cam = {
         x: lerp(cam.x, target.x, t), y: lerp(cam.y, target.y, t),
         w: lerp(cam.w, target.w, t), h: lerp(cam.h, target.h, t)
       };
-      return Math.abs(before - (cam.x + cam.y + cam.w)) > 0.01;
+      // Opposing pan and zoom deltas can cancel in a sum.
+      if (Math.max(...['x','y','w','h'].map(k => Math.abs(cam[k]-target[k]))) > 0.05) return true;
+      cam = { ...target };
+      return false;
     },
 
     viewBox(precision = 1) {
